@@ -4,57 +4,50 @@
 // así que los títulos de 32 quedan en 16 px y los textos de 26 en 13 px.
 import { chromium } from '@playwright/test';
 import sharp from 'sharp';
-import { C, FONTS, TEXT, head } from './diagrama-datos.mjs';
+import { C, DEFS, FONTS, TEXT, arrow, assertTextFits, frame } from './diagrama-datos.mjs';
 
 const W = 654;
-const H = 1064;
-const HALF = 300;
-const L = 16; // columna izquierda
-const R = W - 16 - HALF; // columna derecha
+const H = 1384;
+const HALF = 294;
+const L = 28; // columna izquierda
+const R = W - 28 - HALF; // columna derecha
 const MID = (W - 420) / 2;
 
-function node(x, y, w, h, title, lines, accent = false) {
+function node(x, y, w, h, titles, lines, { accent = false, linesAt = 80 } = {}) {
   const cx = x + w / 2;
   return `<g data-w="${w}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${C.paper}" stroke="${accent ? C.accent : C.ink}" stroke-width="${accent ? 3 : 1.5}"/>
-  <text x="${cx}" y="${y + 44}" class="t">${title}</text>
-  ${lines.map((l, i) => `<text x="${cx}" y="${y + 80 + i * 32}" class="s">${l}</text>`).join('')}</g>`;
+  ${titles.map((l, i) => `<text x="${cx}" y="${y + (titles.length > 1 ? 40 + i * 36 : 44)}" class="t">${l}</text>`).join('')}
+  ${lines.map((l, i) => `<text x="${cx}" y="${y + linesAt + i * 32}" class="s">${l}</text>`).join('')}</g>`;
 }
-const arrow = (d, accent = false) =>
-  `<path d="${d}" fill="none" stroke="${accent ? C.accent : C.soft}" stroke-width="${accent ? 4 : 2.5}" marker-end="url(#${accent ? 'a' : 'g'})"/>`;
 // Los textos largos de las cajas angostas van en dos líneas; las palabras no cambian.
-const split = (s) => s.replace(', ', ',|').split('|');
+const afterComma = (s) => s.replace(', ', ',|').split('|');
+const afterFirstWord = (s) => s.replace(' ', '|').split('|');
 
-const diagram = ([
-  client,
-  provider,
-  api,
-  db,
-  relay,
-  rabbit,
-  notif,
-  notifDb,
-  dlq,
-]) => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+const diagram = (t) => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
 <style>.t{font:500 32px News;fill:${C.ink};text-anchor:middle}.s{font:400 26px Schib;fill:${C.soft};text-anchor:middle}</style>
-<defs>${head('g', C.soft)}${head('a', C.accent)}</defs>
+${DEFS}
 <rect width="${W}" height="${H}" fill="${C.surface}"/>
-${node(L, 20, HALF, 132, client[0], [client[1]])}
-${node(R, 20, HALF, 132, provider[0], split(provider[1]))}
-${node(MID, 196, 420, 100, api[0], [api[1]])}
-${node(MID, 340, 420, 100, db[0], [db[1]], true)}
-${node(MID, 484, 420, 100, relay[0], [relay[1]], true)}
-${node(MID, 628, 420, 100, rabbit[0], [rabbit[1]], true)}
-${node(L, 772, HALF, 132, notif[0], notif[1].split(' '))}
-${node(R, 772, HALF, 132, dlq[0], [dlq[1]])}
-${node(L, 948, HALF, 100, notifDb[0], [notifDb[1]])}
-${arrow(`M${L + 150} 152 C${L + 150} 176 ${W / 2 - 70} 170 ${W / 2 - 70} 190`)}
-${arrow(`M${R + 150} 152 C${R + 150} 176 ${W / 2 + 70} 170 ${W / 2 + 70} 190`)}
-${arrow(`M${W / 2} 296 V332`, true)}
-${arrow(`M${W / 2} 440 V476`, true)}
-${arrow(`M${W / 2} 584 V620`, true)}
-${arrow(`M${W / 2 - 70} 728 C${W / 2 - 70} 752 ${L + 150} 744 ${L + 150} 764`, true)}
-${arrow(`M${W / 2 + 70} 728 C${W / 2 + 70} 752 ${R + 150} 744 ${R + 150} 764`)}
-${arrow(`M${L + 150} 904 V940`)}
+${frame({ x: 12, y: 196, w: 630, h: 1176, label: t.frame, size: 26, labelX: W / 2, labelY: 1356, anchor: 'middle' })}
+${node(L, 20, HALF, 148, afterFirstWord(t.merchant[0]), [t.merchant[1]], { linesAt: 120 })}
+${node(R, 20, HALF, 148, [t.provider[0]], afterComma(t.provider[1]))}
+${node(L, 268, HALF, 100, [t.keycloak[0]], [t.keycloak[1]])}
+${node(R, 268, HALF, 100, [t.api[0]], [t.api[1]])}
+${node(MID, 416, 420, 100, [t.db[0]], [t.db[1]], { accent: true })}
+${node(MID, 564, 420, 100, [t.relay[0]], [t.relay[1]], { accent: true })}
+${node(MID, 712, 420, 100, [t.rabbit[0]], [t.rabbit[1]], { accent: true })}
+${node(L, 860, HALF, 132, [t.notif[0]], t.notif[1].split(' '))}
+${node(R, 860, HALF, 132, [t.dlq[0]], [t.dlq[1]])}
+${node(L, 1040, HALF, 100, [t.notifDb[0]], [t.notifDb[1]])}
+${node(L, 1196, W - 2 * L, 132, [t.obs[0]], t.obs[1].replace('Tempo, ', 'Tempo,|').split('|'))}
+${arrow(`M${L + 110} 176 V260`, false, true)}
+${arrow(`M${L + 240} 168 C${L + 240} 220 ${R + 70} 200 ${R + 70} 260`)}
+${arrow(`M${R + 190} 168 V260`)}
+${arrow(`M${R + 120} 368 C${R + 120} 394 ${W / 2 + 80} 388 ${W / 2 + 80} 408`, true)}
+${arrow(`M${W / 2} 516 V556`, true)}
+${arrow(`M${W / 2} 664 V704`, true)}
+${arrow(`M${W / 2 - 70} 812 C${W / 2 - 70} 836 ${L + 147} 832 ${L + 147} 852`, true)}
+${arrow(`M${W / 2 + 70} 812 C${W / 2 + 70} 836 ${R + 147} 832 ${R + 147} 852`)}
+${arrow(`M${L + 147} 992 V1032`)}
 </svg>`;
 
 const browser = await chromium.launch();
@@ -65,15 +58,7 @@ for (const [lang, name] of [
 ]) {
   await page.setContent(`<style>${FONTS}body{margin:0}</style>${diagram(TEXT[lang])}`);
   await page.evaluate(() => document.fonts.ready);
-  // Ningún texto puede salirse de su caja.
-  const wide = await page.evaluate(() =>
-    [...document.querySelectorAll('g')].flatMap((g) =>
-      [...g.querySelectorAll('text')]
-        .filter((t) => t.getComputedTextLength() > Number(g.dataset.w) - 12)
-        .map((t) => t.textContent),
-    ),
-  );
-  if (wide.length) throw new Error(`Texto fuera de la caja (${lang}): ${wide.join(', ')}`);
+  await assertTextFits(page, lang);
   const info = await sharp(await page.screenshot())
     .webp({ quality: 86 })
     .toFile(`public/projects/payments-service/${name}.webp`);

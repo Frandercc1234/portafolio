@@ -192,7 +192,7 @@ Todas pasan AA para texto normal (4.5:1). `line` (1.24:1) es solo decorativo. `c
 
 Mismo marco para las 5: lienzo 16:10 en `surface`; pantalla a 1248 de 1440 px, 96 px a cada lado, 120 px arriba, apoyada en el borde inferior, radio 14 arriba y anillo de 1 px (`ink` al 14 %). Se generan con `design/maqueta-v2/portadas.mjs` y viven en `public/projects/<slug>/portada.webp`; la misma portada se usa en la página del caso.
 
-- `payments-service`: diagrama redibujado a partir del flowchart de su README, con los tokens y las fuentes del sitio, en inglés y en español, con dos versiones: la horizontal (16:10) y una vertical (`portada-vertical.webp`, 981×1596) para menos de 600 px, que se sirve con `<picture>`. Las dos salen de los mismos datos (`design/maqueta-v2/diagrama-datos.mjs`). A 375 la vertical se ve a la mitad de su lienzo: títulos de 16 px y textos de 13 px. La genera `design/maqueta-v2/diagrama-vertical.mjs`.
+- `payments-service`: diagrama redibujado y resumido a partir del flowchart de su README (comercio, Keycloak, la observabilidad en un solo bloque y un marco «Compose o Kubernetes (Helm)» con lo que despliega el repo), con los tokens y las fuentes del sitio, en inglés y en español, con dos versiones: la horizontal (16:10) y una vertical (`portada-vertical.webp`, 981×2076) para menos de 600 px, que se sirve con `<picture>`. Las dos salen de los mismos datos (`design/maqueta-v2/diagrama-datos.mjs`). A 375 la vertical se ve a la mitad de su lienzo: títulos de 16 px y textos de 13 px. La genera `design/maqueta-v2/diagrama-vertical.mjs`.
 - `nicoya-zmt`: página pública, sin los controles del carrusel.
 - `asada-gamalotal`: página pública del sitio publicado, sin sesión ni datos de personas.
 

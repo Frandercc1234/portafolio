@@ -1,5 +1,6 @@
 // Datos y estilos del diagrama de payments-service: los usan la versión horizontal (portadas.mjs)
-// y la vertical para celular (diagrama-vertical.mjs). Mismos nodos y flechas que el README.
+// y la vertical para celular (diagrama-vertical.mjs). Versión resumida del diagrama del README:
+// la observabilidad va en un solo bloque. El marco encierra lo que despliegan Compose y el chart de Helm.
 import fs from 'node:fs';
 
 export const C = {
@@ -16,16 +17,53 @@ export const FONTS =
 export const head = (id, color) =>
   `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="${color}"/></marker>`;
 
-// Orden: cliente, proveedor, API, base de pagos, relay, RabbitMQ, notificaciones, su base y la DLQ.
 export const TEXT = {
-  en: [
-    ['Client', 'Idempotency-Key'], ['Provider', 'simulated, signed webhook'], ['payments API', 'Spring Boot'],
-    ['PostgreSQL', 'payment, ledger, outbox'], ['Outbox relay', 'separate process'], ['RabbitMQ', 'publisher confirms'],
-    ['notifications', 'idempotent consumer'], ['PostgreSQL', 'notifications'], ['Dead-letter queue', 'after retries'],
-  ],
-  es: [
-    ['Cliente', 'Idempotency-Key'], ['Proveedor', 'simulado, webhook firmado'], ['API de pagos', 'Spring Boot'],
-    ['PostgreSQL', 'pago, libro mayor, outbox'], ['Relay del outbox', 'proceso aparte'], ['RabbitMQ', 'confirma cada envío'],
-    ['notificaciones', 'consumidor idempotente'], ['PostgreSQL', 'notificaciones'], ['DLQ', 'tras los reintentos'],
-  ],
+  en: {
+    merchant: ['Merchant backend', 'Idempotency-Key'],
+    provider: ['Provider', 'simulated, signed webhook'],
+    keycloak: ['Keycloak', 'issues the JWT'],
+    api: ['payments API', 'Spring Boot'],
+    db: ['PostgreSQL', 'payment, ledger, outbox'],
+    relay: ['Outbox relay', 'separate process'],
+    rabbit: ['RabbitMQ', 'publisher confirms'],
+    notif: ['notifications', 'idempotent consumer'],
+    notifDb: ['PostgreSQL', 'notifications'],
+    dlq: ['Dead-letter queue', 'after retries'],
+    obs: ['Observability', 'OpenTelemetry, Tempo, Prometheus and Grafana'],
+    frame: 'Compose or Kubernetes (Helm)',
+  },
+  es: {
+    merchant: ['Backend del comercio', 'Idempotency-Key'],
+    provider: ['Proveedor', 'simulado, webhook firmado'],
+    keycloak: ['Keycloak', 'emite el JWT'],
+    api: ['API de pagos', 'Spring Boot'],
+    db: ['PostgreSQL', 'pago, libro mayor, outbox'],
+    relay: ['Relay del outbox', 'proceso aparte'],
+    rabbit: ['RabbitMQ', 'confirma cada envío'],
+    notif: ['notificaciones', 'consumidor idempotente'],
+    notifDb: ['PostgreSQL', 'notificaciones'],
+    dlq: ['DLQ', 'tras los reintentos'],
+    obs: ['Observabilidad', 'OpenTelemetry, Tempo, Prometheus y Grafana'],
+    frame: 'Compose o Kubernetes (Helm)',
+  },
 };
+
+// La flecha doble (comercio y Keycloak) usa el marcador `s` en el origen: pedido y entrega del token.
+export const DEFS = `<defs>${head('g', C.soft)}${head('a', C.accent)}${head('s', C.soft).replace('orient="auto"', 'orient="auto-start-reverse"')}</defs>`;
+export const arrow = (d, accent = false, both = false) =>
+  `<path d="${d}" fill="none" stroke="${accent ? C.accent : C.soft}" stroke-width="${accent ? 4 : 2.5}" marker-end="url(#${accent ? 'a' : 'g'})"${both ? ' marker-start="url(#s)"' : ''}/>`;
+export const frame = ({ x, y, w, h, label, size, labelX, labelY, anchor }) =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="none" stroke="${C.soft}" stroke-width="1.5" stroke-dasharray="8 7"/>
+  <text x="${labelX}" y="${labelY}" style="font:500 ${size}px Schib;fill:${C.soft};text-anchor:${anchor}">${label}</text>`;
+
+/** Falla si algún texto se sale de su caja (cada `<g data-w>` es una). */
+export async function assertTextFits(page, lang) {
+  const wide = await page.evaluate(() =>
+    [...document.querySelectorAll('g[data-w]')].flatMap((g) =>
+      [...g.querySelectorAll('text')]
+        .filter((t) => t.getComputedTextLength() > Number(g.dataset.w) - 12)
+        .map((t) => t.textContent),
+    ),
+  );
+  if (wide.length) throw new Error(`Texto fuera de la caja (${lang}): ${wide.join(', ')}`);
+}
