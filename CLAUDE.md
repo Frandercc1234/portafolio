@@ -160,6 +160,7 @@ export const projectSchema = z.object({
   }),
   cover: z.string().startsWith('/projects/').optional(),  // imagen 16:10; sin captura real, portada tipográfica
   coverAlt: z.string().min(10).optional(),                // va junto con cover
+  coverMobile: z.object({ src, width, height }).optional(), // versión vertical de la portada, menos de 600 px
   coverLabel: z.string().max(40).optional(),              // texto del bloque tipográfico (por defecto, el título)
   demoSleeps: z.boolean().optional(),                     // el demo se duerme: se avisa "may take ~30 s to wake up"
   featured: z.boolean(),

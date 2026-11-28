@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl';
-import { Eyebrow } from '@/components/home/Section';
+import { Eyebrow, sectionEnd, sectionSpace } from '@/components/home/Section';
 import { Link } from '@/i18n/routing';
 import type { ProjectMeta } from '@/lib/content';
 
@@ -8,13 +8,15 @@ export function NextProject({ next }: { next: ProjectMeta }) {
   const t = useTranslations('Project');
 
   return (
-    <nav
-      aria-label={t('next')}
-      className="mt-24 border-t border-line pt-14 pb-20 md:pb-28 xl:pb-32"
-    >
-      <Link href={`/projects/${next.slug}`} className="group inline-block">
-        <Eyebrow>{t('next')}</Eyebrow>
-        <p className="mt-3 font-serif text-[40px] leading-[1.1] font-medium tracking-[-0.02em] md:text-7xl">
+    <nav aria-label={t('next')} className={`${sectionSpace} ${sectionEnd}`}>
+      <Link
+        href={`/projects/${next.slug}`}
+        className="group grid-12 gap-y-3 border-t border-ink pt-3"
+      >
+        <div className="col-span-12 lg:col-span-4">
+          <Eyebrow>{t('next')}</Eyebrow>
+        </div>
+        <p className="type-title col-span-12 lg:col-start-5 lg:col-end-13">
           <span className="underline-draw">{next.title}</span>
         </p>
       </Link>

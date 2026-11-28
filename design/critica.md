@@ -1,4 +1,127 @@
-# Repaso de diseño con Impeccable (paso 11)
+# Repaso de diseño con Impeccable: rediseño v2 de la home
+
+Objetivos: el inicio (`/en` y `/es`) y los casos, sobre el código del PR #10, ya mergeado (`2c63118`). Los puntajes se pusieron el 2026-11-27, contra el build de producción local (`next start`).
+
+Método: ⚠️ DEGRADED: single-context (los sub-agentes solo se usan si se piden de forma explícita). Además:
+
+- Los puntajes se pusieron **después** de corregir los hallazgos y después de ver el detector en 0 del día anterior, así que la revisión de diseño no es independiente del detector.
+- No se puntuó la v2 antes de las correcciones. El "antes" es el informe del paso 11 (más abajo), del 2026-11-18, sobre **la home anterior**. Ese informe no guarda el puntaje de cada heurística, así que las diferencias de 1 o 2 puntos no se pueden atribuir a un cambio concreto: pueden ser de criterio.
+- No hay `PRODUCT.md`. No se usó la superposición del detector en el navegador ni se probó con un lector de pantalla.
+
+## Puntajes
+
+| Medida                                                  | Antes (home anterior, 2026-11-18) | Después (v2)        |
+| ------------------------------------------------------- | --------------------------------- | ------------------- |
+| Crítica del inicio (Nielsen, 8 heurísticas; 7 y 10 n/a) | 26/32 (81 %, Bueno)               | 25/32 (78 %, Bueno) |
+| Crítica del caso (mismas 8)                             | 28/32 (88 %, Bueno)               | 26/32 (81 %, Bueno) |
+| Auditoría técnica                                       | 17/20 (Bueno)                     | 16/20 (Bueno)       |
+
+Los puntajes no subieron. El rediseño cumple lo pedido (grilla, 4 niveles en el inicio, filas iguales), pero esta pasada no da base para afirmar que mejoró en estas escalas.
+
+### Heurísticas
+
+| Heurística                            | Inicio | Caso   | Motivo principal                                                                                                            |
+| ------------------------------------- | ------ | ------ | --------------------------------------------------------------------------------------------------------------------------- |
+| 1. Visibilidad del estado             | 3      | 3      | El idioma activo y los estados del formulario se ven; la navegación no marca la sección actual                              |
+| 2. Relación con el mundo real         | 3      | 3      | Texto llano; el diagrama y el stack usan términos que un reclutador no técnico no conoce                                    |
+| 3. Control y libertad                 | 3      | 4      | Anclas y menú que cierra con Escape; el caso tiene volver al inicio y siguiente proyecto                                    |
+| 4. Consistencia y estándares          | 3      | 3      | Inicio: las filas con portada enlazan enteras y las compactas solo por sus enlaces. Caso: no sigue los 4 niveles de texto   |
+| 5. Prevención de errores              | 3      | 3      | Campos con `maxlength` y tipo de correo; la validación aparece al enviar                                                    |
+| 6. Reconocer antes que recordar       | 4      | 4      | Todo visible y con texto; en móvil, solo la navegación queda detrás de "Menu"                                               |
+| 8. Diseño estético y minimalista      | 3      | 3      | "Download CV" dos veces en la primera pantalla de escritorio; en 375 los tres datos alejan el primer proyecto               |
+| 9. Reconocer y recuperarse de errores | 3      | 3      | Mensaje por campo con el rango esperado y foco en el primero, sin borrar lo escrito (en el caso, solo aplica la página 404) |
+| **Total**                             | **25** | **26** |                                                                                                                             |
+
+Carga cognitiva del inicio: 1 de 8 puntos falla (agrupación: Backend lista 7 tecnologías y las certificaciones van en un solo párrafo). Carga baja.
+
+### Auditoría por dimensión (0 a 4)
+
+| Dimensión                       | Antes     | Después   | Hallazgo principal                                                                                                  |
+| ------------------------------- | --------- | --------- | ------------------------------------------------------------------------------------------------------------------- |
+| Accesibilidad                   | 4         | 3         | axe en 0. No se probó con lector de pantalla y cada fila de proyecto es un enlace con un nombre accesible muy largo |
+| Rendimiento                     | 3         | 3         | Medianas de 96 o más en móvil; el LCP del inicio en móvil es 2,7 s, sobre el umbral de 2,5 s                        |
+| Temas                           | 3         | 3         | Quedan un `text-white` en `Button.tsx` y los colores de `og.tsx`, que no puede usar variables CSS                   |
+| Diseño adaptable                | 4         | 4         | Sin desbordes de 320 a 1440 y sin objetivos táctiles menores de 44 px                                               |
+| Integridad de la implementación | 3         | 3         | Detector en 0; los casos no adoptan la escala v2 y el diagrama no se lee en 375                                     |
+| **Total**                       | **17/20** | **16/20** |                                                                                                                     |
+
+El 4 anterior en accesibilidad tampoco incluía una prueba con lector de pantalla, y las tarjetas ya eran un solo enlace. La baja de ese punto refleja un criterio más estricto; no se midió una regresión.
+
+## Mediciones
+
+| Medida                                                                             | Resultado                  |
+| ---------------------------------------------------------------------------------- | -------------------------- |
+| Detector (inicio EN y ES, 3 casos en 4 URL; 1280×800 y 390×844)                    | 0 hallazgos en 12 escaneos |
+| axe (WCAG 2.0 a 2.2 AA y buenas prácticas; 4 páginas a 320, 375, 768, 1024 y 1440) | 0 violaciones en 20 vistas |
+| Desborde horizontal, mismas 20 vistas                                              | 0                          |
+| Objetivos táctiles menores de 44 px (fuera del texto corrido)                      | 0                          |
+| Un `h1` por página y sin saltos de nivel en `main`                                 | Cumple                     |
+
+El detector no marcó el único P1 de esta ronda: lo encontró la revisión visual.
+
+### Lighthouse local (2026-11-26, mismo código)
+
+Rendimiento (mediana). Escritorio: 100 en todas las páginas medidas.
+
+| Página (móvil)                  | Rendimiento | Corridas |
+| ------------------------------- | ----------- | -------- |
+| `/en` y `/es`                   | 96          | 3        |
+| `/en/projects/payments-service` | 96          | 7        |
+| `/en/projects/qa-cypress`       | 98          | 7        |
+| `/en/projects/purareserva`      | 97          | 3        |
+
+Las primeras series de 3 corridas dieron medianas de 83 y 85 en `payments-service` y de 90 en `qa-cypress`, con corridas de 33 a 99 y el tiempo de bloqueo como causa. Al repetir con 7 corridas subieron a las cifras de la tabla. Se atribuye a ruido del equipo, sin haberlo aislado.
+
+Accesibilidad 100, buenas prácticas 96 y SEO 92. Lo que falla: `errors-in-console` (el script de Analytics responde 404 en local) y `canonical` (en local no coincide con la URL medida). **No se midió en producción**, así que no está confirmado que ahí las cuatro categorías lleguen a 95.
+
+## Hallazgos
+
+No hubo P0. No quedan P0 ni P1 abiertos.
+
+### Corregidos
+
+| Severidad | Hallazgo                                                                                                                                                          | Corrección                                                     |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| P1        | La regla global de `h1` a `h3` estaba fuera de las capas y pisaba las clases de Tailwind: etiquetas, cargos y "More projects" salían en serif y con otro tracking | La regla pasó a `@layer base`. Hay una prueba que lo comprueba |
+| P2        | El enlace de GitHub del pie medía 42 px de ancho en 768, 1024 y 1440 (venía de antes)                                                                             | `min-w-11` en los enlaces del pie                              |
+
+### Abiertos
+
+| Severidad | Hallazgo                                                                                               | Propuesta                            |
+| --------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------ |
+| P2        | En 375 el primer proyecto queda a más de una pantalla. Es el orden aprobado                            | Sin cambio salvo que Frander lo pida |
+| P3        | La navegación no marca la sección actual                                                               | Sin cambio                           |
+| P3        | "Download CV" aparece dos veces en la primera pantalla de escritorio (lo pide el blueprint, 9.1 y 9.2) | Sin cambio                           |
+
+## Actualización 2026-11-27: tres P2 corregidos
+
+Rama `fix/p2-critica-v2`. **Los puntajes de arriba no se volvieron a calcular:** son los de antes de estas correcciones. Capturas de antes y después en `design/pr-p2/`.
+
+| P2 corregido                                    | Corrección                                                                                                                                                                                                               | Cómo se comprueba                                                                               |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| Nombre accesible largo en las filas de proyecto | El enlace envuelve solo el título y lo usa como nombre (`aria-labelledby`); su área de clic y su anillo de foco cubren la fila. Envolver la fila con ese nombre rompía WCAG 2.5.3 (`label-content-name-mismatch` de axe) | e2e: nombre igual al título, clic sobre la portada y un solo anillo de foco                     |
+| Diagrama de `payments-service` ilegible a 375   | Versión vertical por debajo de 600 px con `<picture>`, en inglés y español, con los mismos datos. A 375: títulos de 16 px y textos de 13 px                                                                              | e2e: qué archivo carga cada ancho, en el inicio y en el caso                                    |
+| Casos con tamaños y reparto propios             | Los 4 niveles y la grilla de 12 columnas (`DESIGN.md` 10.7)                                                                                                                                                              | e2e: tamaños a 375, 768, 1024 y 1440 en los 14 casos, desbordes de 320 a 1440 y columnas a 1440 |
+
+Medido sobre el build local: detector 0 hallazgos en 12 escaneos y axe 0 violaciones en 20 vistas. `auditar.mjs` lista como pequeños los enlaces de título de las filas porque mide solo la caja del texto; el área de clic es la fila.
+
+Lighthouse local, rendimiento en móvil (mediana):
+
+| Página                                                    | Rendimiento | Corridas |
+| --------------------------------------------------------- | ----------- | -------- |
+| `/en`, rama                                               | 95          | 7        |
+| `/en`, `main` (`2c63118`), misma máquina y a continuación | 95          | 7        |
+| `/en/projects/payments-service`                           | 95          | 5        |
+| `/es/projects/payments-service`                           | 100         | 5        |
+| `/en/projects/purareserva`                                | 99          | 5        |
+
+Hay mucha dispersión entre corridas en este equipo (de 66 a 100). Otras dos series de `/en` en la rama dieron 92 (5 corridas) y 77 (7 corridas, justo después de compilar, con un tiempo de bloqueo de 1050 ms). El LCP de `/en` en móvil sigue en 2,8 s, igual que en `main`. No se midió en producción.
+
+Observado y sin cambiar: entre 600 y 767 px y en el inicio a 1024 px se usa el diagrama horizontal, y sus textos pequeños quedan en unos 9 a 12 px.
+
+---
+
+# Informe anterior: paso 11 (home anterior)
 
 Objetivos: el inicio (`/en` y `/es`) y el caso (`purareserva`, más los otros cuatro en las pruebas), a 375 y 1440 px. Orden: `critique`, `audit`, `polish`. Hecho el 2026-11-18 contra el build de producción local (`next start`).
 

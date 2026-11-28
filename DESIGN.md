@@ -125,7 +125,7 @@ Mensaje en h1 serif, una línea, dos enlaces en fila. Centrado a la izquierda de
 
 ## 10. Rediseño v2 de la home (aprobado por Frander: 2026-11-26)
 
-Maqueta: `design/maqueta-v2/`. Esta sección reemplaza las escalas de las secciones 3 y 4 y el inicio de la sección 5 (puntos 1 a 7). La grilla y los márgenes valen para todo el sitio. La identidad no cambia: Newsreader, Schibsted Grotesk, fondo cálido y un solo acento. La raíz queda en 16 px para que el espaciado sea exacto; lo que cambia con el ancho es el tamaño del texto.
+Maqueta: `design/maqueta-v2/`. Esta sección reemplaza las escalas de las secciones 3 y 4, el inicio de la sección 5 (puntos 1 a 7) y los tamaños y el reparto del caso de estudio (ver 10.7). La grilla, los márgenes y los 4 niveles de texto valen para el inicio y los casos. La identidad no cambia: Newsreader, Schibsted Grotesk, fondo cálido y un solo acento. La raíz queda en 16 px para que el espaciado sea exacto; lo que cambia con el ancho es el tamaño del texto.
 
 Cinco principios: espacio en blanco, jerarquía, grilla de 12 columnas, contraste y consistencia. Referencias de cofolios.com: Jonathan Lum (filas de proyectos), Grace Ma (datos cortos junto al nombre) y Ethan Chng (el tipo de cada proyecto, que va en su etiqueta y no en grupos). De `design-taste-frontend` 2.5 se toman la alineación, la jerarquía, el contraste y la consistencia. No se usan sus sorteos de paleta y tipografía, su verificador ni la regla de una sección por pantalla: cambiarían la identidad.
 
@@ -154,7 +154,7 @@ Cinco principios: espacio en blanco, jerarquía, grilla de 12 columnas, contrast
 
 | Nivel       | Fuente                                    | 375 | 768 | 1024 | 1440 | Interlineado | Uso                                                                |
 | ----------- | ----------------------------------------- | --- | --- | ---- | ---- | ------------ | ------------------------------------------------------------------ |
-| 1. Display  | Newsreader 500                            | 44  | 64  | 68   | 88   | 1.02         | solo el nombre                                                     |
+| 1. Display  | Newsreader 500                            | 44  | 64  | 68   | 88   | 1.02         | solo el `h1`: el nombre en el inicio y el título en cada caso      |
 | 2. Título   | Newsreader 500                            | 28  | 32  | 32   | 36   | 1.15         | secciones, proyectos con imagen, rol, sobre mí                     |
 | 3. Texto    | Schibsted Grotesk 400 y 500               | 16  | 17  | 17   | 18   | 1.6          | párrafos, interfaz, nombre de fila compacta                        |
 | 4. Etiqueta | Schibsted Grotesk 500, mayúsculas, 0.08em | 13  | 13  | 13   | 13   | 1.5          | "TIPO · 2 tecnologías · contexto", datos del hero, "More projects" |
@@ -192,6 +192,29 @@ Todas pasan AA para texto normal (4.5:1). `line` (1.24:1) es solo decorativo. `c
 
 Mismo marco para las 5: lienzo 16:10 en `surface`; pantalla a 1248 de 1440 px, 96 px a cada lado, 120 px arriba, apoyada en el borde inferior, radio 14 arriba y anillo de 1 px (`ink` al 14 %). Se generan con `design/maqueta-v2/portadas.mjs` y viven en `public/projects/<slug>/portada.webp`; la misma portada se usa en la página del caso.
 
-- `payments-service`: diagrama redibujado a partir del flowchart de su README, con los tokens y las fuentes del sitio, en una versión en inglés y otra en español. El acento marca el camino del outbox. A 375 sus textos no se leen: la imagen funciona como dibujo y el `alt` lo describe.
+- `payments-service`: diagrama redibujado a partir del flowchart de su README, con los tokens y las fuentes del sitio, en inglés y en español, con dos versiones: la horizontal (16:10) y una vertical (`portada-vertical.webp`, 981×1596) para menos de 600 px, que se sirve con `<picture>`. Las dos salen de los mismos datos (`design/maqueta-v2/diagrama-datos.mjs`). A 375 la vertical se ve a la mitad de su lienzo: títulos de 16 px y textos de 13 px. La genera `design/maqueta-v2/diagrama-vertical.mjs`.
 - `nicoya-zmt`: página pública, sin los controles del carrusel.
 - `asada-gamalotal`: página pública del sitio publicado, sin sesión ni datos de personas.
+
+### 10.7 Caso de estudio
+
+Reemplaza los tamaños y el reparto de la sección 5, "Caso de estudio". El orden de los bloques no cambia.
+
+| Bloque                    | 375             | 768                | 1024 y 1440                                                 |
+| ------------------------- | --------------- | ------------------ | ----------------------------------------------------------- |
+| `h1` (Display)            | 1 a 12          | 1 a 12             | 1 a 10                                                      |
+| Resumen y botones         | 1 a 12          | 1 a 12             | 1 a 7                                                       |
+| Rol, contexto, año, stack | apilados        | cuatro en una fila | apilados en 9 a 12, con filete ink, como los datos del hero |
+| Portada                   | 1 a 12          | 1 a 12             | 1 a 12                                                      |
+| Métricas                  | 4 + 4 + 4       | 4 + 4 + 4          | 4 + 4 + 4                                                   |
+| Sección del MDX           | título arriba   | título arriba      | título 1 a 4, contenido 5 a 12                              |
+| Siguiente proyecto        | etiqueta arriba | etiqueta arriba    | etiqueta 1 a 4, título 5 a 12                               |
+
+- **Niveles:** `h1` en Display. Títulos de sección, cifras, `Callout` y siguiente proyecto en Título. Resumen, datos, cuerpo y etiquetas de las métricas en Texto; los `h3` del MDX también, en Schibsted Grotesk 500. Nombres de los datos, pie de las figuras y etiquetas de las métricas en celular en Etiqueta (13 px).
+- **Texto corrido:** `max-width: 54ch` (unos 68 caracteres). Las figuras ocupan toda su columna, más anchas que el texto.
+- **Métricas a menos de 360 px:** se apilan, porque una cifra como "+50.9%" no cabe en un tercio.
+- **Espaciado:** entre secciones, 64 (375), 96 (768 y 1024) y 128 (1440), como en 10.3.
+
+### 10.8 Enlace de las filas de proyecto
+
+El enlace envuelve solo el título y lo usa como nombre accesible (`aria-labelledby`). Su `::after` cubre toda la fila, así que el área de clic y el anillo de foco son los de la fila entera. Envolver la fila entera con ese nombre rompía WCAG 2.5.3, porque el texto visible del enlace incluía la línea y la etiqueta.
