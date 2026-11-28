@@ -1,7 +1,7 @@
 ---
 slug: payments-service
 title: 'Payments service: idempotency, outbox and Kubernetes'
-summary: Java payments backend with idempotent payments, an outbox to RabbitMQ, OAuth2, end-to-end traces, load tests and a Kubernetes deployment.
+summary: 'Java payments backend: idempotent payments, an outbox to RabbitMQ, OAuth2, tracing, load tests and Kubernetes.'
 tagline: 'Idempotent payments, measured under load and deployed on Kubernetes.'
 type: back-end
 role: Back-end developer, solo project
@@ -22,7 +22,7 @@ cardStack:
   - Java 21
   - Spring Boot
 metrics:
-  - value: '6–7 ms'
+  - value: '< 10 ms'
     label: payment p95, from 10 to 100 payments/s
   - value: '124'
     label: automated tests
@@ -50,7 +50,7 @@ It is a portfolio project. The payment provider and the notifications are simula
 
 ## My role
 
-I built it alone, in phases: the base service, observability, load tests, OAuth2, Kubernetes and the wrap-up. For each phase I wrote the plan and set the rule to close it: green CI and measured numbers.
+I built it alone, in phases: the base service, observability, load tests, OAuth2, Kubernetes and the wrap-up. For each phase I reviewed and approved the plan, and set the rule to close it: green CI and measured numbers.
 
 I coded with AI assistance (Claude Code). The decisions, the stop rules and the review of every result were mine.
 
@@ -65,13 +65,14 @@ A transactional outbox saves the event in the same transaction as the payment. A
 <Figure
   src="/projects/payments-service/traza-tempo.webp"
   alt="Trace of one payment in Tempo with spans from the API, the outbox relay and the notifications service under a single root"
+  caption="Screenshot from the first phase. Later I removed the Spring Data and Hibernate spans and the extra SELECT: a payment now has about 25 spans."
 />
 
 **Load tests.** k6 scenarios that run on GitHub Actions: a sweep from 10 to 100 payments/s, a spike from 50 to 250, and 30 clients paying from the same account. The CI requires p95 < 50 ms at 25 payments/s, with 0 % errors.
 
 **OAuth2.** Keycloak issues tokens with client credentials, and the API validates them on its own: signature, expiry, issuer and audience. One role creates payments and another reads them.
 
-**Kubernetes.** My own Helm chart, with startup, readiness and liveness probes and measured memory limits. A workflow brings it up from scratch on a kind cluster on every push and runs the same end-to-end test as Docker Compose.
+**Kubernetes.** My own Helm chart, with startup, readiness and liveness probes and measured memory limits. A workflow brings it up from scratch on a kind cluster on every push to `main` and runs the same end-to-end test as Docker Compose.
 
 ## Key decisions
 
@@ -99,16 +100,16 @@ The token expires on its own, carries roles and audience, and the API validates 
 
 ## Results
 
-- Payment p95 stayed between 6 and 7 ms from 10 to 100 payments/s, with 0 errors in five sweeps.
+- Payment p95 stayed under 10 ms from 10 to 100 payments/s, with 0 errors in five sweeps.
 - A spike from 50 to 250 payments/s had no errors. The connection pool filled first, and latency was back to normal in 1 or 2 seconds.
 - With 30 clients paying from the same account the service reached about 535 payments/s, and the final balance matched exactly in all three runs.
 - 50 parallel payments against a balance for 10: exactly 10 are accepted and the balance never goes below zero.
 - Validating the JWT on every payment costs less than 1 ms at p95.
-- The CI runs 124 tests, the end-to-end test with real tokens, the trace check and the load threshold. A separate workflow brings everything up on Kubernetes from scratch on every push.
+- The CI runs 124 tests, the end-to-end test with real tokens, the trace check and the load threshold. A separate workflow brings everything up on Kubernetes from scratch on every push to `main`.
 
 <Figure
   src="/projects/payments-service/dashboard-carga.webp"
-  alt="Grafana dashboard during a sweep of 5, 25 and 50 payments per second, with p95 in single-digit milliseconds and the DLQ at zero"
+  alt="Grafana dashboard during a sweep of 5, 25 and 50 payments per second, with latency, the outbox draining on its own and the DLQ at zero"
 />
 
 Measuring showed problems the tests did not:

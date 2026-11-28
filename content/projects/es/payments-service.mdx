@@ -1,7 +1,7 @@
 ---
 slug: payments-service
 title: 'Servicio de pagos: idempotencia, outbox y Kubernetes'
-summary: Backend de pagos en Java con pagos idempotentes, outbox hacia RabbitMQ, OAuth2, trazas de punta a punta, pruebas de carga y despliegue en Kubernetes.
+summary: 'Backend de pagos en Java: pagos idempotentes, outbox a RabbitMQ, OAuth2, trazas, pruebas de carga y Kubernetes.'
 tagline: 'Pagos idempotentes, medidos bajo carga y desplegados en Kubernetes.'
 type: back-end
 role: Desarrollador back-end, proyecto individual
@@ -22,7 +22,7 @@ cardStack:
   - Java 21
   - Spring Boot
 metrics:
-  - value: '6–7 ms'
+  - value: '< 10 ms'
     label: p95 de un pago, de 10 a 100 pagos/s
   - value: '124'
     label: pruebas automatizadas
@@ -50,7 +50,7 @@ Es un proyecto de portafolio. El proveedor de pagos y las notificaciones son sim
 
 ## Mi rol
 
-Lo hice solo, por fases: el servicio base, observabilidad, pruebas de carga, OAuth2, Kubernetes y cierre. En cada fase escribí el plan y fijé la regla de cierre: CI en verde y números medidos.
+Lo hice solo, por fases: el servicio base, observabilidad, pruebas de carga, OAuth2, Kubernetes y cierre. En cada fase revisé y aprobé el plan, y fijé la regla de cierre: CI en verde y números medidos.
 
 Programé con asistencia de IA (Claude Code). Las decisiones, los criterios de corte y la revisión de cada resultado fueron míos.
 
@@ -65,13 +65,14 @@ Un outbox transaccional guarda el evento en la misma transacción que el pago. U
 <Figure
   src="/projects/payments-service/traza-tempo.webp"
   alt="Traza de un pago en Tempo con spans de la API, el relay del outbox y el servicio de notificaciones bajo una sola raíz"
+  caption="Captura de la primera fase. Después saqué los spans de Spring Data e Hibernate y el SELECT de más: hoy un pago tiene unos 25 spans."
 />
 
 **Pruebas de carga.** Escenarios de k6 que corren en GitHub Actions: un barrido de 10 a 100 pagos/s, un pico de 50 a 250 y 30 clientes pagando desde la misma cuenta. La CI exige p95 < 50 ms a 25 pagos/s, con 0 % de errores.
 
 **OAuth2.** Keycloak emite los tokens por client credentials y la API los valida sola: firma, vencimiento, emisor y audiencia. Hay un rol para crear pagos y otro para consultarlos.
 
-**Kubernetes.** Un chart de Helm propio, con sondas de arranque, readiness y liveness, y límites de memoria medidos. Un workflow lo levanta desde cero en un clúster kind en cada push y corre la misma prueba de punta a punta que Docker Compose.
+**Kubernetes.** Un chart de Helm propio, con sondas de arranque, readiness y liveness, y límites de memoria medidos. Un workflow lo levanta desde cero en un clúster kind en cada push a `main` y corre la misma prueba de punta a punta que Docker Compose.
 
 ## Decisiones clave
 
@@ -99,16 +100,16 @@ El token vence solo, lleva roles y audiencia, y la API lo valida con la clave p�
 
 ## Resultados
 
-- La p95 de un pago quedó entre 6 y 7 ms de 10 a 100 pagos/s, con 0 errores en cinco barridos.
+- La p95 de un pago quedó por debajo de 10 ms de 10 a 100 pagos/s, con 0 errores en cinco barridos.
 - En un pico de 50 a 250 pagos/s no hubo errores. Lo primero que se llenó fue el pool de conexiones, y la latencia volvió a lo normal en 1 o 2 segundos.
 - Con 30 clientes pagando desde la misma cuenta salieron unos 535 pagos/s, y el saldo final cuadró exacto en las tres corridas.
 - 50 pagos en paralelo contra un saldo para 10: se aceptan exactamente 10 y el saldo nunca baja de cero.
 - Validar el JWT en cada pago cuesta menos de 1 ms en la p95.
-- La CI corre 124 pruebas, la prueba de punta a punta con tokens reales, la traza y el umbral de carga. Un workflow aparte levanta todo en Kubernetes desde cero en cada push.
+- La CI corre 124 pruebas, la prueba de punta a punta con tokens reales, la traza y el umbral de carga. Un workflow aparte levanta todo en Kubernetes desde cero en cada push a `main`.
 
 <Figure
   src="/projects/payments-service/dashboard-carga.webp"
-  alt="Dashboard de Grafana durante un barrido de 5, 25 y 50 pagos por segundo, con la p95 en un dígito de milisegundos y la DLQ en cero"
+  alt="Dashboard de Grafana durante un barrido de 5, 25 y 50 pagos por segundo, con la latencia, el outbox vaciándose solo y la DLQ en cero"
 />
 
 Midiendo encontré problemas que no se veían en las pruebas:
