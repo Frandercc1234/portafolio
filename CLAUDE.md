@@ -27,7 +27,7 @@ Portafolio web de Frander Centeno, desarrollador fullstack en Costa Rica.
 | slug | Proyecto | Fuente del contenido |
 |---|---|---|
 | `purareserva` | Reservas de tours en Guanacaste, Next.js + Supabase + asistente IA | README, `DESIGN.md` y `PRODUCT.md` del repo `Frandercc1234/purareserva`. Demo: https://purareserva.vercel.app |
-| `payments-service` | Backend de pagos con dos microservicios (pagos y notificaciones), Java 21 + Spring Boot 3 + PostgreSQL + RabbitMQ. Contexto `personal`, 2026, `featured: true`, `order: 2` | README y `docs/guia-de-estudio.md` del repo `Frandercc1234/payments-service`. Sin demo |
+| `payments-service` | Backend de pagos con dos microservicios (pagos y notificaciones), Java 21 + Spring Boot 3 + PostgreSQL + RabbitMQ. Contexto `personal`, 2026, `featured: true`, `order: 2` | README, `docs/rendimiento.md` y `docs/guia-de-estudio.md` del repo `Frandercc1234/payments-service`. Sin demo |
 | `turismo-cr` | Dashboard de llegadas internacionales del ICT, Python + DuckDB + Streamlit. Sale de los destacados (`featured: false`) y va en "More projects" | README del repo `Frandercc1234/turismo-cr`. Demo: https://turismo-cr-7juydxs6ebdqwumreibouf.streamlit.app/ |
 | `asada-gamalotal` | Sistema de inventario para una ASADA (práctica profesional), Next.js + Supabase | README del repo `Frandercc1234/asada-gamalotal-inventario` |
 | `pipeline-bccr` | Pipeline diario de indicadores económicos del BCCR con API pública y dashboard, Python + PostgreSQL + NestJS + Next.js | README y documentos del repo `Frandercc1234/pipeline-indicadores-cr`. Demo: https://pipeline-indicadores-cr.vercel.app |

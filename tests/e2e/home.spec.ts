@@ -12,7 +12,7 @@ const TEXT = {
     facts: ['Now', 'Looking for', 'Before'],
     titles: [
       'PuraReserva',
-      'Payments service with microservices',
+      'Payments service: idempotency, outbox and Kubernetes',
       'Maritime Zone system, Nicoya',
       'Costa Rica economic indicators pipeline',
       'ASADA inventory system',
@@ -26,7 +26,7 @@ const TEXT = {
     facts: ['Ahora', 'Busco', 'Antes'],
     titles: [
       'PuraReserva',
-      'Servicio de pagos con microservicios',
+      'Servicio de pagos: idempotencia, outbox y Kubernetes',
       'Sistema de la Zona Marítimo Terrestre, Nicoya',
       'Pipeline de indicadores del BCCR',
       'Sistema de inventario de la ASADA',
