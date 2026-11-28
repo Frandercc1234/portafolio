@@ -60,9 +60,11 @@ describe.each(LOCALES)('proyectos (%s)', (locale) => {
   it('cada imagen referenciada existe en public/', () => {
     for (const { file, raw } of files(locale)) {
       const { data, content } = matter(raw);
-      const refs = [data.cover, ...[...content.matchAll(/src="([^"]+)"/g)].map((m) => m[1])].filter(
-        Boolean,
-      );
+      const refs = [
+        data.cover,
+        data.coverMobile?.src,
+        ...[...content.matchAll(/src="([^"]+)"/g)].map((m) => m[1]),
+      ].filter(Boolean);
       for (const ref of refs) {
         expect(
           fs.existsSync(path.join(process.cwd(), 'public', ref)),
@@ -119,6 +121,7 @@ describe('traducciones', () => {
       expect(q.links).toEqual(p.meta.links);
       // La única portada con texto propio por idioma es el diagrama de payments-service.
       expect(q.cover?.replace('.es.webp', '.webp')).toBe(p.meta.cover);
+      expect(q.coverMobile?.src.replace('.es.webp', '.webp')).toBe(p.meta.coverMobile?.src);
       expect(q.type).toBe(p.meta.type);
       expect(q.cardStack).toEqual(p.meta.cardStack);
       expect(q.featured).toBe(p.meta.featured);

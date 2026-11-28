@@ -4,10 +4,15 @@ import type { MouseEvent, ReactNode } from 'react';
 import { Link, useRouter } from '@/i18n/routing';
 import { navigateWithTransition } from '@/lib/view-transition';
 
-type Props = { href: string; className?: string; children: ReactNode };
+type Props = {
+  href: string;
+  className?: string;
+  'aria-labelledby'?: string;
+  children: ReactNode;
+};
 
-/** Enlace a un caso: la portada ([data-cover]) viaja a la página del caso. */
-export function TransitionLink({ href, className, children }: Props) {
+/** Enlace a un caso: la portada de su fila ([data-card] [data-cover]) viaja a la página del caso. */
+export function TransitionLink({ href, children, ...props }: Props) {
   const router = useRouter();
 
   function onClick(event: MouseEvent<HTMLAnchorElement>) {
@@ -18,12 +23,13 @@ export function TransitionLink({ href, className, children }: Props) {
     navigateWithTransition(
       router,
       href,
-      event.currentTarget.querySelector<HTMLElement>('[data-cover]'),
+      event.currentTarget.closest('[data-card]')?.querySelector<HTMLElement>('[data-cover]') ??
+        null,
     );
   }
 
   return (
-    <Link href={href} className={className} onClick={onClick}>
+    <Link {...props} href={href} onClick={onClick}>
       {children}
     </Link>
   );

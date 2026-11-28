@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
-import { MDXRemote } from 'next-mdx-remote/rsc';
 import { useTranslations } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
+import { CaseBody } from '@/components/project/CaseBody';
 import { CaseHeader } from '@/components/project/CaseHeader';
 import { NextProject } from '@/components/project/NextProject';
 import { ProjectCover } from '@/components/project/ProjectCover';
 import { Results } from '@/components/project/Results';
-import { mdxComponents } from '@/components/mdx';
 import { Link } from '@/i18n/routing';
 import { getProject, getProjectParams, getProjects, type Locale } from '@/lib/content';
 import { pageMetadata } from '@/lib/seo';
@@ -35,10 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 function BackLink() {
   const t = useTranslations('Project');
   return (
-    <Link
-      href="/"
-      className="mt-6 inline-flex min-h-11 items-center text-[15px] text-ink-soft hover:text-ink"
-    >
+    <Link href="/" className="mt-6 inline-flex min-h-11 items-center text-ink-soft hover:text-ink">
       <span aria-hidden="true">←&nbsp;</span>
       {t('back')}
     </Link>
@@ -60,20 +56,12 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         <ProjectCover
           meta={meta}
           priority
-          large
           transitionTarget
-          sizes="(min-width: 1280px) 1280px, (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)"
+          sizes="(min-width: 1440px) 1280px, (min-width: 1024px) calc(100vw - 96px), (min-width: 768px) calc(100vw - 64px), calc(100vw - 48px)"
         />
       </div>
       <Results metrics={meta.metrics} />
-      <article className="case-prose mt-16 md:mt-24">
-        <MDXRemote
-          source={content}
-          components={mdxComponents}
-          // Sin expresiones de JavaScript en el MDX (next-mdx-remote 6 las bloquea por defecto; se deja explícito).
-          options={{ blockJS: true, blockDangerousJS: true }}
-        />
-      </article>
+      <CaseBody content={content} />
       <NextProject next={next} />
     </div>
   );

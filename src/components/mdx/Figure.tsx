@@ -2,7 +2,7 @@ import Image from 'next/image';
 
 type Props = { src: string; alt: string; caption?: string };
 
-/** Figura del caso: solo imágenes de public/projects, más anchas que el texto. */
+/** Figura del caso: solo imágenes de public/projects, en toda la columna, más anchas que el texto. */
 export function Figure({ src, alt, caption }: Props) {
   if (!src.startsWith('/projects/')) {
     throw new Error(`Figure solo acepta imágenes de /projects/: ${src}`);
@@ -14,10 +14,10 @@ export function Figure({ src, alt, caption }: Props) {
         alt={alt}
         width={1440}
         height={900}
-        sizes="(min-width: 1100px) 1000px, 100vw"
+        sizes="(min-width: 1440px) 845px, (min-width: 1024px) 66vw, calc(100vw - 48px)"
         className="h-auto w-full rounded-image"
       />
-      {caption && <figcaption className="mt-2 text-sm text-ink-soft">{caption}</figcaption>}
+      {caption && <figcaption className="fs-label mt-2 text-ink-soft">{caption}</figcaption>}
     </figure>
   );
 }

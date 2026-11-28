@@ -36,6 +36,14 @@ export const projectSchema = z
     // Sin captura real, la portada es un bloque tipográfico: cover y coverAlt faltan juntos.
     cover: z.string().startsWith('/projects/').optional(),
     coverAlt: z.string().min(10).optional(),
+    // Versión vertical de la portada para celular (menos de 600 px). Muestra lo mismo: usa coverAlt.
+    coverMobile: z
+      .object({
+        src: z.string().startsWith('/projects/'),
+        width: z.number().int().positive(),
+        height: z.number().int().positive(),
+      })
+      .optional(),
     // Texto del bloque tipográfico cuando no hay captura (por defecto, el título).
     coverLabel: z.string().max(40).optional(),
     // El demo se duerme (Streamlit Community Cloud): la tarjeta y el caso lo avisan.
@@ -50,6 +58,10 @@ export const projectSchema = z
   .refine((p) => Boolean(p.cover) === Boolean(p.coverAlt), {
     message: 'cover y coverAlt van juntos',
     path: ['coverAlt'],
+  })
+  .refine((p) => !p.coverMobile || Boolean(p.cover), {
+    message: 'coverMobile va junto con cover',
+    path: ['coverMobile'],
   });
 
 export type ProjectMeta = z.infer<typeof projectSchema>;

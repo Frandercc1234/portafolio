@@ -272,48 +272,44 @@ a:hover.underline-draw,
   background-size: 100% 1px;
 }
 
-/* Cuerpo del caso en MDX: columna de 68 caracteres; las figuras salen más anchas. */
-/* 54ch con Schibsted Grotesk son unos 68 caracteres por línea (68ch medía 87). */
-.case-prose {
-  width: min(54ch, 100%);
-  margin-inline: auto;
+/* Cuerpo del caso en MDX (DESIGN.md 10.7). El texto corriente mide 54ch, unos 68 caracteres por
+   línea (68ch medía 87); las figuras ocupan toda la columna. */
+.case-prose > :is(h3, p, ul) {
+  max-width: 54ch;
 }
-.case-prose h2 {
-  margin: 56px 0 16px;
-  font-size: 32px;
-}
-.case-prose h2:first-child {
-  margin-top: 0;
-}
+/* Subtítulos: nivel Texto, con la sans y en peso 500 (no la serif de los h1 a h3). */
 .case-prose h3 {
-  margin: 28px 0 8px;
-  font-size: 24px;
-  letter-spacing: -0.01em;
+  margin: 32px 0 8px;
+  font-family: var(--font-sans);
+  font-size: var(--size-text);
+  line-height: 1.6;
+  letter-spacing: normal;
 }
-.case-prose p {
-  margin-bottom: 16px;
-}
+.case-prose p,
 .case-prose ul {
   margin-bottom: 16px;
-  padding-left: 20px;
+}
+.case-prose > :first-child {
+  margin-top: 0;
+}
+.case-prose > :last-child {
+  margin-bottom: 0;
+}
+.case-prose ul {
+  padding-left: 24px;
   list-style: disc;
 }
 .case-prose a {
   text-decoration: underline;
 }
+/* Mismo cuerpo que el texto; un identificador largo puede partirse en pantallas angostas. */
 .case-prose code {
   border-radius: 4px;
   background: var(--color-surface);
   padding: 0.1em 0.35em;
-  font-size: 0.9em;
-}
-@media (min-width: 768px) {
-  .case-prose h2 {
-    margin-top: 72px;
-    font-size: 40px;
-  }
+  font-size: 1em;
+  overflow-wrap: anywhere;
 }
 .case-fig {
-  width: min(1000px, calc(100vw - 2 * var(--margin)));
-  margin: 40px 0 40px calc(50% - min(500px, 50vw - var(--margin)));
+  margin: 32px 0;
 }

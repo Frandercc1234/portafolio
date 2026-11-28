@@ -18,45 +18,45 @@ export function CaseHeader({ meta }: { meta: ProjectMeta }) {
   ];
 
   return (
-    <header className="pt-6">
-      <h1 className="text-[44px] leading-[1.05] tracking-[-0.025em] md:text-[72px]">
-        {meta.title}
-      </h1>
-      <p className="mt-5 max-w-[36ch] text-xl leading-[1.4] md:text-2xl">{meta.summary}</p>
-      <dl className="mt-10 grid gap-4 border-t border-line pt-6 md:grid-cols-4 md:gap-6">
+    <header className="grid-12 items-start gap-y-8 pt-6">
+      <h1 className="type-display col-span-12 lg:col-span-10">{meta.title}</h1>
+      <div className="col-span-12 lg:col-span-7">
+        <p className="max-w-[44ch]">{meta.summary}</p>
+        {(meta.links.demo || meta.links.repo) && (
+          <div className="mt-8 flex flex-col gap-3 md:flex-row">
+            {meta.links.demo && (
+              <ButtonLink href={meta.links.demo} {...external} className="w-full md:w-auto">
+                {t('demo')}
+                <span className="sr-only"> {layout('external')}</span>
+              </ButtonLink>
+            )}
+            {meta.links.repo && (
+              <ButtonLink
+                href={meta.links.repo}
+                variant="secondary"
+                {...external}
+                className="w-full md:w-auto"
+              >
+                {t('repo')}
+                <span className="sr-only"> {layout('external')}</span>
+              </ButtonLink>
+            )}
+          </div>
+        )}
+        {meta.demoSleeps && <p className="mt-3 text-ink-soft">{t('wakeUp')}</p>}
+      </div>
+      <dl className="col-span-12 grid gap-6 md:grid-cols-4 md:gap-x-[var(--gutter)] lg:col-start-9 lg:col-end-13 lg:grid-cols-1">
         {info.map(([label, value]) => (
-          <div key={label}>
+          <div key={label} className="border-t border-ink pt-3">
             <dt>
               <Eyebrow>{label}</Eyebrow>
             </dt>
-            <dd className="mt-1 text-[15px] font-medium">
+            <dd className="mt-2 font-medium">
               {label === t('stack') ? <TagLine items={meta.stack} /> : value}
             </dd>
           </div>
         ))}
       </dl>
-      {(meta.links.demo || meta.links.repo) && (
-        <div className="mt-8 flex flex-col gap-4 md:flex-row">
-          {meta.links.demo && (
-            <ButtonLink href={meta.links.demo} {...external} className="w-full md:w-auto">
-              {t('demo')}
-              <span className="sr-only"> {layout('external')}</span>
-            </ButtonLink>
-          )}
-          {meta.links.repo && (
-            <ButtonLink
-              href={meta.links.repo}
-              variant="secondary"
-              {...external}
-              className="w-full md:w-auto"
-            >
-              {t('repo')}
-              <span className="sr-only"> {layout('external')}</span>
-            </ButtonLink>
-          )}
-        </div>
-      )}
-      {meta.demoSleeps && <p className="mt-3 text-sm text-ink-soft">{t('wakeUp')}</p>}
     </header>
   );
 }

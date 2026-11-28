@@ -10,6 +10,13 @@ const TEXT = {
     caseLink: /^Case study/,
     repo: /^Repository/,
     facts: ['Now', 'Looking for', 'Before'],
+    titles: [
+      'PuraReserva',
+      'Payments service with microservices',
+      'Maritime Zone system, Nicoya',
+      'Costa Rica economic indicators pipeline',
+      'ASADA inventory system',
+    ],
   },
   es: {
     work: 'Trabajo destacado',
@@ -17,6 +24,13 @@ const TEXT = {
     caseLink: /^Caso de estudio/,
     repo: /^Repositorio/,
     facts: ['Ahora', 'Busco', 'Antes'],
+    titles: [
+      'PuraReserva',
+      'Servicio de pagos con microservicios',
+      'Sistema de la Zona Marítimo Terrestre, Nicoya',
+      'Pipeline de indicadores del BCCR',
+      'Sistema de inventario de la ASADA',
+    ],
   },
 } as const;
 
@@ -69,8 +83,8 @@ for (const locale of ['en', 'es'] as const) {
       // Las filas con portada son esos cinco y van en ese orden.
       const rows = page
         .getByRole('region', { name: TEXT[locale].work })
-        .getByRole('link')
-        .filter({ has: page.getByRole('heading', { level: 3 }) });
+        .getByRole('heading', { level: 3 })
+        .getByRole('link');
       const hrefs = await rows.evaluateAll((els) =>
         els.map((el) => el.getAttribute('href')!.split('/').pop()),
       );
@@ -80,6 +94,49 @@ for (const locale of ['en', 'es'] as const) {
         timeout: 20_000,
       });
       await expect(page.locator('h1')).toBeVisible();
+    });
+
+    test('el nombre accesible de cada tarjeta es solo el título del proyecto', async ({ page }) => {
+      await page.goto(`/${locale}`);
+      const region = page.getByRole('region', { name: TEXT[locale].work });
+      for (const [i, slug] of SLUGS.entries()) {
+        const card = region.locator(`a[href$="/${locale}/projects/${slug}"]`);
+        const title = TEXT[locale].titles[i];
+        await expect(card).toHaveText(title);
+        await expect(card).toHaveAccessibleName(title);
+        await expect(card).toHaveAttribute('aria-labelledby', `project-${slug}-title`);
+        await expect(region.getByRole('link', { name: title, exact: true })).toHaveCount(1);
+      }
+    });
+
+    test('un clic en cualquier parte de la tarjeta abre el caso', async ({ page }) => {
+      await page.goto(`/${locale}`);
+      await page.evaluate(() => document.fonts.ready);
+      const cover = page.locator('#projects [data-cover]').first();
+      await cover.scrollIntoViewIfNeeded();
+      const box = (await cover.boundingBox())!;
+      // Clic sobre la portada, fuera del texto del enlace.
+      await expect(async () => {
+        await page.mouse.click(box.x + box.width / 2, box.y + Math.min(box.height / 2, 200));
+        await expect(page).toHaveURL(new RegExp(`/${locale}/projects/${SLUGS[0]}$`), {
+          timeout: 5_000,
+        });
+      }).toPass({ timeout: 20_000 });
+    });
+
+    test('con el teclado, el anillo de foco rodea toda la tarjeta y solo hay uno', async ({
+      page,
+    }) => {
+      await page.goto(`/${locale}`);
+      await page.locator(`#projects a[href$="/projects/${SLUGS[0]}"]`).focus();
+      await page.keyboard.press('Tab');
+      const link = page.locator(`#projects a[href$="/projects/${SLUGS[1]}"]`);
+      await expect(link).toBeFocused();
+      const outlines = await link.evaluate((el) => [
+        getComputedStyle(el).outlineStyle,
+        getComputedStyle(el, '::after').outlineStyle,
+      ]);
+      expect(outlines).toEqual(['none', 'solid']);
     });
 
     test('"More projects" lista turismo-cr y la suite de QA, sin imagen', async ({ page }) => {
@@ -92,10 +149,9 @@ for (const locale of ['en', 'es'] as const) {
         [0, 'turismo-cr', 'turismo-cr'],
         [1, 'qa-cypress', 'portafolio-qa-cypress'],
       ] as const) {
-        await expect(items.nth(i).getByRole('link', { name: TEXT[locale].caseLink })).toHaveAttribute(
-          'href',
-          `/${locale}/projects/${slug}`,
-        );
+        await expect(
+          items.nth(i).getByRole('link', { name: TEXT[locale].caseLink }),
+        ).toHaveAttribute('href', `/${locale}/projects/${slug}`);
         await expect(items.nth(i).getByRole('link', { name: TEXT[locale].repo })).toHaveAttribute(
           'href',
           `https://github.com/Frandercc1234/${repo}`,
@@ -167,7 +223,8 @@ for (const locale of ['en', 'es'] as const) {
           const out: Record<string, string> = {};
           for (const el of document.querySelectorAll<HTMLElement>('header *, main *, footer *')) {
             // Fuera: lo oculto, lo que solo leen los lectores de pantalla y el widget externo.
-            if (!el.getClientRects().length || el.closest('.sr-only, [aria-hidden="true"]')) continue;
+            if (!el.getClientRects().length || el.closest('.sr-only, [aria-hidden="true"]'))
+              continue;
             if (el.closest('[data-turnstile-slot]')) continue;
             const text = [...el.childNodes].find((n) => n.nodeType === 3 && n.textContent?.trim());
             if (text) out[getComputedStyle(el).fontSize] = text.textContent!.trim().slice(0, 40);
