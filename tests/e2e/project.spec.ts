@@ -114,7 +114,8 @@ for (const locale of ['en', 'es'] as const) {
   test(`la portada de payments-service es vertical solo en celular (${locale})`, async ({
     page,
   }) => {
-    const file = locale === 'es' ? /portada-vertical\.es\.webp/ : /portada-vertical\.webp/;
+    const file =
+      locale === 'es' ? /portada-vertical-v2\.es\.webp/ : /portada-vertical-v2\.webp/;
     for (const path of [`/${locale}/projects/payments-service`, `/${locale}`]) {
       for (const [width, vertical] of [
         [375, true],
@@ -126,7 +127,7 @@ for (const locale of ['en', 'es'] as const) {
         await cover.scrollIntoViewIfNeeded();
         await expect
           .poll(() => cover.evaluate((el: HTMLImageElement) => decodeURIComponent(el.currentSrc)))
-          .toMatch(vertical ? file : /portada(\.es)?\.webp/);
+          .toMatch(vertical ? file : /portada-v2(\.es)?\.webp/);
         const box = (await cover.boundingBox())!;
         expect(box.height > box.width, `${path} a ${width}`).toBe(vertical);
       }

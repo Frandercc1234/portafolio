@@ -74,7 +74,7 @@ for (const [slug, file] of Object.entries(sources)) {
   const info = await sharp(png).webp({ quality: 82 }).toFile(`${OUT}/${slug}.webp`);
   // El diagrama no depende de capturas externas: se publica directo.
   if (slug.startsWith('payments-service')) {
-    const name = slug.replace('payments-service', 'portada');
+    const name = slug.replace('payments-service', 'portada-v2');
     fs.copyFileSync(`${OUT}/${slug}.webp`, `public/projects/payments-service/${name}.webp`);
   }
   console.log(slug, info.width, info.height, Math.round(info.size / 1024), 'KB');
