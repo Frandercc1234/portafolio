@@ -65,7 +65,7 @@ A transactional outbox saves the event in the same transaction as the payment. A
 <Figure
   src="/projects/payments-service/traza-tempo.webp"
   alt="Trace of one payment in Tempo with spans from the API, the outbox relay and the notifications service under a single root"
-  caption="Screenshot from the first phase. Later I removed the Spring Data and Hibernate spans and the extra SELECT: a payment now has about 25 spans."
+  caption="Screenshot from the observability phase, cropped. Later I removed the Spring Data and Hibernate spans and the extra SELECT: a payment now has about 25 spans."
 />
 
 **Load tests.** k6 scenarios that run on GitHub Actions: a sweep from 10 to 100 payments/s, a spike from 50 to 250, and 30 clients paying from the same account. The CI requires p95 < 50 ms at 25 payments/s, with 0 % errors.

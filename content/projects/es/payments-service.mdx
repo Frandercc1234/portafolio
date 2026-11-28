@@ -65,7 +65,7 @@ Un outbox transaccional guarda el evento en la misma transacción que el pago. U
 <Figure
   src="/projects/payments-service/traza-tempo.webp"
   alt="Traza de un pago en Tempo con spans de la API, el relay del outbox y el servicio de notificaciones bajo una sola raíz"
-  caption="Captura de la primera fase. Después saqué los spans de Spring Data e Hibernate y el SELECT de más: hoy un pago tiene unos 25 spans."
+  caption="Captura de la fase de observabilidad, recortada. Después saqué los spans de Spring Data e Hibernate y el SELECT de más: hoy un pago tiene unos 25 spans."
 />
 
 **Pruebas de carga.** Escenarios de k6 que corren en GitHub Actions: un barrido de 10 a 100 pagos/s, un pico de 50 a 250 y 30 clientes pagando desde la misma cuenta. La CI exige p95 < 50 ms a 25 pagos/s, con 0 % de errores.
