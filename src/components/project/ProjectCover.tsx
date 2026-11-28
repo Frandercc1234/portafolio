@@ -57,7 +57,7 @@ export function ProjectCover({ meta, priority = false, sizes, transitionTarget =
     };
     const mobile = meta.coverMobile;
     // Con versión vertical, el marco toma su proporción por debajo de 600 px.
-    const ratio = mobile ? 'aspect-[981/1596] min-[600px]:aspect-[16/10]' : 'aspect-[16/10]';
+    const ratio = mobile ? 'aspect-[981/2076] min-[600px]:aspect-[16/10]' : 'aspect-[16/10]';
     return (
       <div
         data-cover
