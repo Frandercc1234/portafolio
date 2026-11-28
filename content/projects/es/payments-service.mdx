@@ -1,8 +1,8 @@
 ---
 slug: payments-service
-title: Servicio de pagos con microservicios
-summary: Backend de pagos con dos servicios Spring Boot, pagos idempotentes, libro mayor de doble entrada, webhooks firmados y un outbox transaccional hacia RabbitMQ.
-tagline: 'Pagos idempotentes y libro mayor de doble entrada, en dos servicios.'
+title: 'Servicio de pagos: idempotencia, outbox y Kubernetes'
+summary: Backend de pagos en Java con pagos idempotentes, outbox hacia RabbitMQ, OAuth2, trazas de punta a punta, pruebas de carga y despliegue en Kubernetes.
+tagline: 'Pagos idempotentes, medidos bajo carga y desplegados en Kubernetes.'
 type: back-end
 role: Desarrollador back-end, proyecto individual
 context: personal
@@ -11,19 +11,21 @@ stack:
   - Java 21
   - Spring Boot
   - PostgreSQL
-  - Flyway
   - RabbitMQ
+  - Keycloak
+  - OpenTelemetry
+  - k6
+  - Kubernetes
   - Testcontainers
-  - Docker Compose
   - GitHub Actions
 cardStack:
   - Java 21
   - Spring Boot
 metrics:
-  - value: '96'
+  - value: '6–7 ms'
+    label: p95 de un pago, de 10 a 100 pagos/s
+  - value: '124'
     label: pruebas automatizadas
-  - value: '2'
-    label: microservicios
   - value: '10/50'
     label: pagos paralelos aceptados
 links:
@@ -40,66 +42,85 @@ order: 2
 
 ## Problema
 
-Los sistemas de pago fallan de formas muy específicas. Un cliente reintenta una petición por un corte de red y se le cobra dos veces. Dos pagos gastan el mismo saldo. Un proveedor reenvía una confirmación. Alguien falsifica un webhook. La aplicación se cae entre guardar un pago y avisar a otro servicio.
+Los sistemas de pago fallan de formas muy específicas. Un cliente reintenta por un corte de red y se le cobra dos veces. Dos pagos gastan el mismo saldo. La aplicación se cae entre guardar un pago y avisar a otro servicio.
 
-Este proyecto es una implementación pequeña de la defensa contra cada uno de esos problemas, y cada defensa tiene su prueba.
+Primero construí la defensa contra cada uno de esos casos, cada una con su prueba. Después llevé el mismo servicio a una segunda etapa: medirlo bajo carga, protegerlo con OAuth2 y desplegarlo en Kubernetes, sin gastar dinero.
 
-Es un proyecto de portafolio. El proveedor de pagos es simulado, las notificaciones son simuladas y no hay dinero real.
+Es un proyecto de portafolio. El proveedor de pagos y las notificaciones son simulados, y no hay dinero real.
 
 ## Mi rol
 
-Lo hice yo solo: la API, el relay del outbox, el servicio de notificaciones, las pruebas y el CI.
+Lo hice solo, por fases: el servicio base, observabilidad, pruebas de carga, OAuth2, Kubernetes y cierre. En cada fase escribí el plan y fijé la regla de cierre: CI en verde y números medidos.
+
+Programé con asistencia de IA (Claude Code). Las decisiones, los criterios de corte y la revisión de cada resultado fueron míos.
 
 ## Qué construí
 
-Dos servicios, dos bases de datos y un broker. No comparten código ni tablas. Solo comparten el contrato del evento, en su versión 1.
+**La base.** Una API en Java 21 y Spring Boot 3.5 que crea pagos con `POST /payments` y exige el header `Idempotency-Key`. Cada pago escribe un débito y un crédito en un libro mayor de doble entrada. Un webhook del proveedor, firmado con HMAC-SHA256, confirma o rechaza el pago.
 
-**payments-service** es una API en Java 21 y Spring Boot 3.5. Abre cuentas en CRC o USD, con montos en centavos enteros. Crea pagos con `POST /payments`, que exige el header `Idempotency-Key`. Cada pago escribe un débito y un crédito en un libro mayor de doble entrada donde solo se agregan filas. Un webhook del proveedor confirma o rechaza el pago. Su firma es HMAC-SHA256 sobre el cuerpo crudo. Un pago rechazado se revierte con dos asientos nuevos. Los errores siguen RFC 7807 y Swagger UI documenta la API.
+Un outbox transaccional guarda el evento en la misma transacción que el pago. Un relay aparte lo publica en RabbitMQ y un servicio de notificaciones lo consume sin duplicar. Lo que no se puede procesar va a una cola de mensajes muertos (DLQ). Las pruebas corren contra PostgreSQL y RabbitMQ reales, con Testcontainers.
 
-**notifications-service** consume los eventos de pago y guarda una notificación por cada uno. Las notificaciones son simuladas: solo guarda un registro con el canal `LOG`.
+**Observabilidad.** Cada pago genera una traza que cruza la API, el relay y el consumidor, con OpenTelemetry y Tempo. Un dashboard de Grafana muestra pagos por segundo, latencia p50/p95/p99, el outbox pendiente y la DLQ.
 
-Entre los dos hay un outbox transaccional. El evento se escribe en la misma transacción de base de datos que el pago. Un proceso aparte, el relay, lee los eventos pendientes cada 500 ms y los publica en un exchange de tipo topic de RabbitMQ, con confirmaciones del publicador. El consumidor es idempotente. Un mensaje que no se puede procesar va a una cola de mensajes muertos (DLQ) después de tres reintentos.
+<Figure
+  src="/projects/payments-service/traza-tempo.webp"
+  alt="Traza de un pago en Tempo con spans de la API, el relay del outbox y el servicio de notificaciones bajo una sola raíz"
+/>
 
-Cada servicio tiene su propia base PostgreSQL y sus migraciones de Flyway. `docker compose up --build` levanta todo: PostgreSQL, RabbitMQ, la API, el relay y el servicio de notificaciones. Un script de prueba de humo corre el flujo completo de punta a punta, y GitHub Actions compila, prueba y lo corre en cada push.
+**Pruebas de carga.** Escenarios de k6 que corren en GitHub Actions: un barrido de 10 a 100 pagos/s, un pico de 50 a 250 y 30 clientes pagando desde la misma cuenta. La CI exige p95 < 50 ms a 25 pagos/s, con 0 % de errores.
+
+**OAuth2.** Keycloak emite los tokens por client credentials y la API los valida sola: firma, vencimiento, emisor y audiencia. Hay un rol para crear pagos y otro para consultarlos.
+
+**Kubernetes.** Un chart de Helm propio, con sondas de arranque, readiness y liveness, y límites de memoria medidos. Un workflow lo levanta desde cero en un clúster kind en cada push y corre la misma prueba de punta a punta que Docker Compose.
 
 ## Decisiones clave
 
-### La idempotencia vive en la base de datos
+### La idempotencia y el saldo se defienden en la base de datos
 
-La clave se reclama con `INSERT … ON CONFLICT DO NOTHING`, en la misma transacción que crea el pago. La misma clave con el mismo cuerpo devuelve el mismo resultado. La misma clave con otro cuerpo devuelve 409. Un intento fallido hace rollback también de la clave, así que no queda consumida. Pude haber comprobado "si existe, no inserto" en Java, pero hay una carrera entre el `SELECT` y el `INSERT`. También descarté una caché en memoria, que se pierde al reiniciar y falla con varias instancias, y Redis, que agrega una pieza de infraestructura que no hace falta.
+La clave se reclama con `INSERT … ON CONFLICT DO NOTHING`, en la misma transacción que crea el pago. Cada pago bloquea sus dos cuentas con `SELECT … FOR UPDATE`, siempre por ID ascendente, así que dos pagos opuestos no se bloquean entre sí.
 
-### Bloqueo pesimista de filas, siempre en el mismo orden
+Descarté comprobar "si existe, no inserto" en Java, porque hay una carrera entre el `SELECT` y el `INSERT`. También descarté el bloqueo optimista con `@Version`: con muchos pagos sobre una sola cuenta produce una avalancha de reintentos.
 
-Cada pago bloquea las dos cuentas con `SELECT … FOR UPDATE`, por ID ascendente. Como el orden es fijo, un pago de A a B y uno de B a A no se bloquean entre sí. Pude haber usado bloqueo optimista con `@Version` y reintentos. Con contención sobre una sola cuenta produce una avalancha de reintentos. Con bloqueo pesimista cada pago espera su turno y el resultado es determinista. El costo es que los pagos de una misma cuenta se serializan.
+### Un outbox transaccional que no corta la traza
 
-### Un outbox transaccional, con un relay aparte
+La base y el broker no comparten transacción. Si publico dentro de `POST /payments` y la aplicación muere entre el commit y la publicación, el pago existe y nadie se entera. Por eso el evento se guarda con el pago y lo publica un relay aparte.
 
-La base de datos y el broker no comparten transacción. Si publico dentro de `POST /payments` y la aplicación muere entre el commit y la publicación, el pago existe y nadie se entera. Descarté eso, y también publicar después del commit con un `@TransactionalEventListener`, que tiene el mismo hueco. Descarté además CDC con Debezium: resuelve el mismo problema, pero suma Kafka Connect, demasiada infraestructura para este alcance.
+El outbox también guarda el `traceparent` de la petición. Así el relay publica dentro de la misma traza y el consumidor la sigue. Descarté CDC con Debezium: resuelve lo mismo, pero suma Kafka Connect, demasiada infraestructura para este alcance.
 
-El relay corre como un proceso propio, así que la API nunca habla con RabbitMQ. Descarté un hilo `@Scheduled` dentro de la API, que es más simple pero ata la API al broker.
+### Medir antes de fijar un número
 
-La entrega es al menos una vez. Descarté "exactamente una vez": no existe entre dos sistemas sin una transacción distribuida. En su lugar, el consumidor es idempotente.
+El umbral de la CI, los límites de memoria y la configuración de Tempo salieron de mediciones, no de estimaciones. La API llegó a 506 MiB con OAuth2 y el agente de OpenTelemetry, así que el límite quedó en 608 MiB: lo medido más un 20 %.
 
-### Pruebas contra PostgreSQL y RabbitMQ reales
+Medí en GitHub Actions y no en mi máquina. Con 7,4 GB de RAM, Windows paginaba la VM de Docker y las corridas no se podían comparar. Como el procesador del runner cambia entre corridas, solo comparo corridas del mismo job.
 
-Las pruebas usan Testcontainers. Descarté H2 y un broker simulado, porque no implementan igual `FOR UPDATE`, `ON CONFLICT`, los niveles de aislamiento ni las confirmaciones del publicador. Eso es justo lo que quería probar.
+### OAuth2 con client credentials en lugar de API keys
+
+El token vence solo, lleva roles y audiencia, y la API lo valida con la clave pública en caché, sin llamar a Keycloak en cada pago. Descarté las API keys: no vencen y habría que guardarlas y rotarlas en la base.
 
 ## Resultados
 
-Los dos servicios suman 96 pruebas automatizadas: 87 en payments-service y 9 en notifications-service.
+- La p95 de un pago quedó entre 6 y 7 ms de 10 a 100 pagos/s, con 0 errores en cinco barridos.
+- En un pico de 50 a 250 pagos/s no hubo errores. Lo primero que se llenó fue el pool de conexiones, y la latencia volvió a lo normal en 1 o 2 segundos.
+- Con 30 clientes pagando desde la misma cuenta salieron unos 535 pagos/s, y el saldo final cuadró exacto en las tres corridas.
+- 50 pagos en paralelo contra un saldo para 10: se aceptan exactamente 10 y el saldo nunca baja de cero.
+- Validar el JWT en cada pago cuesta menos de 1 ms en la p95.
+- La CI corre 124 pruebas, la prueba de punta a punta con tokens reales, la traza y el umbral de carga. Un workflow aparte levanta todo en Kubernetes desde cero en cada push.
 
-- 50 pagos en paralelo contra un saldo para 10: se aceptan exactamente 10 y el saldo nunca baja de cero. La prueba se repite 5 veces.
-- 40 pagos opuestos al mismo tiempo terminan sin deadlocks.
-- 10 peticiones simultáneas con la misma clave crean un solo pago.
-- Con RabbitMQ detenido, `POST /payments` sigue respondiendo 201. El evento sale cuando el broker vuelve. Lo comprobé deteniendo el contenedor.
-- Diez copias del mismo mensaje producen una sola notificación, y ninguna termina en la DLQ.
+<Figure
+  src="/projects/payments-service/dashboard-carga.webp"
+  alt="Dashboard de Grafana durante un barrido de 5, 25 y 50 pagos por segundo, con la p95 en un dígito de milisegundos y la DLQ en cero"
+/>
 
-Validé las pruebas críticas con mutaciones. Sin `@Lock(PESSIMISTIC_WRITE)` fallan las 6 pruebas de concurrencia. Sin el bloqueo de filas del relay falla la prueba de dos relays.
+Midiendo encontré problemas que no se veían en las pruebas:
+
+- **Un `SELECT` de más antes de cada `INSERT`.** Con el UUID asignado en el código, Spring Data hacía `merge` en lugar de `persist`. Lo arreglé con `Persistable`, después de una prueba que contaba las sentencias y fallaba. Son 5 consultas menos por pago: unas 77.000 lecturas por índice menos en 3 minutos a 100 pagos/s.
+- **Tempo se colgaba sin morir.** Docker lo seguía mostrando "running". Los bloques se acumulaban de una corrida a otra; lo arreglé con bloques de 1 minuto, 2 horas de retención y límites de ingesta, y ahora Prometheus y la CI detectan si deja de responder.
+- **RabbitMQ gastaba CPU sin trabajo.** Los schedulers de Erlang giraban en vacío. Sin ese busy-wait, el uso en reposo bajó de 61 % a 42 % de un núcleo.
 
 ## Qué haría después
 
-- Modelar retenciones y saldos disponibles. El dinero se mueve al crear el pago, así que una reversión responde 422 si el destino ya lo gastó.
-- Agregar autenticación, entre el cliente y la API y entre los servicios. Hoy no hay ninguna, y las claves de idempotencia no están ligadas a un cliente.
-- Clasificar los errores del consumidor, para que un mensaje ilegible vaya directo a la DLQ, y agregar una herramienta para reprocesar mensajes desde ella.
-- Agregar pruebas de contrato entre los dos servicios. Hoy cada uno prueba su propia copia del evento.
-- Migrar a Spring Boot 4. El proyecto usa 3.5.16, la última línea 3.x, y Spring Initializr ahora solo ofrece la 4.x.
+- Ligar la `Idempotency-Key` al cliente que paga. Hoy es global, y un comercio podría recibir la respuesta guardada del pago de otro.
+- Agregar el dueño de cada cuenta, para que un comercio solo pague desde sus propias cuentas.
+- Resolver por qué Tempo deja de responder tras unos 10 minutos de carga alta. La sospecha es la compactación.
+- Modelar retenciones y saldos disponibles. Hoy el dinero se mueve al crear el pago.
+- Probar el despliegue en un clúster real con más de un nodo y más de una réplica.
