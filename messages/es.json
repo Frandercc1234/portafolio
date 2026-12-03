@@ -33,11 +33,11 @@
       "facts": {
         "now": {
           "label": "Ahora",
-          "text": "Graduado en Ingeniería en Sistemas (UNA, 2025). Últimamente: microservicios con Spring Boot y QA automatizado con Cypress. Costa Rica, UTC-6."
+          "text": "Graduado en Ingeniería en Sistemas (UNA, 2026). Últimamente: microservicios con Spring Boot y QA automatizado con Cypress. Costa Rica, UTC-6."
         },
         "looking": {
           "label": "Busco",
-          "text": "Puestos full stack, back-end o QA, y proyectos freelance."
+          "text": "Puestos full stack, back-end, QA o análisis de datos, y proyectos freelance."
         },
         "before": {
           "label": "Antes",
@@ -76,7 +76,7 @@
     },
     "about": {
       "title": "Sobre mí",
-      "text": "Planifico antes de escribir código y pruebo en un celular real antes de dar una función por terminada. Busco un puesto full stack, back-end o QA donde pueda seguir construyendo y aprendiendo."
+      "text": "Planifico antes de escribir código y pruebo en un celular real antes de dar una función por terminada. Busco un puesto full stack, back-end, QA o análisis de datos donde pueda seguir construyendo y aprendiendo."
     },
     "contact": {
       "title": "Contacto",

@@ -33,11 +33,11 @@
       "facts": {
         "now": {
           "label": "Now",
-          "text": "Systems Engineering graduate (UNA, 2025). Lately: microservices with Spring Boot and automated QA with Cypress. Costa Rica, UTC-6."
+          "text": "Systems Engineering graduate (UNA, 2026). Lately: microservices with Spring Boot and automated QA with Cypress. Costa Rica, UTC-6."
         },
         "looking": {
           "label": "Looking for",
-          "text": "Full stack, back-end or QA roles, and freelance projects."
+          "text": "Full stack, back-end, QA or data analysis roles, and freelance projects."
         },
         "before": {
           "label": "Before",
@@ -76,7 +76,7 @@
     },
     "about": {
       "title": "About me",
-      "text": "I plan before I write code, and I test on a real phone before I call a feature done. I am looking for a full stack, back-end or QA role where I can keep building and learning."
+      "text": "I plan before I write code, and I test on a real phone before I call a feature done. I am looking for a full stack, back-end, QA or data analysis role where I can keep building and learning."
     },
     "contact": {
       "title": "Contact",
