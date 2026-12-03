@@ -27,7 +27,7 @@ export const timeline: TimelineEntry[] = [
   },
   {
     id: 'education',
-    period: { en: '2025', es: '2025' },
+    period: { en: '2026', es: '2026' },
     title: {
       en: 'Systems Engineering, Universidad Nacional',
       es: 'Ingeniería en Sistemas, Universidad Nacional',
