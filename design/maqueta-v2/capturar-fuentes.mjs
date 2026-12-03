@@ -6,10 +6,13 @@ const OUT = 'design/capturas/maqueta-v2';
 const browser = await chromium.launch();
 const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 
+// Opcional: nombres a capturar, por ejemplo `node design/maqueta-v2/capturar-fuentes.mjs asada`.
+const only = process.argv.slice(2);
 for (const [name, url] of [
   ['nicoya', 'https://zmtmn-usuarios.municoya.go.cr'],
   ['asada', 'https://asada-gamalotal-inventario.vercel.app/'],
 ]) {
+  if (only.length && !only.includes(name)) continue;
   const page = await context.newPage();
   await page.goto(url, { waitUntil: 'networkidle', timeout: 60_000 });
   await page.waitForTimeout(2500);
