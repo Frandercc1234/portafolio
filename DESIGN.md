@@ -194,7 +194,7 @@ Mismo marco para las 5: lienzo 16:10 en `surface`; pantalla a 1248 de 1440 px, 9
 
 - `payments-service`: sus archivos llevan `-v2` en el nombre (`portada-v2.webp`). Al cambiar una imagen publicada se cambia también el nombre, para que la caché no sirva la anterior. Es un diagrama redibujado y resumido a partir del flowchart de su README (comercio, Keycloak, la observabilidad en un solo bloque y un marco «Compose o Kubernetes (Helm)» con lo que despliega el repo), con los tokens y las fuentes del sitio, en inglés y en español, con dos versiones: la horizontal (16:10) y una vertical (`portada-vertical-v2.webp`, 981×2076) para menos de 600 px, que se sirve con `<picture>`. Las dos salen de los mismos datos (`design/maqueta-v2/diagrama-datos.mjs`). A 375 la vertical se ve a la mitad de su lienzo: títulos de 16 px y textos de 13 px. La genera `design/maqueta-v2/diagrama-vertical.mjs`.
 - `nicoya-zmt`: página pública, sin los controles del carrusel.
-- `asada-gamalotal`: página pública del sitio publicado, sin sesión ni datos de personas.
+- `asada-gamalotal`: página pública del sitio publicado, sin sesión ni datos de personas (arriba de la landing: barra de navegación, título y botones). El archivo es `portada-v2.webp`: se cambió el nombre al reemplazar la captura para que la caché de imágenes no sirva la anterior.
 
 ### 10.7 Caso de estudio
 

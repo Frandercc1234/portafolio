@@ -77,6 +77,10 @@ for (const [slug, file] of Object.entries(sources)) {
     const name = slug.replace('payments-service', 'portada-v2');
     fs.copyFileSync(`${OUT}/${slug}.webp`, `public/projects/payments-service/${name}.webp`);
   }
+  // La portada de asada-gamalotal también se publica directo (nombre con -v2 para esquivar la caché de imágenes).
+  if (slug === 'asada-gamalotal') {
+    fs.copyFileSync(`${OUT}/${slug}.webp`, 'public/projects/asada-gamalotal/portada-v2.webp');
+  }
   console.log(slug, info.width, info.height, Math.round(info.size / 1024), 'KB');
 }
 await browser.close();
