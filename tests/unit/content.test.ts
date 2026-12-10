@@ -150,7 +150,7 @@ describe('inicio', () => {
     // "REST" no es una tecnología de ningún frontmatter: la respaldan las API HTTP de estos casos.
     const apis = ['payments-service', 'pipeline-bccr'];
     const used = projects.flatMap((p) => p.stack);
-    for (const item of stackGroups.flatMap((g) => g.items)) {
+    for (const item of stackGroups.flatMap((g) => g.items.map((i) => i.name))) {
       if (item === 'REST') {
         expect(projects.map((p) => p.slug)).toEqual(expect.arrayContaining(apis));
         continue;
@@ -159,6 +159,14 @@ describe('inicio', () => {
         used.some((t) => t === item || t.startsWith(`${item} `)),
         `sin respaldo: ${item}`,
       ).toBe(true);
+    }
+  });
+
+  it('cada tecnología del stack tiene su icono en public/icons/stack/', () => {
+    for (const { name, icon } of stackGroups.flatMap((g) => g.items)) {
+      if (icon === 'rest') continue; // SVG propio, en línea.
+      const file = path.join(process.cwd(), 'public', 'icons', 'stack', `${icon}.svg`);
+      expect(fs.existsSync(file), `falta el icono de ${name}: ${icon}.svg`).toBe(true);
     }
   });
 });
