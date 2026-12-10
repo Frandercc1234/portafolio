@@ -7,7 +7,9 @@
     "skipToContent": "Saltar al contenido",
     "name": "Frander Centeno",
     "nav": {
+      "about": "Sobre mí",
       "projects": "Proyectos",
+      "stack": "Stack",
       "experience": "Experiencia",
       "contact": "Contacto"
     },
@@ -21,15 +23,16 @@
       "built": "Hecho con Next.js, desplegado en Vercel",
       "rights": "Frander Centeno"
     },
-    "external": "(se abre en una pestaña nueva)"
+    "external": "(se abre en una pestaña nueva)",
+    "intro": {
+      "roles": "Desarrollador Full Stack|Automatización QA|Analista de datos"
+    }
   },
   "Home": {
     "hero": {
       "role": "Desarrollador full stack",
       "value": "Construyo aplicaciones web y dashboards de datos para pymes e instituciones públicas.",
       "location": "Costa Rica, UTC-6",
-      "cv": "Descargar CV",
-      "contact": "Contacto",
       "facts": {
         "now": {
           "label": "Ahora",
@@ -43,6 +46,26 @@
           "label": "Antes",
           "text": "Práctica en la ASADA Gamalotal (2025) y un proyecto universitario para la Municipalidad de Nicoya (2024–2025)."
         }
+      },
+      "status": "Disponible para puestos full stack y proyectos freelance",
+      "marquee": "Tecnologías con las que trabajo",
+      "roles": {
+        "0": {
+          "name": "Desarrollador Full Stack",
+          "tools": "Next.js · React · Supabase"
+        },
+        "1": {
+          "name": "Automatización QA",
+          "tools": "Playwright · Cypress · Vitest"
+        },
+        "2": {
+          "name": "Desarrollador Back-End",
+          "tools": "Spring Boot · NestJS · PostgreSQL"
+        },
+        "3": {
+          "name": "Analista de datos",
+          "tools": "Python · DuckDB · Streamlit"
+        }
       }
     },
     "featured": {
@@ -53,7 +76,7 @@
         "university": "Universidad",
         "client": "Cliente"
       },
-      "more": "Más proyectos",
+      "more": "Otros proyectos",
       "type": {
         "web": "Web",
         "back-end": "Back-end",
@@ -93,7 +116,8 @@
         "email": "Ingresá un correo válido.",
         "message": "Escribí un mensaje (20 a 2000 caracteres)."
       },
-      "turnstileSlot": "Aquí va la verificación anti-spam"
+      "turnstileSlot": "Aquí va la verificación anti-spam",
+      "endCta": "¿Querés la historia completa?"
     }
   },
   "Project": {

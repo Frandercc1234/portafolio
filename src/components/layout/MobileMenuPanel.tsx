@@ -2,7 +2,7 @@
 
 import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from 'motion/react';
 
-type Item = { href: string; label: string };
+type Item = { id?: string; href: string; label: string };
 
 type Props = {
   open: boolean;
@@ -31,7 +31,7 @@ export default function MobileMenuPanel({ open, items, cvHref, cvLabel, onNaviga
             animate={{ ...shown, transition: { duration: 0.2, ease: EASE_OUT } }}
             exit={{ ...hidden, transition: { duration: 0.15, ease: EASE_OUT } }}
             style={{ transformOrigin: 'top' }}
-            className="absolute inset-x-0 top-full z-40 border-b border-line bg-paper px-[var(--margin)] py-4 shadow-[0_12px_24px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]"
+            className="absolute inset-x-0 top-full z-40 border-b border-line bg-paper px-[var(--margin)] py-4 shadow-[0_16px_32px_rgb(0_0_0/0.6)]"
           >
             <ul className="flex flex-col">
               {items.map((item) => (

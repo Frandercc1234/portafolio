@@ -1,14 +1,15 @@
 @import 'tailwindcss';
+@import './stack-icons.css';
 
-/* Tokens de DESIGN.md (paso 3). */
+/* Tokens del tema oscuro (DESIGN.md 11.1, maqueta design/maqueta-oscura-v4/). */
 @theme {
-  --color-paper: #faf8f5;
-  --color-surface: #f2efea;
-  --color-ink: #1a1917;
-  --color-ink-soft: #5e5a54;
-  --color-line: #e4e0d9;
-  --color-accent: #c2410c;
-  --color-accent-strong: #9a3412;
+  --color-paper: #0a0a0b;
+  --color-surface: #121214;
+  --color-ink: #f5f3ef;
+  --color-ink-soft: #a8a39a;
+  --color-line: #26252a;
+  --color-accent: #ff8a4c;
+  --color-accent-strong: #ffa574;
 
   --font-serif: var(--font-newsreader), Georgia, 'Times New Roman', serif;
   --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
@@ -19,46 +20,40 @@
   --container-page: 80rem;
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
 
-  /* Ancho de diseño de escritorio (DESIGN.md 10.1). */
   --breakpoint-wide: 90rem;
 }
 
-/* Grilla y tipografía (DESIGN.md 10.1 y 10.2). La raíz queda en 16 px para que el espaciado sea exacto. */
+/* Márgenes y separación entre secciones de la maqueta: 24 y 80 px en móvil; 48 y 112 desde 768;
+   128 desde 1280. El contenedor llega a 1280 px (a 1440 quedan 80 px a cada lado). */
 :root {
   --margin: 24px;
   --gutter: 12px;
+  --sec: 80px;
   --size-display: 44px;
   --size-title: 28px;
   --size-text: 16px;
   --size-label: 13px;
+  color-scheme: dark;
 }
 @media (min-width: 768px) {
   :root {
-    --margin: 32px;
-    --gutter: 16px;
-    --size-display: 64px;
+    --margin: 48px;
+    --gutter: 24px;
+    --sec: 112px;
+    --size-display: 72px;
     --size-title: 32px;
     --size-text: 17px;
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   :root {
-    --margin: 48px;
-    --gutter: 24px;
-    --size-display: 68px;
-  }
-}
-@media (min-width: 1440px) {
-  :root {
-    --margin: 80px;
-    --size-display: 88px;
-    --size-title: 36px;
-    --size-text: 18px;
+    --sec: 128px;
   }
 }
 
 html {
   scroll-behavior: auto;
+  scroll-padding-top: 80px;
 }
 
 body {
@@ -66,11 +61,10 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: var(--size-text);
-  line-height: 1.6;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
-/* En la capa base: así las clases (type-label, type-text, leading-*) pueden cambiar estos valores. */
 @layer base {
   h1,
   h2,
@@ -83,19 +77,17 @@ body {
   }
 }
 
-/* Sin palabras sueltas en la última línea de los párrafos. */
 p,
 li,
 dd {
   text-wrap: pretty;
 }
 
-/* Superficies del navegador con la paleta del sitio. */
 :root {
   accent-color: var(--color-accent);
 }
 ::selection {
-  background: color-mix(in srgb, var(--color-accent) 22%, var(--color-paper));
+  background: color-mix(in srgb, var(--color-accent) 35%, var(--color-paper));
   color: var(--color-ink);
 }
 input,
@@ -112,109 +104,24 @@ a {
   outline-offset: 2px;
 }
 
-/* Movimiento (DESIGN.md 6 y design/movimiento.md): solo transform y opacity, salida con ease-out fuerte. */
-@keyframes enter-up {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* Entrada del hero: una vez al cargar, escalonada y con retrasos no uniformes. */
-.enter {
-  animation: enter-up 500ms var(--ease-out-strong) both;
-}
-.enter-1 {
-  animation-delay: 0ms;
-}
-.enter-2 {
-  animation-delay: 60ms;
-}
-.enter-3 {
-  animation-delay: 120ms;
-}
-.enter-4 {
-  animation-delay: 190ms;
-}
-.enter-5 {
-  animation-delay: 270ms;
-}
-
-.fade-in {
-  animation: fade-in 200ms var(--ease-out-strong) both;
-}
-
-/* Sin View Transitions, la página del caso entra con un fundido (solo opacidad). */
-@supports not (view-transition-name: none) {
-  .vt-fallback {
-    animation: fade-in 200ms var(--ease-out-strong) both;
-  }
-}
-
-/* Transición de la portada de la tarjeta a la del caso. */
-::view-transition-group(project-cover) {
-  animation-duration: 320ms;
-  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
-}
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 200ms;
-  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-/* Con movimiento reducido: sin desplazamientos. Quedan solo los cambios de opacidad. */
-@media (prefers-reduced-motion: reduce) {
-  /* Se conservan las transiciones de color y opacidad (son la respuesta al puntero);
-     transform queda fuera de la lista, así que el hover y la presión cambian sin desplazarse. */
-  *,
-  *::before,
-  *::after {
-    transition-property:
-      color, background-color, border-color, text-decoration-color, opacity !important;
-  }
-  .enter,
-  .vt-fallback {
-    animation: none !important;
-  }
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
-}
-
-/* Contenedor de página: 1280 px máximo; el margen cambia con el ancho. */
+/* Contenedor de página: 1280 px máximo. */
 @utility wrap {
   width: calc(100% - 2 * var(--margin));
   max-width: 1280px;
   margin-inline: auto;
 }
 
-/* Grilla de 12 columnas. */
 @utility grid-12 {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gutter);
 }
 
-/* Los cuatro niveles. El texto corriente es el del body. */
 @utility type-display {
   font-family: var(--font-serif);
   font-size: var(--size-display);
   font-weight: 500;
-  line-height: 1.02;
+  line-height: 1.05;
   letter-spacing: -0.025em;
 }
 @utility type-title {
@@ -235,33 +142,15 @@ a {
   font-family: var(--font-sans);
   font-size: var(--size-label);
   font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: 0.08em;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
-
-/* Texto pequeño sin mayúsculas (pie, selector de idioma): mismo cuerpo que la etiqueta. */
 @utility fs-label {
   font-size: var(--size-label);
 }
 
-/* Solo se cargan los pesos 400 y 500: el énfasis usa 500. */
-b,
-strong {
-  font-weight: 500;
-}
-
-/* Etiqueta de proyecto: una sola línea. En pantallas angostas se junta el espaciado de letras. */
-.project-label {
-  letter-spacing: 0.02em;
-}
-@media (min-width: 768px) {
-  .project-label {
-    letter-spacing: 0.04em;
-  }
-}
-
-/* Subrayado que se dibuja de izquierda a derecha (lo afina el paso 10). */
+/* Subrayado que se dibuja de izquierda a derecha. */
 .underline-draw {
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
   transition: background-size 250ms var(--ease-out-strong);
@@ -272,37 +161,712 @@ a:hover.underline-draw,
   background-size: 100% 1px;
 }
 
-/* Cuerpo del caso en MDX (DESIGN.md 10.7). El texto corriente mide 54ch, unos 68 caracteres por
-   línea (68ch medía 87); las figuras ocupan toda la columna. */
-.case-prose > :is(h3, p, ul) {
-  max-width: 54ch;
+/* ===== Secciones (maqueta: índice en acento, h2 de 32 y 48 px) ===== */
+.sec {
+  padding-top: var(--sec);
 }
-/* Subtítulos: nivel Texto, con la sans y en peso 500 (no la serif de los h1 a h3). */
+.sec-last {
+  padding-bottom: var(--sec);
+}
+.idx {
+  margin-bottom: 14px;
+  color: var(--color-accent);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+.sec-title {
+  margin-bottom: 40px;
+  font-size: 32px;
+  line-height: 1.1;
+}
+@media (min-width: 768px) {
+  .sec-title {
+    margin-bottom: 64px;
+    font-size: 48px;
+  }
+}
+.eyebrow {
+  color: var(--color-ink-soft);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+@media (min-width: 768px) {
+  .eyebrow {
+    font-size: 14px;
+  }
+}
+
+/* ===== Iconos de trazo ===== */
+.ico {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ===== Botones: relleno de ink que sube y flecha que se desliza (DESIGN.md 11.2) ===== */
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 24px;
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-ink);
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color 250ms var(--ease-out-strong),
+    border-color 250ms var(--ease-out-strong),
+    transform 150ms var(--ease-out-strong);
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-ink);
+  transform: translateY(101%);
+  transition: transform 350ms var(--ease-out-strong);
+}
+.btn-primary {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-paper);
+  font-weight: 600;
+}
+.btn .ico {
+  transition: transform 300ms var(--ease-out-strong);
+}
+.btn .ico-lead {
+  width: 20px;
+  height: 20px;
+}
+@media (hover: hover) {
+  .btn:hover {
+    border-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn:hover::before {
+    transform: translateY(0);
+  }
+  .btn:hover .ico-go {
+    transform: translate(3px, -3px);
+  }
+  .btn:hover .ico-dl {
+    transform: translateY(3px);
+  }
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+.btn-plain::before {
+  display: none;
+}
+@media (hover: hover) {
+  .btn-plain:hover {
+    color: var(--color-ink);
+    background: var(--color-surface);
+  }
+}
+
+/* ===== Enlaces con subrayado de acento que crece ===== */
+.link-grow {
+  background: linear-gradient(var(--color-accent), var(--color-accent)) 0 85% / 0 1px no-repeat;
+  transition:
+    background-size 300ms var(--ease-out-strong),
+    color 200ms var(--ease-out-strong);
+}
+.link-grow:hover {
+  background-size: 100% 1px;
+  color: var(--color-accent);
+}
+/* Menú principal: la sección activa queda subrayada (scroll-spy). */
+.nav-link:hover,
+.nav-link[aria-current] {
+  color: var(--color-ink);
+  background-size: 100% 1px;
+}
+
+/* ===== Hero ===== */
+.hero {
+  position: relative;
+  padding-top: 32px;
+}
+@media (min-width: 768px) {
+  .hero {
+    padding-top: 64px;
+  }
+}
+/* Retícula de puntos de acento que se desvanece. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: -40px calc(50% - 50vw) 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgb(255 138 76 / 0.22) 1px, transparent 1.2px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 70% 80% at 30% 30%, #000 20%, transparent 75%);
+}
+.hero > :not(.hero-mono) {
+  position: relative;
+  z-index: 1;
+}
+/* Monograma calado sobre el nombre. En la maqueta aprobada queda en el flujo (no absoluto): abre
+   el hero con el "FC" en contorno y el nombre debajo. */
+.hero-mono {
+  position: relative;
+  z-index: 0;
+  color: transparent;
+  font-family: var(--font-serif);
+  font-size: clamp(9rem, 28vw, 24rem);
+  font-weight: 600;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  -webkit-text-stroke: 1px var(--color-line);
+  pointer-events: none;
+  user-select: none;
+}
+.hero-name {
+  margin-top: 8px;
+  font-size: clamp(2.75rem, 1.4rem + 6vw, 5.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+.hero-lead {
+  max-width: 36ch;
+  margin-top: 20px;
+  font-size: 20px;
+  line-height: 1.4;
+}
+@media (min-width: 768px) {
+  .hero-lead {
+    font-size: 24px;
+  }
+}
+
+/* Rol que rota: ventana de una línea y pista que sube (DESIGN.md 11.2). */
+.role {
+  margin-top: 18px;
+}
+.role-win {
+  height: 76px;
+  overflow: hidden;
+}
+.role-track {
+  display: flex;
+  flex-direction: column;
+  transition: transform 700ms var(--ease-out-strong);
+}
+.role-item {
+  flex: none;
+  height: 76px;
+}
+.role-name {
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.role-tools {
+  margin-top: 8px;
+  color: var(--color-accent);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@media (min-width: 768px) {
+  .role-win,
+  .role-item {
+    height: 92px;
+  }
+  .role-name {
+    font-size: 36px;
+  }
+  .role-tools {
+    margin-top: 10px;
+    font-size: 15px;
+  }
+}
+
+/* Botones del hero: ocupan el ancho en móvil, a su tamaño desde 768. */
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+.socials .btn {
+  flex: 1 1 auto;
+}
+@media (min-width: 768px) {
+  .socials {
+    margin-top: 40px;
+  }
+  .socials .btn {
+    flex: 0 0 auto;
+    padding-inline: 22px;
+  }
+}
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 4px rgb(255 138 76 / 0.18);
+}
+
+/* Cinta de tecnologías. */
+.marquee {
+  overflow: hidden;
+  border-block: 1px solid var(--color-line);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 56px;
+  padding: 18px 28px;
+  color: var(--color-ink-soft);
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.marquee-item::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Entrada del hero: escalonada, después de la intro (o al cargar si no hay intro). */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.reveal {
+  animation: rise 700ms var(--ease-out-strong) both;
+  animation-delay: calc(var(--d, 0) * 90ms + 150ms);
+}
+.reveal-1 {
+  --d: 1;
+}
+.reveal-2 {
+  --d: 2;
+}
+.reveal-3 {
+  --d: 3;
+}
+.reveal-4 {
+  --d: 4;
+}
+.reveal-5 {
+  --d: 5;
+}
+.reveal-6 {
+  --d: 6;
+}
+/* Mientras corre la intro, el hero espera oculto. */
+html[data-intro='play'] .reveal {
+  animation: none;
+  opacity: 0;
+}
+
+/* ===== Intro "FC" (DESIGN.md 11.2): solo cuando el script de la página dice "play" ===== */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  place-items: center;
+  background: #050506;
+  /* No recibe clics: la página de abajo sigue usable. */
+  pointer-events: none;
+}
+html:is([data-intro='play'], [data-intro='out']) .intro {
+  display: grid;
+  animation: intro-out 900ms cubic-bezier(0.76, 0, 0.24, 1) 2900ms forwards;
+}
+.intro-fc {
+  display: flex;
+  overflow: hidden;
+  padding-inline: 0.05em;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(6rem, 22vw, 13rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.intro-fc span {
+  display: block;
+  transform: translateY(110%);
+  animation: intro-letter 800ms var(--ease-out-strong) forwards;
+}
+.intro-fc span:nth-child(2) {
+  color: var(--color-accent);
+  animation-delay: 140ms;
+}
+.intro-line {
+  position: absolute;
+  bottom: calc(50% - clamp(4.2rem, 11vw, 7rem));
+  left: 50%;
+  width: min(220px, 40vw);
+  height: 2px;
+  background: var(--color-accent);
+  transform: translateX(-50%) scaleX(0);
+  animation: intro-draw 700ms var(--ease-out-strong) 600ms forwards;
+}
+.intro-roles {
+  position: absolute;
+  top: calc(50% + clamp(5.5rem, 14vw, 9rem));
+  right: 0;
+  left: 0;
+  height: 1.6em;
+  overflow: hidden;
+  color: var(--color-accent);
+  font-size: 12px;
+  letter-spacing: 0.38em;
+  text-align: center;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: intro-fade 700ms var(--ease-out-strong) 700ms forwards;
+}
+.intro-roles-track {
+  display: flex;
+  flex-direction: column;
+  animation: intro-roles 2.2s var(--ease-out-strong) 700ms both;
+}
+.intro-roles-track span {
+  height: 1.6em;
+  line-height: 1.6em;
+}
+@keyframes intro-out {
+  to {
+    transform: translateY(-100%);
+  }
+}
+@keyframes intro-letter {
+  to {
+    transform: none;
+  }
+}
+@keyframes intro-draw {
+  to {
+    transform: translateX(-50%) scaleX(1);
+  }
+}
+@keyframes intro-fade {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 0.8;
+    transform: none;
+  }
+}
+@keyframes intro-roles {
+  0%,
+  26% {
+    transform: translateY(0);
+  }
+  38%,
+  62% {
+    transform: translateY(-33.333%);
+  }
+  74%,
+  100% {
+    transform: translateY(-66.666%);
+  }
+}
+
+/* ===== Portadas: borde, esquinas de acento y brillo que sigue al cursor ===== */
+.ph {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-image);
+  background: var(--color-surface);
+  transition:
+    border-color 300ms var(--ease-out-strong),
+    box-shadow 300ms var(--ease-out-strong);
+}
+.ph::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--color-accent), var(--color-accent)) top left / 14px 1px no-repeat,
+    linear-gradient(var(--color-accent), var(--color-accent)) top left / 1px 14px no-repeat,
+    linear-gradient(var(--color-accent), var(--color-accent)) top right / 14px 1px no-repeat,
+    linear-gradient(var(--color-accent), var(--color-accent)) top right / 1px 14px no-repeat,
+    linear-gradient(var(--color-accent), var(--color-accent)) bottom left / 14px 1px no-repeat,
+    linear-gradient(var(--color-accent), var(--color-accent)) bottom left / 1px 14px no-repeat,
+    linear-gradient(var(--color-accent), var(--color-accent)) bottom right / 14px 1px no-repeat,
+    linear-gradient(var(--color-accent), var(--color-accent)) bottom right / 1px 14px no-repeat;
+  opacity: 0.4;
+  transition:
+    opacity 300ms var(--ease-out-strong),
+    transform 400ms var(--ease-out-strong);
+}
+.ph::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(255 138 76 / 0.16),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 300ms var(--ease-out-strong);
+}
+.ph img {
+  transition: transform 300ms var(--ease-out-strong);
+}
+@media (hover: hover) {
+  .card:hover .ph {
+    border-color: var(--color-accent);
+    box-shadow:
+      0 0 0 1px var(--color-accent),
+      0 0 40px -12px rgb(255 138 76 / 0.55);
+  }
+  .card:hover .ph::before {
+    opacity: 1;
+    /* Las esquinas se acercan al borde (de 10 a 6 px) sin animar `inset`. */
+    transform: scale(1.015);
+  }
+  .card:hover .ph::after {
+    opacity: 1;
+  }
+  .card:hover .ph img {
+    transform: scale(1.02);
+  }
+}
+
+/* Flecha en círculo que entra en hover. */
+.card-arrow {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-paper);
+  opacity: 0;
+  transform: translate(-6px, 6px) scale(0.9);
+  transition:
+    opacity 250ms var(--ease-out-strong),
+    transform 300ms var(--ease-out-strong);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .card:hover .card-arrow {
+    opacity: 1;
+    transform: none;
+  }
+}
+.card-title {
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.card-big .card-title {
+  font-size: 28px;
+}
+@media (min-width: 768px) {
+  .card-big .card-title {
+    font-size: 36px;
+  }
+}
+
+/* ===== Stack: recuadros con icono (máscara CSS sobre el SVG de simple-icons) ===== */
+.tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-ink-soft);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  transition:
+    color 250ms var(--ease-out-strong),
+    border-color 250ms var(--ease-out-strong),
+    transform 250ms var(--ease-out-strong),
+    box-shadow 250ms var(--ease-out-strong);
+}
+.tile-icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  background-color: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+  transition: background-color 250ms var(--ease-out-strong);
+}
+.tile-rest {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+@media (hover: hover) {
+  .tile:hover {
+    border-color: var(--color-accent);
+    color: var(--color-ink);
+    box-shadow: 0 8px 24px -14px rgb(255 138 76 / 0.6);
+    transform: translateY(-2px);
+  }
+  .tile:hover .tile-icon {
+    background-color: var(--color-accent);
+  }
+  .tile:hover .tile-rest {
+    color: var(--color-accent);
+  }
+}
+
+/* ===== Aparición al hacer scroll (una vez; PageEffects quita el atributo al terminar) ===== */
+html[data-intro] [data-sr] {
+  opacity: 0;
+  transition:
+    opacity 700ms var(--ease-out-strong),
+    transform 800ms var(--ease-out-strong);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+html[data-intro] [data-sr='up'] {
+  transform: translateY(36px);
+}
+html[data-intro] [data-sr='left'] {
+  transform: translateX(-48px);
+}
+html[data-intro] [data-sr='pop'] {
+  transform: translateY(14px) scale(0.94);
+}
+html[data-intro] [data-sr].sr-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ===== Caso de estudio ===== */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.fade-in {
+  animation: fade-in 200ms var(--ease-out-strong) both;
+}
+@supports not (view-transition-name: none) {
+  .vt-fallback {
+    animation: fade-in 200ms var(--ease-out-strong) both;
+  }
+}
+::view-transition-group(project-cover) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Cuerpo del caso en MDX (columna de lectura de 68ch como en la maqueta). */
+.case-prose {
+  width: min(68ch, 100%);
+  margin-inline: auto;
+}
+.case-prose h2 {
+  margin: 56px 0 16px;
+  font-size: 32px;
+}
+.case-prose > section:first-child > h2 {
+  margin-top: 0;
+}
+@media (min-width: 768px) {
+  .case-prose h2 {
+    margin-top: 72px;
+    font-size: 40px;
+  }
+}
 .case-prose h3 {
-  margin: 32px 0 8px;
-  font-family: var(--font-sans);
-  font-size: var(--size-text);
-  line-height: 1.6;
-  letter-spacing: normal;
+  margin: 28px 0 8px;
+  font-size: 24px;
 }
 .case-prose p,
 .case-prose ul {
   margin-bottom: 16px;
 }
-.case-prose > :first-child {
-  margin-top: 0;
-}
-.case-prose > :last-child {
-  margin-bottom: 0;
-}
 .case-prose ul {
-  padding-left: 24px;
+  padding-left: 20px;
   list-style: disc;
 }
 .case-prose a {
   text-decoration: underline;
 }
-/* Mismo cuerpo que el texto; un identificador largo puede partirse en pantallas angostas. */
+.case-prose a:hover {
+  color: var(--color-accent);
+}
 .case-prose code {
   border-radius: 4px;
   background: var(--color-surface);
@@ -311,5 +875,46 @@ a:hover.underline-draw,
   overflow-wrap: anywhere;
 }
 .case-fig {
-  margin: 32px 0;
+  margin: 40px 0;
+}
+
+b,
+strong {
+  font-weight: 600;
+}
+
+/* ===== Movimiento reducido: sin desplazamientos; solo opacidad o nada ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-property:
+      color, background-color, border-color, text-decoration-color, opacity, box-shadow !important;
+  }
+  .reveal,
+  .vt-fallback {
+    animation: none !important;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .intro {
+    display: none !important;
+  }
+  html[data-intro] [data-sr] {
+    opacity: 1;
+    transform: none;
+  }
+  /* Sin el relleno que sube: el hover cambia el fondo de golpe (solo color). */
+  .btn::before {
+    display: none;
+  }
+  .btn:not(.btn-plain):hover {
+    background-color: var(--color-ink);
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
