@@ -835,6 +835,8 @@ html[data-intro] [data-sr].sr-in {
 .case-prose {
   width: min(68ch, 100%);
   margin-inline: auto;
+  /* Código en línea como `scrollWidth` puede cortar antes que salirse de la columna. */
+  overflow-wrap: anywhere;
 }
 .case-prose h2 {
   margin: 56px 0 16px;
