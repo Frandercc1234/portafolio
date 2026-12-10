@@ -876,6 +876,14 @@ html[data-intro] [data-sr].sr-in {
   font-size: 1em;
   overflow-wrap: anywhere;
 }
+/* En los títulos, el aire del código se dibuja con sombra (no ocupa lugar): así un título que casi
+   entra en una línea no se sale de la columna por el padding del último `code`. */
+.case-prose :is(h2, h3) code {
+  padding-inline: 0;
+  box-shadow:
+    -0.25em 0 0 var(--color-surface),
+    0.25em 0 0 var(--color-surface);
+}
 .case-fig {
   margin: 40px 0;
 }
