@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
-const HERO = ['.enter-1', '.enter-2', '.enter-3', '.enter-4', '.enter-5'];
+// Bloques del hero que entran escalonados (clase .reveal, retraso por --d).
+const HERO = ['.hero-name', '.role', '.hero-lead', '.socials', '.marquee'];
 
 async function heroStyles(page: Page) {
   return Promise.all(
@@ -24,8 +25,17 @@ async function heroStyles(page: Page) {
 test.describe('con movimiento reducido', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
-  test('el hero se ve completo al cargar, sin animación ni desplazamiento', async ({ page }) => {
+  test('sin intro, y el hero se ve completo al cargar, sin animación ni desplazamiento', async ({
+    page,
+  }) => {
     await page.goto('/en', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('html')).toHaveAttribute('data-intro', 'skip');
+    await expect(page.locator('.intro')).toBeHidden();
+    // La cinta queda quieta y los bloques que aparecen al bajar ya se ven.
+    expect(
+      await page.locator('.marquee-track').evaluate((el) => getComputedStyle(el).animationName),
+    ).toBe('none');
+    await expect(page.locator('[data-sr]')).toHaveCount(0);
     for (const selector of HERO)
       await expect(page.locator(`main ${selector}`).first()).toBeVisible();
     for (const style of await heroStyles(page)) {
@@ -72,16 +82,22 @@ test.describe('con movimiento reducido', () => {
 });
 
 test.describe('sin preferencia de movimiento', () => {
-  test('el hero entra escalonado y una sola vez al cargar', async ({ page }) => {
+  test('el hero espera a la intro y después entra escalonado', async ({ page }) => {
     await page.goto('/en', { waitUntil: 'domcontentloaded' });
+    // Mientras corre la intro, el hero espera oculto.
+    await expect(page.locator('html')).toHaveAttribute('data-intro', 'play');
+    await expect(page.locator('main .hero-name')).toHaveCSS('opacity', '0');
+    await expect(page.locator('html')).toHaveAttribute('data-intro', /out|done/, {
+      timeout: 6000,
+    });
     const styles = await heroStyles(page);
-    for (const style of styles) expect(style.animation).toBe('enter-up');
+    for (const style of styles) expect(style.animation).toBe('rise');
     const delays = styles.map((s) => s.delay);
     expect([...delays].sort((a, b) => a - b)).toEqual(delays);
     expect(new Set(delays).size).toBe(delays.length);
-    expect(delays[delays.length - 1]).toBeLessThanOrEqual(0.3);
+    expect(delays[delays.length - 1]).toBeLessThanOrEqual(0.8);
     // Al terminar queda completo.
-    await expect(page.locator('main .enter-5').first()).toHaveCSS('opacity', '1');
+    await expect(page.locator('main .marquee')).toHaveCSS('opacity', '1');
   });
 
   test('un clic en una tarjeta usa View Transition y llega al caso', async ({

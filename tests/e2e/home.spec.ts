@@ -6,7 +6,7 @@ const SLUGS = ['purareserva', 'payments-service', 'nicoya-zmt', 'pipeline-bccr',
 const TEXT = {
   en: {
     work: 'Selected work',
-    more: 'More projects',
+    more: 'Other projects',
     caseLink: /^Case study/,
     repo: /^Repository/,
     facts: ['Now', 'Looking for', 'Before'],
@@ -20,7 +20,7 @@ const TEXT = {
   },
   es: {
     work: 'Trabajo destacado',
-    more: 'Más proyectos',
+    more: 'Otros proyectos',
     caseLink: /^Caso de estudio/,
     repo: /^Repositorio/,
     facts: ['Ahora', 'Busco', 'Antes'],
@@ -62,15 +62,57 @@ test.describe('redirección según Accept-Language', () => {
 
 for (const locale of ['en', 'es'] as const) {
   test.describe(`inicio en ${locale}`, () => {
-    test('el hero muestra el nombre y el botón de CV', async ({ page }) => {
+    test('el hero muestra el nombre y los botones de WhatsApp, LinkedIn y GitHub', async ({
+      page,
+    }) => {
       await page.goto(`/${locale}`);
       await expect(page.locator('h1')).toHaveText('Frander Centeno');
-      const cv = page.locator('main a[download]').first();
-      await expect(cv).toBeVisible();
+      const hero = page.locator('main .hero');
+      for (const [name, href] of [
+        ['WhatsApp', 'https://wa.me/50683183074'],
+        ['LinkedIn', 'https://www.linkedin.com/in/frander-centeno-6a1982323/'],
+        ['GitHub', 'https://github.com/Frandercc1234'],
+      ]) {
+        const link = hero.getByRole('link', { name: new RegExp(`^${name}`) });
+        await expect(link).toHaveAttribute('href', href);
+        await expect(link).toHaveAttribute('target', '_blank');
+        await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+      }
+      // WhatsApp es el principal; en el hero no hay CV ni "Contact".
+      await expect(hero.locator('.btn-primary')).toHaveText(/WhatsApp/);
+      await expect(hero.locator('a[download]')).toHaveCount(0);
+      // El CV va al final de la página.
+      const cv = page.locator('#contact a[download]');
       await expect(cv).toHaveAttribute(
         'href',
         new RegExp(`CV_Frander_Centeno_${locale.toUpperCase()}\\.pdf$`),
       );
+    });
+
+    test('el rol del hero rota entre los cuatro', async ({ page }) => {
+      await page.goto(`/${locale}`);
+      const items = page.locator('.role-item');
+      await expect(items).toHaveCount(4);
+      const track = page.locator('.role-track');
+      await expect
+        .poll(() => track.evaluate((el) => getComputedStyle(el).transform), { timeout: 8000 })
+        .not.toBe('none');
+    });
+
+    test('las secciones van en el orden de la maqueta, con su índice', async ({ page }) => {
+      await page.goto(`/${locale}`);
+      const ids = await page
+        .locator('main section[id]')
+        .evaluateAll((els) => els.map((el) => el.id));
+      expect(ids).toEqual(['about', 'projects', 'other', 'stack', 'experience', 'contact']);
+      await expect(page.locator('main section .idx')).toHaveText([
+        '(01)',
+        '(02)',
+        '(03)',
+        '(04)',
+        '(05)',
+        '(06)',
+      ]);
     });
 
     test('los casos destacados enlazan a su página', async ({ page }) => {
@@ -139,9 +181,9 @@ for (const locale of ['en', 'es'] as const) {
       expect(outlines).toEqual(['none', 'solid']);
     });
 
-    test('"More projects" lista turismo-cr y la suite de QA, sin imagen', async ({ page }) => {
+    test('"Other projects" lista turismo-cr y la suite de QA, sin imagen', async ({ page }) => {
       await page.goto(`/${locale}`);
-      await expect(page.getByRole('heading', { level: 3, name: TEXT[locale].more })).toBeVisible();
+      await expect(page.getByRole('heading', { level: 2, name: TEXT[locale].more })).toBeVisible();
       const items = page.getByRole('list', { name: TEXT[locale].more }).locator(':scope > li');
       await expect(items).toHaveCount(2);
       await expect(items.getByRole('img')).toHaveCount(0);
@@ -167,32 +209,10 @@ for (const locale of ['en', 'es'] as const) {
       await expect(page.locator('a[href*="risk-calculator"]')).toHaveCount(0);
     });
 
-    test('los títulos pequeños usan la sans de su nivel, no la serif de los h1 a h3', async ({
-      page,
-    }) => {
-      await page.goto(`/${locale}`);
-      const fonts = await page
-        .locator('main :is(h1, h2, h3, h4):is(.type-label, .type-text)')
-        .evaluateAll((els) => els.map((el) => getComputedStyle(el).fontFamily));
-      expect(fonts.length).toBeGreaterThan(5);
-      expect(fonts.filter((f) => !/schibsted/i.test(f))).toEqual([]);
-    });
-
-    test('el hero muestra los tres datos', async ({ page }) => {
+    test('About me muestra los tres datos', async ({ page }) => {
       await page.goto(`/${locale}`);
       await expect(page.getByRole('term')).toHaveText(TEXT[locale].facts);
       await expect(page.getByRole('definition').first()).toContainText('Spring Boot');
-    });
-
-    test('a 1440×900 el primer proyecto entra en la primera pantalla', async ({ page }) => {
-      await page.setViewportSize({ width: 1440, height: 900 });
-      await page.goto(`/${locale}`);
-      await page.evaluate(() => document.fonts.ready);
-      const first = page.getByRole('heading', { level: 3, name: 'PuraReserva' });
-      await expect(first).toBeInViewport({ ratio: 1 });
-      const box = await page.locator('#projects [data-cover]').first().boundingBox();
-      // Al menos un cuarto de la primera portada se ve sin desplazarse.
-      expect((900 - box!.y) / box!.height).toBeGreaterThan(0.25);
     });
 
     for (const width of [375, 768, 1024, 1440]) {
@@ -206,35 +226,8 @@ for (const locale of ['en', 'es'] as const) {
             lines: Math.round(el.clientHeight / parseFloat(getComputedStyle(el).lineHeight)),
           })),
         );
-        expect(labels).toHaveLength(7);
+        expect(labels).toHaveLength(5);
         expect(labels.filter((l) => l.lines !== 1)).toEqual([]);
-      });
-    }
-
-    for (const [width, sizes] of [
-      [375, ['13px', '16px', '28px', '44px']],
-      [1440, ['13px', '18px', '36px', '88px']],
-    ] as const) {
-      test(`el inicio usa solo los 4 niveles de texto a ${width} px`, async ({ page }) => {
-        await page.setViewportSize({ width, height: 900 });
-        await page.goto(`/${locale}`);
-        await page.evaluate(() => document.fonts.ready);
-        const found = await page.evaluate(() => {
-          const out: Record<string, string> = {};
-          for (const el of document.querySelectorAll<HTMLElement>('header *, main *, footer *')) {
-            // Fuera: lo oculto, lo que solo leen los lectores de pantalla y el widget externo.
-            if (!el.getClientRects().length || el.closest('.sr-only, [aria-hidden="true"]'))
-              continue;
-            if (el.closest('[data-turnstile-slot]')) continue;
-            const text = [...el.childNodes].find((n) => n.nodeType === 3 && n.textContent?.trim());
-            if (text) out[getComputedStyle(el).fontSize] = text.textContent!.trim().slice(0, 40);
-          }
-          return out;
-        });
-        expect(
-          Object.keys(found).filter((size) => !(sizes as readonly string[]).includes(size)),
-          JSON.stringify(found),
-        ).toEqual([]);
       });
     }
 

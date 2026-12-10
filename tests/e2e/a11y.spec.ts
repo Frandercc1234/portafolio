@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { finishAnimations, revealAll } from './helpers';
 
 test('Tab llega primero a "Skip to content" y su foco es visible', async ({ page }) => {
   await page.goto('/en');
@@ -25,8 +26,10 @@ for (const path of ['/en', '/es', '/en/projects/purareserva', '/es/projects/pipe
   test(`axe: sin violaciones serias ni críticas en ${path}`, async ({ page }) => {
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
-    // El contraste se mide con la opacidad real: se espera a que terminen las animaciones de entrada.
-    await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+    // El contraste se mide con la opacidad real: se espera a que termine la intro y la entrada del
+    // hero, y se hace aparecer cada bloque que entra al hacer scroll.
+    await finishAnimations(page);
+    await revealAll(page);
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();

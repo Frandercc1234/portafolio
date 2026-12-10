@@ -1,17 +1,21 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
+import { revealAll, skipIntro } from './helpers';
 
-// Capturas de página completa para revisión (no comparan nada).
+// Capturas de página completa para revisión (no comparan nada). Sin la intro y con todo aparecido,
+// para compararlas con design/capturas/maqueta-oscura-v4/.
 const OUT = path.join(process.cwd(), 'design', 'capturas');
 
 for (const locale of ['en', 'es']) {
   test(`captura del inicio (${locale})`, async ({ page }, testInfo) => {
     fs.mkdirSync(OUT, { recursive: true });
+    await skipIntro(page);
     // El widget de Turnstile mantiene conexiones abiertas: no se espera a networkidle.
     await page.goto(`/${locale}`, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
-    await page.waitForTimeout(1500);
+    await revealAll(page);
+    await page.waitForTimeout(500);
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,
     );
@@ -27,8 +31,11 @@ for (const locale of ['en', 'es']) {
 for (const locale of ['en', 'es']) {
   test(`captura del caso purareserva (${locale})`, async ({ page }, testInfo) => {
     fs.mkdirSync(OUT, { recursive: true });
+    await skipIntro(page);
     await page.goto(`/${locale}/projects/purareserva`, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
+    await revealAll(page);
+    await page.waitForTimeout(500);
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,
     );
