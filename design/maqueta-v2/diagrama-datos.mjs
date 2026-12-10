@@ -8,7 +8,7 @@ export const C = {
   paper: '#0A0A0B', surface: '#121214', ink: '#F5F3EF', soft: '#A8A39A', line: '#26252A', accent: '#FF8A4C',
 };
 /** Sufijo de los archivos publicados: se cambia el nombre al reemplazar una imagen (caché). */
-export const VERSION = 'v3';
+export const VERSION = 'v4';
 export const b64 = (f) => fs.readFileSync(f).toString('base64');
 const font = (family, file, weight) =>
   `@font-face{font-family:${family};font-weight:${weight};src:url(data:font/ttf;base64,${b64(`src/assets/fonts/${file}`)})}`;

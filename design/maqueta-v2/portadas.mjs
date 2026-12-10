@@ -53,7 +53,7 @@ for (const lang of ['en', 'es']) {
   await page.screenshot({ path: `${SRC}/fuente-payments-${lang}.png` });
 }
 
-// Mismo marco para las 5: placa surface oscura, pantalla a 1248 px, 96 px de margen, 120 arriba, apoyada abajo.
+// Las 5 portadas a 1440x900 (16:10), a sangre.
 const sources = {
   purareserva: 'public/projects/purareserva/cover.webp',
   'payments-service': `${SRC}/fuente-payments-en.png`,
@@ -66,8 +66,11 @@ const only = process.argv.slice(2);
 for (const [slug, file] of Object.entries(sources)) {
   if (only.length && !only.includes(slug.replace('.es', ''))) continue;
   const mime = file.endsWith('.png') ? 'png' : 'webp';
+  // Las capturas (casi todas claras) van a sangre: llenan la portada de borde a borde, sin placa
+  // oscura ni filete, para que sobre el fondo negro no quede una franja alrededor del bloque blanco.
+  // El diagrama de payments-service ya es oscuro y también ocupa todo el cuadro.
   await page.setContent(`<style>body{margin:0;width:1440px;height:900px;overflow:hidden;background:${C.surface}}
-  img{position:absolute;left:96px;top:120px;width:1248px;height:780px;border-radius:14px 14px 0 0;box-shadow:0 0 0 1px rgb(245 243 239 / 14%)}</style>
+  img{position:absolute;inset:0;width:1440px;height:900px;object-fit:cover;object-position:top}</style>
   <img src="data:image/${mime};base64,${b64(file)}">`);
   await page.evaluate(() => document.images[0].decode());
   const png = await page.screenshot();
