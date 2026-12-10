@@ -1,20 +1,37 @@
 import { useLocale, useTranslations } from 'next-intl';
-import { TagList } from '@/components/ui/TagList';
+import { RestIcon } from '@/components/ui/Icons';
 import { stackGroups } from '@/data/stack';
 import type { Locale } from '@/lib/content';
 import { Section } from './Section';
 
+/**
+ * Stack (04): cuatro grupos con un recuadro por tecnología y su icono delante. Los iconos son los
+ * SVG de simple-icons copiados a public/icons/stack/, pintados en un color con CSS `mask`.
+ */
 export function Stack() {
   const t = useTranslations('Home.stack');
   const locale = useLocale() as Locale;
 
   return (
-    <Section id="stack" title={t('title')}>
-      <div className="col-span-12 grid gap-6 md:grid-cols-2 md:gap-x-[var(--gutter)] lg:col-start-5 lg:col-end-13 lg:grid-cols-4">
+    <Section id="stack" index={4} title={t('title')}>
+      <div className="grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
         {stackGroups.map((group) => (
-          <div key={group.id} className="border-t border-line pt-3">
-            <h3 className="type-label text-ink-soft">{group.label[locale]}</h3>
-            <TagList items={group.items} className="mt-2" />
+          <div key={group.id} className="border-t border-line pt-4">
+            <h3 data-sr="up" className="mb-[18px] text-2xl tracking-[-0.01em]">
+              {group.label[locale]}
+            </h3>
+            <ul className="grid grid-cols-2 gap-2.5 lg:grid-cols-1">
+              {group.items.map(({ name, icon }) => (
+                <li key={name} data-sr="pop" className="tile">
+                  {icon === 'rest' ? (
+                    <RestIcon className="tile-rest" />
+                  ) : (
+                    <i aria-hidden="true" className={`tile-icon si-${icon}`} />
+                  )}
+                  <span className="min-w-0">{name}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         ))}
       </div>

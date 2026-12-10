@@ -1,31 +1,47 @@
 import { useTranslations } from 'next-intl';
 import { TransitionLink } from '@/components/ui/TransitionLink';
+import { ArrowIcon } from '@/components/ui/Icons';
 import type { ProjectMeta } from '@/lib/content';
 import { ProjectCover } from '@/components/project/ProjectCover';
 import { ProjectLabel } from './ProjectLabel';
 
-type Props = { meta: ProjectMeta; priority?: boolean };
+type Props = { meta: ProjectMeta; big?: boolean; priority?: boolean };
 
-/** Fila de proyecto: la misma estructura en todas. Desde 1024, portada en 1 a 7 y texto en 8 a 12. */
-export function ProjectCard({ meta, priority = false }: Props) {
+/**
+ * Tarjeta de proyecto de la maqueta oscura: portada enmarcada (esquinas, brillo que sigue al
+ * cursor y flecha en hover) y debajo, o al lado si es la grande, tipo y contexto, título, una
+ * línea y dos tecnologías en acento. El enlace es el título; su ::after cubre toda la tarjeta.
+ */
+export function ProjectCard({ meta, big = false, priority = false }: Props) {
   const p = useTranslations('Project');
   const titleId = `project-${meta.slug}-title`;
 
   return (
     <div
       data-card
-      className="group relative grid-12 gap-y-4 transition-transform duration-200 ease-out-strong hover:-translate-y-0.5 active:scale-[0.99]"
+      className={`card group relative ${big ? 'card-big grid gap-4 md:grid-cols-12 md:gap-6' : ''}`}
     >
-      <div className="col-span-12 lg:col-span-7">
+      <div data-sr={big ? 'left' : 'up'} className={big ? 'md:col-span-7' : 'mb-5'}>
         <ProjectCover
           meta={meta}
           priority={priority}
-          sizes="(min-width: 1440px) 736px, (min-width: 1024px) 531px, calc(100vw - 48px)"
-        />
+          sizes={
+            big
+              ? '(min-width: 1440px) 736px, (min-width: 768px) 58vw, calc(100vw - 48px)'
+              : '(min-width: 1440px) 628px, (min-width: 768px) 45vw, calc(100vw - 48px)'
+          }
+        >
+          <span className="card-arrow" aria-hidden="true">
+            <ArrowIcon />
+          </span>
+        </ProjectCover>
       </div>
-      <div className="col-span-12 self-start lg:col-start-8 lg:col-end-13 lg:border-t lg:border-line lg:pt-4">
-        <h3 id={titleId} className="type-title">
-          {/* El enlace es solo el título (ese es su nombre); su ::after cubre toda la fila. */}
+      <div
+        data-sr="up"
+        className={big ? 'self-center md:col-start-8 md:col-end-13 md:pl-6' : undefined}
+      >
+        <ProjectLabel meta={meta} className="mb-2" />
+        <h3 id={titleId} className="card-title">
           <TransitionLink
             href={`/projects/${meta.slug}`}
             aria-labelledby={titleId}
@@ -34,8 +50,10 @@ export function ProjectCard({ meta, priority = false }: Props) {
             <span className="underline-draw">{meta.title}</span>
           </TransitionLink>
         </h3>
-        <p className="mt-3 max-w-[38ch] text-ink-soft">{meta.tagline}</p>
-        <ProjectLabel meta={meta} className="mt-4" />
+        <p className={`mt-3 text-ink-soft ${big ? 'text-[17px] md:text-lg' : 'text-[17px]'} leading-normal`}>
+          {meta.tagline}
+        </p>
+        <p className="mt-3 text-[15px] font-medium text-accent">{meta.cardStack.join(' · ')}</p>
         {meta.demoSleeps && <p className="mt-2 text-ink-soft">{p('wakeUp')}</p>}
       </div>
     </div>

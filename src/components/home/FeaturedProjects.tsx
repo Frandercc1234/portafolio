@@ -1,28 +1,32 @@
 import { useTranslations } from 'next-intl';
 import type { ProjectMeta } from '@/lib/content';
-import { MoreProjects } from './MoreProjects';
 import { ProjectCard } from './ProjectCard';
+import { SectionHeading } from './Section';
 
-/** Los destacados en filas, en el orden de `order`, y al final la lista compacta con el resto. */
+/**
+ * Selected work (02): el primer destacado en grande (portada en 7 columnas y texto al lado) y los
+ * demás en tarjetas, de a dos desde 768. Siguen el orden de `order`.
+ */
 export function FeaturedProjects({ projects }: { projects: ProjectMeta[] }) {
   const t = useTranslations('Home.featured');
-  const featured = projects.filter((p) => p.featured);
+  const [first, ...rest] = projects.filter((p) => p.featured);
 
   return (
-    // 64 px desde el hero en todos los anchos: a 1440×900 el primer proyecto entra en pantalla.
-    <section id="projects" aria-labelledby="projects-title" className="pt-16">
+    <section id="projects" aria-labelledby="projects-title" className="sec">
       <div className="wrap">
-        <h2 id="projects-title" className="type-title">
-          {t('title')}
-        </h2>
-        <ul className="mt-8 space-y-12">
-          {featured.map((meta, i) => (
+        <SectionHeading id="projects" index={2} title={t('title')} />
+        <ul className="grid gap-10 md:grid-cols-2 md:gap-x-6 md:gap-y-16">
+          {first && (
+            <li className="md:col-span-2">
+              <ProjectCard meta={first} big priority />
+            </li>
+          )}
+          {rest.map((meta) => (
             <li key={meta.slug}>
-              <ProjectCard meta={meta} priority={i === 0} />
+              <ProjectCard meta={meta} />
             </li>
           ))}
         </ul>
-        <MoreProjects projects={projects.filter((p) => !p.featured)} />
       </div>
     </section>
   );
