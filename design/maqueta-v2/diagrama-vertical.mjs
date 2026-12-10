@@ -4,7 +4,7 @@
 // así que los títulos de 32 quedan en 16 px y los textos de 26 en 13 px.
 import { chromium } from '@playwright/test';
 import sharp from 'sharp';
-import { C, DEFS, FONTS, TEXT, arrow, assertTextFits, frame } from './diagrama-datos.mjs';
+import { C, DEFS, FONTS, TEXT, arrow, assertTextFits, frame, VERSION } from './diagrama-datos.mjs';
 
 const W = 654;
 const H = 1384;
@@ -53,8 +53,8 @@ ${arrow(`M${L + 147} 992 V1032`)}
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1.5 });
 for (const [lang, name] of [
-  ['en', 'portada-vertical-v2'],
-  ['es', 'portada-vertical-v2.es'],
+  ['en', `portada-vertical-${VERSION}`],
+  ['es', `portada-vertical-${VERSION}.es`],
 ]) {
   await page.setContent(`<style>${FONTS}body{margin:0}</style>${diagram(TEXT[lang])}`);
   await page.evaluate(() => document.fonts.ready);

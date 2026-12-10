@@ -34,7 +34,10 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 function BackLink() {
   const t = useTranslations('Project');
   return (
-    <Link href="/" className="mt-6 inline-flex min-h-11 items-center text-ink-soft hover:text-ink">
+    <Link
+      href="/"
+      className="mt-6 inline-flex min-h-11 items-center text-[15px] text-ink-soft hover:text-ink"
+    >
       <span aria-hidden="true">←&nbsp;</span>
       {t('back')}
     </Link>

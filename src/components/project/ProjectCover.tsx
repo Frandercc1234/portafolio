@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import Image, { getImageProps } from 'next/image';
 import type { ProjectMeta } from '@/lib/content';
 
@@ -7,6 +8,8 @@ type Props = {
   sizes: string;
   /** En la página del caso: destino de la transición de la tarjeta. */
   transitionTarget?: boolean;
+  /** Algo encima de la imagen, dentro del marco (la flecha de la tarjeta). */
+  children?: ReactNode;
 };
 
 type ImageBase = Omit<Parameters<typeof getImageProps>[0], 'src' | 'width' | 'height'>;
@@ -44,7 +47,13 @@ function ArtDirectedImage({
 }
 
 /** Portada 16:10 del caso: la captura, o un bloque tipográfico si no hay captura real. */
-export function ProjectCover({ meta, priority = false, sizes, transitionTarget = false }: Props) {
+export function ProjectCover({
+  meta,
+  priority = false,
+  sizes,
+  transitionTarget = false,
+  children,
+}: Props) {
   const target = transitionTarget ? ' [view-transition-name:project-cover]' : '';
   if (meta.cover && meta.coverAlt) {
     const image = {
@@ -52,17 +61,15 @@ export function ProjectCover({ meta, priority = false, sizes, transitionTarget =
       sizes,
       quality: 70,
       fetchPriority: priority ? ('high' as const) : undefined,
-      className:
-        'h-full w-full object-cover transition-transform duration-300 ease-out-strong group-hover:scale-[1.02]',
+      className: 'h-full w-full object-cover',
     };
     const mobile = meta.coverMobile;
     // Con versión vertical, el marco toma su proporción por debajo de 600 px.
     const ratio = mobile ? 'aspect-[981/2076] min-[600px]:aspect-[16/10]' : 'aspect-[16/10]';
+    // Marco oscuro con esquinas de acento (.ph): las portadas se hicieron sobre fondo claro y así
+    // no se funden ni desentonan con el negro (DESIGN.md 11.5).
     return (
-      <div
-        data-cover
-        className={`relative ${ratio} overflow-hidden rounded-image bg-surface after:pointer-events-none after:absolute after:inset-0 after:rounded-image after:ring-1 after:ring-ink/10 after:ring-inset${target}`}
-      >
+      <div data-cover className={`ph ${ratio}${target}`}>
         {mobile ? (
           <ArtDirectedImage image={image} wide={meta.cover} narrow={mobile} priority={priority} />
         ) : (
@@ -75,16 +82,14 @@ export function ProjectCover({ meta, priority = false, sizes, transitionTarget =
             priority={priority}
           />
         )}
+        {children}
       </div>
     );
   }
   return (
-    <div
-      data-cover
-      aria-hidden="true"
-      className={`flex aspect-[16/10] items-end rounded-image bg-surface p-6 md:p-8${target}`}
-    >
+    <div data-cover aria-hidden="true" className={`ph flex aspect-[16/10] items-end p-6 md:p-8${target}`}>
       <span className="type-title">{meta.coverLabel ?? meta.title}</span>
+      {children}
     </div>
   );
 }
