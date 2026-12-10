@@ -28,20 +28,20 @@ Portafolio web de Frander Centeno, desarrollador fullstack en Costa Rica.
 |---|---|---|
 | `purareserva` | Reservas de tours en Guanacaste, Next.js + Supabase + asistente IA | README, `DESIGN.md` y `PRODUCT.md` del repo `Frandercc1234/purareserva`. Demo: https://purareserva.vercel.app |
 | `payments-service` | Backend de pagos con dos microservicios (pagos y notificaciones), Java 21 + Spring Boot 3 + PostgreSQL + RabbitMQ. Contexto `personal`, 2026, `featured: true`, `order: 2` | README, `docs/rendimiento.md` y `docs/guia-de-estudio.md` del repo `Frandercc1234/payments-service`. Sin demo |
-| `turismo-cr` | Dashboard de llegadas internacionales del ICT, Python + DuckDB + Streamlit. Sale de los destacados (`featured: false`) y va en "More projects" | README del repo `Frandercc1234/turismo-cr`. Demo: https://turismo-cr-7juydxs6ebdqwumreibouf.streamlit.app/ |
+| `turismo-cr` | Dashboard de llegadas internacionales del ICT, Python + DuckDB + Streamlit. Sale de los destacados (`featured: false`) y va en "Other projects" / "Otros proyectos" | README del repo `Frandercc1234/turismo-cr`. Demo: https://turismo-cr-7juydxs6ebdqwumreibouf.streamlit.app/ |
 | `asada-gamalotal` | Sistema de inventario para una ASADA (práctica profesional), Next.js + Supabase | README del repo `Frandercc1234/asada-gamalotal-inventario` |
 | `pipeline-bccr` | Pipeline diario de indicadores económicos del BCCR con API pública y dashboard, Python + PostgreSQL + NestJS + Next.js | README y documentos del repo `Frandercc1234/pipeline-indicadores-cr`. Demo: https://pipeline-indicadores-cr.vercel.app |
 | `nicoya-zmt` | Sistema de la Zona Marítimo Terrestre, Municipalidad de Nicoya (proyecto universitario) | Texto de la sección 9.4. En producción: https://zmtmn-usuarios.municoya.go.cr |
 | `qa-cypress` | Suite de QA con Cypress y TypeScript que prueba este portafolio en producción (90 pruebas, 17 casos, CI diario). Encontró 2 bugs reales de responsive. Contexto `personal`, 2026, `featured: false`, `order: 7` | README y `docs/plan-de-pruebas.md` del repo `Frandercc1234/portafolio-qa-cypress`. Sin demo |
 
-`qa-cypress` y `turismo-cr` tienen caso propio, no entran a los destacados y van en la lista "More projects" / "Más proyectos" del inicio. `risk-calculator` salió del portafolio.
+`qa-cypress` y `turismo-cr` tienen caso propio, no entran a los destacados y van en la lista "Other projects" / "Otros proyectos" (03) del inicio. `risk-calculator` salió del portafolio.
 
 ### Fuera de alcance
 
 - Blog, CMS, base de datos, panel de administración y login.
-- Modo oscuro (se evalúa después del lanzamiento).
+- Tema claro: el sitio es oscuro desde diciembre de 2026 (maqueta `design/maqueta-oscura-v4/`, sección 10 y `DESIGN.md` 11). No hay selector de tema.
 - Dominio propio: se publica en `*.vercel.app`. El cambio a un `.dev` es solo configuración (sección 14.4).
-- 3D, WebGL, GSAP, scroll-jacking y cursores personalizados.
+- 3D, WebGL, GSAP, three.js, scroll-jacking y cursores personalizados.
 
 ## 3. Usuarios y roles
 
@@ -60,6 +60,7 @@ Un solo rol: visitante anónimo. Puede leer todo, descargar el CV y mandar el fo
 | gray-matter | 4.x | Lee el frontmatter |
 | zod | 3.x o 4.x | Valida frontmatter y formulario |
 | motion | 12.x | Solo para 2 o 3 piezas (sección 10.5). El resto, CSS |
+| simple-icons | 12.4.0 (fija: la versión que usó la maqueta; la 16 ya no trae Playwright) | Iconos del stack (aprobado por Frander). Solo como fuente: los SVG que se usan se copian a `public/icons/stack/` y se pintan con CSS `mask`; nada desde CDNs |
 | resend | 4.x | Envío del formulario |
 | Cloudflare Turnstile | API v0 | Anti-spam gratis, sin cookies de rastreo |
 | @vercel/analytics | 1.x | Visitas, gratis en Hobby |
@@ -115,7 +116,7 @@ portafolio/
 │   │   ├── content.ts            # lee y valida los MDX
 │   │   ├── contact-schema.ts     # zod del formulario
 │   │   ├── turnstile.ts          # verificación del token
-│   │   └── site.ts               # URL base, redes, correo público
+│   │   └── site.ts               # URL base, redes, WhatsApp, correo público
 │   ├── data/
 │   │   ├── experience.ts         # experiencia y educación (en/es)
 │   │   └── stack.ts              # grupos de tecnologías
@@ -189,7 +190,7 @@ Componentes permitidos dentro del MDX (`src/components/mdx/`): `<Figure src alt 
 
 - `src/data/experience.ts`: ASADA Gamalotal (práctica, jul 2025 a dic 2025), proyecto Municipalidad de Nicoya (2024 a 2025), educación (Ingeniería en Sistemas, Universidad Nacional, 2025), certificaciones (DataCamp: AI Engineer for Developers, Data Engineer, Data Analyst, Python Developer, SQL Associate; Scrum Fundamentals Certified; PM4R Professional del BID), idiomas (español nativo, inglés B1).
 - `src/data/stack.ts`: Frontend (React, Next.js, TypeScript, Tailwind), Backend (NestJS, Java, Spring Boot, Supabase, PostgreSQL, RabbitMQ, REST), Datos (Python, pandas, DuckDB, Streamlit, Plotly), Calidad (Playwright, Cypress, Vitest, GitHub Actions). Todo lo que aparece en el stack tiene respaldo en algún proyecto del sitio (lo comprueba `content.test.ts`).
-- `src/lib/site.ts`: `SITE_URL` desde env, GitHub `https://github.com/Frandercc1234`, LinkedIn `https://www.linkedin.com/in/frander-centeno-6a1982323/`, correo público `centenofrander@gmail.com`.
+- `src/lib/site.ts`: `SITE_URL` desde env, GitHub `https://github.com/Frandercc1234`, LinkedIn `https://www.linkedin.com/in/frander-centeno-6a1982323/`, WhatsApp `https://wa.me/50683183074`, correo público `centenofrander@gmail.com`.
 
 ## 7. Seguridad
 
@@ -224,18 +225,19 @@ Todas las páginas son estáticas (`dynamic = 'error'` en páginas de contenido)
 
 ### 9.1 Header y footer (todas las páginas)
 
-- Header: nombre como enlace al inicio, enlaces a Projects, Experience y Contact (anclas del inicio), selector EN/ES que conserva la ruta, botón "Download CV". En 375: nombre, selector y un botón de menú que abre un panel con los enlaces.
+- Intro "FC" (pantalla negra con FC y los roles que rotan, unos 3 s), una vez por sesión, sin bloquear la navegación y sin mostrarse con `prefers-reduced-motion`.
+- Header fijo: nombre como enlace al inicio, menú About me, Projects, Stack, Experience y Contact (anclas del inicio) con la sección activa subrayada (scroll-spy), selector EN/ES que conserva la ruta, botón "Download CV". Debajo de 1024: nombre, selector y un botón de menú que abre un panel con los enlaces.
 - Footer: correo, GitHub, LinkedIn, año y "Built with Next.js, deployed on Vercel".
 - Enlace "Skip to content" visible al recibir foco.
 
 ### 9.2 Inicio `/[locale]`
 
-1. **Hero:** nombre, rol ("Full stack developer"), una línea de valor (web apps y dashboards de datos para pymes e instituciones públicas) y dos botones: "Download CV" (principal) y "Contact". Tres datos cortos: "Now" (graduación, en qué anda y ubicación UTC-6), "Looking for" (puestos full stack, back-end o QA, y freelance) y "Before". Desde 1024 van en las columnas 9 a 12; antes, bajo los botones.
-2. **Casos destacados:** los proyectos con `featured: true` en orden, en filas con la misma estructura (portada, título, `tagline` y la etiqueta "TIPO · 2 tecnologías · contexto" en una línea; el rol solo va en el caso). Desde 1024: portada en las columnas 1 a 7 y texto en 8 a 12. Orden: `purareserva`, `payments-service`, `nicoya-zmt`, `pipeline-bccr`, `asada-gamalotal`. Toda la fila enlaza al caso.
-3. **More projects / Más proyectos:** lista compacta sin imagen con `turismo-cr` y `qa-cypress`: caso y repo, y demo si existe.
-4. **Stack:** los 4 grupos de `stack.ts`, como texto separado por comas, sin logos de colores.
-5. **Experiencia y educación:** línea de tiempo simple con `experience.ts`.
-6. **Sobre mí:** 3 o 4 oraciones en primera persona: cómo trabaja (planifica, prueba en móvil, entrega probado) y qué busca.
+1. **Hero:** nombre, rol que rota cada ~2.6 s (Full Stack Developer, QA Automation, Back-End Developer, Data Analyst, cada uno con sus herramientas en acento), una línea de valor (web apps y dashboards de datos para pymes e instituciones públicas) y tres botones con icono: WhatsApp (principal), LinkedIn y GitHub. Ubicación, estado y la cinta de tecnologías. Sin "Download CV" ni "Contact": el CV va en el header y al final de la página.
+2. **Sobre mí (01)**, justo después del hero: 3 o 4 oraciones en primera persona (planifica, prueba en móvil, entrega probado, qué busca) y debajo, a todo el ancho, "Now" (graduación, en qué anda y ubicación UTC-6), "Looking for" y "Before". Las secciones llevan índice: About (01), Selected work (02), Other projects (03), Stack (04), Experience (05), Contact (06).
+3. **Casos destacados:** los proyectos con `featured: true` en orden, en filas con la misma estructura (portada, título, `tagline` y la etiqueta "TIPO · 2 tecnologías · contexto" en una línea; el rol solo va en el caso). Desde 1024: portada en las columnas 1 a 7 y texto en 8 a 12. Orden: `purareserva`, `payments-service`, `nicoya-zmt`, `pipeline-bccr`, `asada-gamalotal`. Toda la fila enlaza al caso.
+4. **Other projects / Otros proyectos (03):** lista compacta sin imagen con `turismo-cr` y `qa-cypress`: caso y repo, y demo si existe.
+5. **Stack:** los 4 grupos de `stack.ts`, cada tecnología en un recuadro con su icono de `simple-icons` delante (un solo color, acento en hover; REST con un SVG propio).
+6. **Experiencia y educación:** línea de tiempo simple con `experience.ts`.
 7. **Contacto:** formulario (nombre, correo, mensaje, Turnstile) y al costado correo, LinkedIn y GitHub.
 
 Estados: el inicio no tiene datos remotos. El formulario tiene inicial, enviando (botón deshabilitado con texto "Sending…"), éxito (mensaje en lugar del formulario), error de validación (mensaje por campo, foco en el primero) y error de envío (mensaje con el correo como alternativa).
@@ -263,18 +265,18 @@ Mensaje corto en el idioma, enlace al inicio y a los proyectos.
 
 ### 10.1 Dirección
 
-Editorial sobrio. Mucho aire, tipografía grande en títulos, un solo color de acento, foco en los casos. Se tiene que leer en 30 segundos. No puede parecer plantilla: nada de gradientes violetas, tarjetas con sombra en todo, iconos de colores por tecnología, emojis ni "Hi, I'm…" con mano saludando.
+Editorial sobrio sobre fondo oscuro. Mucho aire, tipografía grande en títulos, un solo color de acento (naranja), foco en los casos. Se tiene que leer en 30 segundos. No puede parecer plantilla: nada de gradientes violetas, tarjetas con sombra en todo, iconos de colores por tecnología, emojis ni "Hi, I'm…" con mano saludando.
 
 La skill Taste (`design-taste-frontend`) puede ajustar tipografías, paleta y layout en el paso 3, dentro de estas reglas. Lo que decida queda en `DESIGN.md` y manda sobre los valores por defecto de abajo.
 
 ### 10.2 Valores por defecto
 
-- **Fondo:** blanco cálido `#FAF8F5`. **Texto:** `#1A1917`. **Texto suave:** `#5E5A54` (contraste AA sobre el fondo). **Bordes:** `#E4E0D9`.
-- **Acento único:** `#C2410C` (botón principal, enlaces al pasar el mouse, foco). Verificar contraste AA del texto sobre el acento.
+- **Tema oscuro** (el claro se retira). **Fondo (paper):** `#0A0A0B`. **Superficie:** `#121214`. **Texto (ink):** `#F5F3EF`. **Texto suave:** `#A8A39A`. **Filetes (line):** `#26252A`.
+- **Acento único:** `#FF8A4C`, con `#FFA574` como variante clara (botón principal, índices, herramientas, foco). Nada de azul ni de un segundo color. Contrastes AA verificados en `DESIGN.md` 11.1.
 - **Tipografía:** títulos en una serif con carácter (por defecto Newsreader, 500 a 600) y texto en una sans legible (por defecto Schibsted Grotesk). No usar Inter, Roboto, Arial ni la fuente del sistema como principal. Cargar con `next/font`, solo los pesos que se usan.
 - **Escala:** base 17 px en escritorio y 16 px en móvil; títulos del hero con `clamp()`, máximo cerca de 88 px.
 - **Espaciado:** escala de 4 px; secciones con 96 a 160 px de separación vertical en escritorio y 64 a 96 px en móvil.
-- **Radios:** 6 px en controles, 10 px en imágenes. Sin sombras salvo en el foco y en el menú móvil.
+- **Radios:** 6 px en controles, 10 px en imágenes. Sin sombras salvo en el foco, el menú móvil y el brillo de acento de las tarjetas y recuadros en hover.
 
 ### 10.3 Responsive
 
@@ -294,7 +296,8 @@ Diseño para 375 y 1440, probado también en 768 y 1024. Sin scroll horizontal e
 Lo decide la skill de Emil (`emil-design-eng`), con estas reglas:
 - Solo `transform` y `opacity`. Duraciones de 150 a 300 ms en la interfaz; entradas de sección hasta 500 ms.
 - Easing de salida (`cubic-bezier(0.23, 1, 0.32, 1)` o el que defina la skill). Nunca `ease-in` en entradas.
-- Motion solo para: entrada escalonada del hero, transición de la imagen de la tarjeta al caso (si el navegador soporta View Transitions, usarlo; si no, un fundido) y el panel del menú móvil. Todo lo demás, CSS.
+- Motion solo para: entrada escalonada del hero, transición de la imagen de la tarjeta al caso (si el navegador soporta View Transitions, usarlo; si no, un fundido) y el panel del menú móvil. Todo lo demás, CSS y JavaScript propio.
+- Piezas del tema oscuro: intro "FC", roles que rotan, menú con scroll-spy, aparición al hacer scroll (texto e imagen juntos, una vez, esperando a la intro), brillo que sigue al cursor en las tarjetas, esquinas en las portadas, cinta de tecnologías e iconos en el stack. Nada de GSAP ni three.js. No se copia código de forgeui (su licencia lo prohíbe); VengeanceUI y animate-ui son solo referencia de ideas.
 - Con `prefers-reduced-motion: reduce`, sin desplazamientos: solo cambios de opacidad o nada.
 - Nada se anima al hacer scroll más de una vez.
 
@@ -455,7 +458,7 @@ Antes de cada paso de diseño, cargar la skill que se indica. Después de cada p
 
 1. Seguir el orden de la sección 12. No saltar pasos.
 2. Correr la verificación de cada paso y no avanzar si falla.
-3. No agregar nada fuera de la sección 2: nada de blog, base de datos, modo oscuro ni librerías no listadas en la sección 4 sin preguntar.
+3. No agregar nada fuera de la sección 2: nada de blog, base de datos, tema claro ni librerías no listadas en la sección 4 sin preguntar.
 4. Código simple y organizado. Componentes chicos con nombres claros. Tailwind, sin estilos en línea.
 5. Todo responsive: probar a 375 y 1440 antes de dar algo por hecho.
 6. No inventar datos de los proyectos. Si algo no está en los repos o en este documento, preguntar.

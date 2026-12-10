@@ -2,6 +2,8 @@
 
 Fijada en el paso 3 con la skill `design-taste-frontend`, usando la sección 10 de `CLAUDE.md` como brief. Manda sobre los valores por defecto de 10.2. Si la maqueta de Figma aprobada (paso 4) difiere, manda la maqueta y este archivo se actualiza.
 
+> **Tema oscuro (sección 11).** Desde diciembre de 2026 el sitio es oscuro y el tema claro se retira. La sección 11 manda sobre las secciones 1 a 10 donde choquen: color, tipografía, layout del inicio y del caso, interacción y lo que no se hace. Lo que la sección 11 no toca (portadas de 10.6, enlace de las filas de 10.8, ancho de lectura, objetivos táctiles) sigue vigente.
+
 ## 1. Dirección
 
 Editorial sobrio. Tipo de página según Taste: **servicio** (una persona que se contrata), sin efectos, sin escenas, sin fondos con gradiente. El trabajo es la imagen: capturas reales de los proyectos, una por pantalla como máximo. Un solo acento. Se lee en 30 segundos.
@@ -218,3 +220,78 @@ Reemplaza los tamaños y el reparto de la sección 5, "Caso de estudio". El orde
 ### 10.8 Enlace de las filas de proyecto
 
 El enlace envuelve solo el título y lo usa como nombre accesible (`aria-labelledby`). Su `::after` cubre toda la fila, así que el área de clic y el anillo de foco son los de la fila entera. Envolver la fila entera con ese nombre rompía WCAG 2.5.3, porque el texto visible del enlace incluía la línea y la etiqueta.
+
+## 11. Tema oscuro (aprobado por Frander, maqueta `design/maqueta-oscura-v4/`)
+
+Maqueta: `design/maqueta-oscura-v4/` (`index.html`, `caso.html`, `maqueta.css`), rama `diseno/maqueta-oscura`. Capturas de referencia en `design/capturas/maqueta-oscura-v4/` (las saca `node design/maqueta-oscura-v4/capturar.mjs`). Manda la maqueta: colores, textos y layout no cambian sin preguntarle a Frander. El tema claro se retira; no hay selector de tema.
+
+### 11.1 Color
+
+| Token                   | Valor     | Uso                                                     |
+| ----------------------- | --------- | ------------------------------------------------------- |
+| `--color-paper`         | `#0A0A0B` | fondo                                                   |
+| `--color-surface`       | `#121214` | tarjetas, recuadros del stack, campos, portadas         |
+| `--color-ink`           | `#F5F3EF` | texto y títulos; relleno del hover de los botones       |
+| `--color-ink-soft`      | `#A8A39A` | texto secundario, bordes de campos                      |
+| `--color-line`          | `#26252A` | filetes y bordes de tarjetas (decorativo)               |
+| `--color-accent`        | `#FF8A4C` | botón principal, índices `(01)`, herramientas, foco     |
+| `--color-accent-strong` | `#FFA574` | variante clara del acento (reservada para estados)      |
+
+Un solo acento, naranja. Nada de azul ni de un segundo color de apoyo. El texto sobre el acento va en `#0A0A0B` (paper).
+
+Contraste (WCAG 2.x, calculado con la fórmula de luminancia relativa):
+
+| Texto                | Fondo                     | Contraste | Uso                                         |
+| -------------------- | ------------------------- | --------- | ------------------------------------------- |
+| ink `#F5F3EF`        | paper `#0A0A0B`           | 17.86:1   | texto y títulos                             |
+| ink                  | surface `#121214`         | 16.88:1   | texto en tarjetas y campos                  |
+| ink-soft `#A8A39A`   | paper                     | 7.89:1    | texto secundario                            |
+| ink-soft             | surface                   | 7.46:1    | recuadros del stack, borde de campos        |
+| accent `#FF8A4C`     | paper                     | 8.47:1    | índices, herramientas, etiquetas, enlaces   |
+| accent               | surface                   | 8.01:1    | iconos y textos de acento en tarjetas       |
+| paper `#0A0A0B`      | accent                    | 8.47:1    | botón principal                             |
+| paper                | accent-strong `#FFA574`   | 10.26:1   | estado claro del acento                     |
+| paper                | ink                       | 17.86:1   | texto del botón en hover (relleno de ink)   |
+
+Todo pasa AA para texto normal; de hecho todo supera 7:1 (AAA). `line` (1.30:1) es solo decorativo: nunca lleva texto ni delimita un campo.
+
+### 11.2 Piezas nuevas
+
+1. **Intro "FC".** Pantalla negra (`#050506`) con las letras F (ink) y C (acento) que suben, una línea de acento que se dibuja y debajo los roles que rotan (Full Stack Developer, QA Automation, Data Analyst). Dura unos 3 s y sale hacia arriba. Una vez por sesión (`sessionStorage`). No bloquea la navegación: no recibe clics (`pointer-events: none`), la página carga e hidrata debajo, y cualquier tecla, clic o rueda la cierra. Con `prefers-reduced-motion: reduce` no se muestra. Sin JavaScript tampoco.
+2. **Header fijo** (sticky, fondo paper al 80 % con desenfoque): nombre, menú About me, Projects, Stack, Experience y Contact con la sección activa subrayada en acento (scroll-spy), selector EN/ES y "Download CV". Debajo de 1024 el menú pasa a un panel desplegable.
+3. **Hero:** monograma "FC" calado detrás (solo contorno en `line`), retícula de puntos de acento que se desvanece, nombre, rol que rota cada 2.6 s (Full Stack Developer, QA Automation, Back-End Developer, Data Analyst) con sus herramientas en acento, línea de valor y tres botones con icono: WhatsApp (principal), LinkedIn y GitHub. Debajo, ubicación y estado con punto de acento, y la **cinta de tecnologías** (marquee) con filetes arriba y abajo. El CV no va en el hero: va en el header y al final de la página.
+4. **About me (01)** justo después del hero: título a la izquierda, párrafo en serif a la derecha y, debajo a todo el ancho, Now / Looking for / Before en tres columnas desde 1024.
+5. **Índices** `(01)` a `(06)` en acento sobre cada h2: About (01), Selected work (02), Other projects (03), Stack (04), Experience (05), Contact (06).
+6. **Tarjetas de proyecto:** portada con borde `line`, **esquinas** de acento (8 trazos de 14 px a 10 px del borde, opacidad 0.4; en hover se acercan a 6 px y llegan a 1), **brillo que sigue al cursor** (gradiente radial de acento al 16 % en la posición del puntero) y una flecha en círculo de acento que entra en hover. Texto: contexto en etiqueta, título, línea y tecnologías en acento.
+7. **Stack con iconos:** recuadros (`surface`, borde `line`, radio 6) con el icono de `simple-icons` delante del nombre, pintado con CSS `mask` en `currentColor`; en hover el icono y el borde pasan a acento. REST usa un SVG propio (`< / >`). Los SVG se copian a `public/icons/stack/` (la CSP solo permite `self`).
+8. **Aparición al hacer scroll:** cada bloque entra una vez (subir 36 px, desde la izquierda 48 px o un "pop" de 0.94), escalonado 80 ms dentro de su grupo. Al terminar se le quita la clase para que el hover siga funcionando. Las apariciones esperan a que termine la intro.
+9. **Botones:** relleno de ink que sube desde abajo en hover (el texto pasa a paper) y el icono de flecha se desliza; al presionar, `scale(0.97)`.
+10. **Cierre:** "Want the full story?" con el botón "Download CV" al final del contacto.
+
+### 11.3 Tipografía
+
+Las mismas fuentes (Newsreader 500 y 600, Schibsted Grotesk 400, 500 y 600). Los 4 niveles de 10.2 dejan de ser exclusivos: la maqueta usa también el rol del hero (26 a 36 px), el párrafo de About (24 a 30 px), las tecnologías de la cinta (22 px) y los recuadros del stack (15 px).
+
+| Nivel                 | 375                                  | 1440   |
+| --------------------- | ------------------------------------ | ------ |
+| h1 del hero           | `clamp(2.75rem, 1.4rem + 6vw, 5.5rem)` | 88 px  |
+| h2 de sección         | 32 px                                | 48 px  |
+| Rol del hero          | 26 px                                | 36 px  |
+| h3 de tarjeta         | 28 px                                | 36 (grande) y 28 px |
+| Índice y etiquetas    | 13 px, mayúsculas                    | 13 a 14 px |
+
+### 11.4 Movimiento
+
+Solo `transform` y `opacity`, con `motion` o CSS (nada de GSAP ni three.js). Easing `cubic-bezier(0.23, 1, 0.32, 1)`; la salida de la intro usa `cubic-bezier(0.76, 0, 0.24, 1)`. Con `prefers-reduced-motion: reduce`: sin intro, sin rotación de roles, sin cinta en movimiento, sin desplazamientos; las apariciones quedan visibles desde el inicio. Nada se anima más de una vez al hacer scroll.
+
+### 11.5 Caso de estudio y Open Graph
+
+El caso usa el mismo tema oscuro y el mismo header. Las portadas de 10.6 estaban hechas sobre una placa clara (`#F2EFEA`) y se veían como un bloque crema sobre el negro: se regeneraron con el mismo marco de 10.6 pero sobre la placa `surface` oscura, con el anillo de la captura en ink al 14 %, y el diagrama de `payments-service` (horizontal y vertical) con los tokens oscuros. Se publican con el sufijo `-v3` (`portada-v3.webp`, `portada-v3.es.webp`, `portada-vertical-v3.webp`) y las `-v2` y `portada.webp` anteriores se borran. En la página, cada portada va además en el marco `.ph`: borde `line`, esquinas de acento y radio 10. Las capturas de los sitios (claras) son contenido de otros sitios y no se retocan. Las imágenes Open Graph pasan a fondo paper oscuro, texto ink y la barra de acento.
+
+### 11.6 Lo que no se hace (reemplaza a la sección 7 donde choque)
+
+- Segundo color de acento (azul o cualquier otro), gradientes de fondo de sección, violeta.
+- Iconos de colores por tecnología: los iconos van en un solo color (ink-soft, acento en hover).
+- Cargar iconos o fuentes desde CDNs: todo se sirve desde el propio sitio.
+- Copiar código de librerías de componentes animados (forgeui prohíbe copiarlo; VengeanceUI y animate-ui son solo referencia de ideas).
+- Scroll-jacking, cursores personalizados, parallax, 3D y WebGL.
