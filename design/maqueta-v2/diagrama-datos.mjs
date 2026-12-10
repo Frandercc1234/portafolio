@@ -3,9 +3,12 @@
 // la observabilidad va en un solo bloque. El marco encierra lo que despliegan Compose y el chart de Helm.
 import fs from 'node:fs';
 
+// Tokens del tema oscuro (DESIGN.md 11.1). Las portadas del tema claro eran las -v2.
 export const C = {
-  paper: '#FAF8F5', surface: '#F2EFEA', ink: '#1A1917', soft: '#5E5A54', line: '#E4E0D9', accent: '#C2410C',
+  paper: '#0A0A0B', surface: '#121214', ink: '#F5F3EF', soft: '#A8A39A', line: '#26252A', accent: '#FF8A4C',
 };
+/** Sufijo de los archivos publicados: se cambia el nombre al reemplazar una imagen (caché). */
+export const VERSION = 'v4';
 export const b64 = (f) => fs.readFileSync(f).toString('base64');
 const font = (family, file, weight) =>
   `@font-face{font-family:${family};font-weight:${weight};src:url(data:font/ttf;base64,${b64(`src/assets/fonts/${file}`)})}`;

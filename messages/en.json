@@ -7,7 +7,9 @@
     "skipToContent": "Skip to content",
     "name": "Frander Centeno",
     "nav": {
+      "about": "About me",
       "projects": "Projects",
+      "stack": "Stack",
       "experience": "Experience",
       "contact": "Contact"
     },
@@ -21,15 +23,16 @@
       "built": "Built with Next.js, deployed on Vercel",
       "rights": "Frander Centeno"
     },
-    "external": "(opens in a new tab)"
+    "external": "(opens in a new tab)",
+    "intro": {
+      "roles": "Full Stack Developer|QA Automation|Data Analyst"
+    }
   },
   "Home": {
     "hero": {
       "role": "Full stack developer",
       "value": "I build web apps and data dashboards for small businesses and public institutions.",
       "location": "Costa Rica, UTC-6",
-      "cv": "Download CV",
-      "contact": "Contact",
       "facts": {
         "now": {
           "label": "Now",
@@ -43,6 +46,26 @@
           "label": "Before",
           "text": "Internship at ASADA Gamalotal (2025) and a university project for the Municipality of Nicoya (2024–2025)."
         }
+      },
+      "status": "Open to full stack roles and freelance projects",
+      "marquee": "Technologies I work with",
+      "roles": {
+        "0": {
+          "name": "Full Stack Developer",
+          "tools": "Next.js · React · Supabase"
+        },
+        "1": {
+          "name": "QA Automation",
+          "tools": "Playwright · Cypress · Vitest"
+        },
+        "2": {
+          "name": "Back-End Developer",
+          "tools": "Spring Boot · NestJS · PostgreSQL"
+        },
+        "3": {
+          "name": "Data Analyst",
+          "tools": "Python · DuckDB · Streamlit"
+        }
       }
     },
     "featured": {
@@ -53,7 +76,7 @@
         "university": "University",
         "client": "Client"
       },
-      "more": "More projects",
+      "more": "Other projects",
       "type": {
         "web": "Web",
         "back-end": "Back-end",
@@ -93,7 +116,8 @@
         "email": "Enter a valid email address.",
         "message": "Write a message (20 to 2000 characters)."
       },
-      "turnstileSlot": "Anti-spam check goes here"
+      "turnstileSlot": "Anti-spam check goes here",
+      "endCta": "Want the full story?"
     }
   },
   "Project": {

@@ -1,0 +1,58 @@
+/* Generado por scripts/copiar-iconos.mjs: no editar a mano. */
+.si-react {
+  --icon: url('/icons/stack/react.svg');
+}
+.si-nextdotjs {
+  --icon: url('/icons/stack/nextdotjs.svg');
+}
+.si-typescript {
+  --icon: url('/icons/stack/typescript.svg');
+}
+.si-tailwindcss {
+  --icon: url('/icons/stack/tailwindcss.svg');
+}
+.si-nestjs {
+  --icon: url('/icons/stack/nestjs.svg');
+}
+.si-openjdk {
+  --icon: url('/icons/stack/openjdk.svg');
+}
+.si-springboot {
+  --icon: url('/icons/stack/springboot.svg');
+}
+.si-supabase {
+  --icon: url('/icons/stack/supabase.svg');
+}
+.si-postgresql {
+  --icon: url('/icons/stack/postgresql.svg');
+}
+.si-rabbitmq {
+  --icon: url('/icons/stack/rabbitmq.svg');
+}
+.si-python {
+  --icon: url('/icons/stack/python.svg');
+}
+.si-pandas {
+  --icon: url('/icons/stack/pandas.svg');
+}
+.si-duckdb {
+  --icon: url('/icons/stack/duckdb.svg');
+}
+.si-streamlit {
+  --icon: url('/icons/stack/streamlit.svg');
+}
+.si-plotly {
+  --icon: url('/icons/stack/plotly.svg');
+}
+.si-playwright {
+  --icon: url('/icons/stack/playwright.svg');
+}
+.si-cypress {
+  --icon: url('/icons/stack/cypress.svg');
+}
+.si-vitest {
+  --icon: url('/icons/stack/vitest.svg');
+}
+.si-githubactions {
+  --icon: url('/icons/stack/githubactions.svg');
+}

@@ -6,7 +6,7 @@ import Script from 'next/script';
 type TurnstileApi = {
   render: (
     el: HTMLElement,
-    options: { sitekey: string; theme?: 'light'; language?: string; size?: 'normal' | 'compact' },
+    options: { sitekey: string; theme?: 'dark'; language?: string; size?: 'normal' | 'compact' },
   ) => string;
   reset: (widgetId?: string) => void;
   remove: (widgetId?: string) => void;
@@ -40,7 +40,7 @@ export function TurnstileWidget({ siteKey, locale, resetKey, placeholder }: Prop
     box.current.style.height = compact ? '140px' : '';
     widgetId.current = window.turnstile.render(box.current, {
       sitekey: siteKey,
-      theme: 'light',
+      theme: 'dark',
       language: locale,
       size: compact ? 'compact' : 'normal',
     });

@@ -6,8 +6,8 @@ export const OG_SIZE = { width: 1200, height: 630 };
 
 const FONT_DIR = path.join(process.cwd(), 'src', 'assets', 'fonts');
 
-// Tokens de DESIGN.md.
-const COLOR = { paper: '#FAF8F5', ink: '#1A1917', soft: '#5E5A54', accent: '#C2410C' };
+// Tokens del tema oscuro (DESIGN.md 11.1).
+const COLOR = { paper: '#0A0A0B', ink: '#F5F3EF', soft: '#A8A39A', accent: '#FF8A4C' };
 
 async function loadFonts() {
   const [serif, sans, sansMedium] = await Promise.all([

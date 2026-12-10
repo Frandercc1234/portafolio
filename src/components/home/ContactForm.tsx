@@ -4,12 +4,13 @@ import { startTransition, useActionState, useEffect, useState, type FormEvent } 
 import { useLocale, useTranslations } from 'next-intl';
 import { sendContact } from '@/app/actions/contact';
 import { Button } from '@/components/ui/Button';
+import { ArrowIcon } from '@/components/ui/Icons';
 import type { ContactResult } from '@/lib/contact-schema';
 import { SOCIAL } from '@/lib/site';
 import { TurnstileWidget } from './TurnstileWidget';
 
 const inputClass =
-  'w-full rounded-control border border-ink-soft bg-paper px-3 text-ink transition-colors focus-visible:border-accent aria-[invalid=true]:border-accent';
+  'w-full rounded-control border border-ink-soft bg-surface px-3 text-ink transition-colors focus-visible:border-accent aria-[invalid=true]:border-accent';
 
 const FIELDS = ['name', 'email', 'message'] as const;
 
@@ -73,7 +74,7 @@ export function ContactForm() {
             };
             return (
               <div key={field} className="mb-5">
-                <label htmlFor={`contact-${field}`} className="mb-2 block font-medium">
+                <label htmlFor={`contact-${field}`} className="mb-2 block text-sm font-medium">
                   {t(field)}
                 </label>
                 {field === 'message' ? (
@@ -128,9 +129,9 @@ export function ContactForm() {
           <Button
             type="submit"
             disabled={pending}
-            className="disabled:cursor-wait disabled:opacity-60"
           >
             {pending ? t('sending') : t('send')}
+            {!pending && <ArrowIcon />}
           </Button>
         </form>
       )}

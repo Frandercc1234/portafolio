@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { buttonClass } from '@/components/ui/Button';
 
-type Item = { href: string; label: string };
+type Item = { id?: string; href: string; label: string };
 
 type Props = {
   items: Item[];
@@ -43,7 +43,7 @@ export function MobileMenu({ items, openLabel, closeLabel, cvHref, cvLabel }: Pr
           setUsed(true);
           setOpen((v) => !v);
         }}
-        className={buttonClass('secondary', 'px-3.5')}
+        className={buttonClass('secondary', 'btn-plain px-3.5')}
       >
         {open ? closeLabel : openLabel}
       </button>

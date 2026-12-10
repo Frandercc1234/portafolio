@@ -8,20 +8,22 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { SkipLink } from '@/components/layout/SkipLink';
 import { ViewTransitionReady } from '@/components/layout/ViewTransitionReady';
+import { Intro, IntroScript } from '@/components/layout/Intro';
+import { PageEffects } from '@/components/layout/PageEffects';
 import { Analytics } from '@vercel/analytics/next';
 import { Newsreader, Schibsted_Grotesk } from 'next/font/google';
 import '../globals.css';
 
 const newsreader = Newsreader({
   subsets: ['latin'],
-  weight: ['500'],
+  weight: ['500', '600'],
   variable: '--font-newsreader',
   display: 'swap',
 });
 
 const schibsted = Schibsted_Grotesk({
   subsets: ['latin'],
-  weight: ['400', '500'],
+  weight: ['400', '500', '600'],
   variable: '--font-schibsted',
   display: 'swap',
 });
@@ -52,10 +54,18 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} className={`${newsreader.variable} ${schibsted.variable}`}>
+    // El script de la intro escribe data-intro en <html> antes de hidratar.
+    <html
+      lang={locale}
+      className={`${newsreader.variable} ${schibsted.variable}`}
+      suppressHydrationWarning
+    >
       <body>
+        <IntroScript />
+        <Intro />
         <NextIntlClientProvider>
           <ViewTransitionReady />
+          <PageEffects />
           <SkipLink />
           <Header />
           <main id="main">{children}</main>

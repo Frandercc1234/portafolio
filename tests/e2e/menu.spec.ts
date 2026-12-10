@@ -14,9 +14,11 @@ test('el menú abre, lleva a las anclas y cierra con Escape', async ({ page }, t
   }).toPass({ timeout: 20_000 });
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
 
-  // Los tres enlaces llevan a su ancla y el menú se cierra.
+  // Los cinco enlaces llevan a su ancla y el menú se cierra.
   for (const [name, id] of [
+    ['About me', 'about'],
     ['Projects', 'projects'],
+    ['Stack', 'stack'],
     ['Experience', 'experience'],
     ['Contact', 'contact'],
   ]) {

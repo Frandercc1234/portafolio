@@ -2,52 +2,51 @@ import { useTranslations } from 'next-intl';
 import { ExternalLink } from '@/components/ui/ExternalLink';
 import { Link } from '@/i18n/routing';
 import type { ProjectMeta } from '@/lib/content';
-import { ProjectLabel } from './ProjectLabel';
+import { Section } from './Section';
 
-const linkClass = 'flex min-h-11 items-center font-medium underline hover:text-accent';
+const linkClass = 'link-grow flex min-h-11 items-center font-medium underline';
 
-/** Lista compacta, sin imagen: los casos que no son destacados. */
+/** Other projects (03): filas con filete, sin imagen. Nombre y línea a la izquierda, enlaces a la derecha. */
 export function MoreProjects({ projects }: { projects: ProjectMeta[] }) {
   const t = useTranslations('Home.featured');
   const p = useTranslations('Project');
-  if (projects.length === 0) return null;
+  const rest = projects.filter((p) => !p.featured);
+  if (rest.length === 0) return null;
 
   return (
-    <div className="mt-16">
-      <h3 id="more-projects" className="type-label border-t border-ink pt-3">
-        {t('more')}
-      </h3>
-      <ul aria-labelledby="more-projects" className="mt-6">
-        {projects.map((meta) => (
-          <li key={meta.slug} className="grid-12 gap-y-2 border-t border-line py-4">
-            <h4 className="type-text col-span-12 font-medium md:col-span-4 md:py-2">
-              {meta.title}
-            </h4>
-            <p className="col-span-12 text-ink-soft md:col-span-3 md:py-2">
-              {meta.tagline}
-              {meta.demoSleeps && ` ${p('wakeUp')}`}
-            </p>
-            <div className="col-span-12 md:col-span-5 md:py-2">
-              <ProjectLabel meta={meta} />
-              <div className="flex flex-wrap gap-x-6">
-                <Link href={`/projects/${meta.slug}`} className={linkClass}>
-                  {t('links.case')}
-                </Link>
-                {meta.links.demo && (
-                  <ExternalLink href={meta.links.demo} className={linkClass}>
-                    {t('links.demo')}
-                  </ExternalLink>
-                )}
-                {meta.links.repo && (
-                  <ExternalLink href={meta.links.repo} className={linkClass}>
-                    {t('links.repo')}
-                  </ExternalLink>
-                )}
-              </div>
+    <Section id="other" index={3} title={t('more')}>
+      <ul aria-labelledby="other-title">
+        {rest.map((meta) => (
+          <li
+            key={meta.slug}
+            data-sr="up"
+            className="flex flex-col gap-3 border-t border-line py-6 md:flex-row md:items-center md:justify-between md:gap-8"
+          >
+            <div>
+              <h3 className="text-[28px] leading-tight">{meta.title}</h3>
+              <p className="mt-1 text-ink-soft">
+                {meta.tagline}
+                {meta.demoSleeps && ` ${p('wakeUp')}`}
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-x-6">
+              <Link href={`/projects/${meta.slug}`} className={linkClass}>
+                {t('links.case')}
+              </Link>
+              {meta.links.demo && (
+                <ExternalLink href={meta.links.demo} className={linkClass}>
+                  {t('links.demo')}
+                </ExternalLink>
+              )}
+              {meta.links.repo && (
+                <ExternalLink href={meta.links.repo} className={linkClass}>
+                  {t('links.repo')}
+                </ExternalLink>
+              )}
             </div>
           </li>
         ))}
       </ul>
-    </div>
+    </Section>
   );
 }
