@@ -395,3 +395,13 @@ nav.main a[aria-current] { color: var(--ink); background-size: 100% 1px; }
 .about .facts p { font-family: var(--sans); font-weight: 400; }
 .about .facts .eyebrow { font-size: 13px; font-weight: 500; line-height: 1.3; }
 .about .facts p:not(.eyebrow) { font-size: 17px; line-height: 1.55; }
+
+/* ===== v4b: datos a todo el ancho bajo el texto ===== */
+.about-lead { font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 1.35; max-width: 40ch; }
+@media (min-width: 768px) { .about-lead { font-size: 30px; } }
+.about .facts { grid-column: 1 / -1; margin-top: 16px; }
+@media (min-width: 768px) { .about .facts { margin-top: 40px; } }
+.about .facts > div { padding: 24px 0 8px; }
+.about .facts .eyebrow { font-size: 14px; margin-bottom: 14px; }
+.about .facts p:not(.eyebrow) { font-size: 19px; line-height: 1.55; color: var(--ink); opacity: .82; max-width: 36ch; }
+@media (min-width: 1024px) { .about .facts { grid-template-columns: repeat(3, 1fr); gap: 48px; } .about .facts p:not(.eyebrow) { font-size: 20px; } }
