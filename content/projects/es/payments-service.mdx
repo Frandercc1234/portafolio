@@ -18,6 +18,9 @@ stack:
   - Kubernetes
   - Testcontainers
   - GitHub Actions
+  - Docker
+  - Helm
+  - Grafana
 cardStack:
   - Java 21
   - Spring Boot
@@ -60,6 +63,17 @@ Programé con asistencia de IA (Claude Code). Las decisiones, los criterios de c
 
 Un outbox transaccional guarda el evento en la misma transacción que el pago. Un relay aparte lo publica en RabbitMQ y un servicio de notificaciones lo consume sin duplicar. Lo que no se puede procesar va a una cola de mensajes muertos (DLQ). Las pruebas corren contra PostgreSQL y RabbitMQ reales, con Testcontainers.
 
+<Figure
+  src="/projects/payments-service/arquitectura-es.svg"
+  width="720"
+  height="1024"
+  mobileSrc="/projects/payments-service/arquitectura-vertical-es.svg"
+  mobileWidth="360"
+  mobileHeight="1320"
+  alt="Recorrido de un pago: el backend del comercio obtiene un JWT de Keycloak con client credentials y llama a POST /payments con una Idempotency-Key. La API escribe el pago, los asientos del libro mayor y el evento del outbox en una sola transacción de PostgreSQL. El relay del outbox lee los eventos pendientes y los publica en RabbitMQ con confirmación del publicador. El servicio de notificaciones los consume, los guarda en su propia base y manda lo que falla a una cola de mensajes muertos. Un proveedor simulado llama al webhook con firma HMAC-SHA256. Las trazas van a Tempo, Prometheus lee las métricas y Grafana muestra ambas."
+  caption="El recorrido de un pago, del token a la notificación."
+/>
+
 **Observabilidad.** Cada pago genera una traza que cruza la API, el relay y el consumidor, con OpenTelemetry y Tempo. Un dashboard de Grafana muestra pagos por segundo, latencia p50/p95/p99, el outbox pendiente y la DLQ.
 
 <Figure
@@ -84,7 +98,7 @@ Descarté comprobar "si existe, no inserto" en Java, porque hay una carrera entr
 
 ### Un outbox transaccional que no corta la traza
 
-La base y el broker no comparten transacción. Si publico dentro de `POST /payments` y la aplicación muere entre el commit y la publicación, el pago existe y nadie se entera. Por eso el evento se guarda con el pago y lo publica un relay aparte.
+La base y el broker no comparten transacción. Si publico dentro de `POST /payments` y la aplicación muere entre el commit y la publicación, el pago existe y nadie se entera. Por eso el evento se guarda con el pago y lo publica un relay aparte. Si el evento no se puede escribir, el pago hace rollback. Con RabbitMQ caído, `POST /payments` sigue dando 201 y el evento sale cuando el broker vuelve.
 
 El outbox también guarda el `traceparent` de la petición. Así el relay publica dentro de la misma traza y el consumidor la sigue. Descarté CDC con Debezium: resuelve lo mismo, pero suma Kafka Connect, demasiada infraestructura para este alcance.
 

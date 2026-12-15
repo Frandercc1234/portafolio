@@ -107,8 +107,7 @@ for (const locale of ['en', 'es'] as const) {
   test(`la portada de payments-service es vertical solo en celular (${locale})`, async ({
     page,
   }) => {
-    const file =
-      locale === 'es' ? /portada-vertical-v4\.es\.webp/ : /portada-vertical-v4\.webp/;
+    const file = locale === 'es' ? /portada-vertical-v4\.es\.webp/ : /portada-vertical-v4\.webp/;
     for (const path of [`/${locale}/projects/payments-service`, `/${locale}`]) {
       for (const [width, vertical] of [
         [375, true],
@@ -124,6 +123,26 @@ for (const locale of ['en', 'es'] as const) {
         const box = (await cover.boundingBox())!;
         expect(box.height > box.width, `${path} a ${width}`).toBe(vertical);
       }
+    }
+  });
+
+  test(`el diagrama de arquitectura carga en ${locale}, vertical solo en celular`, async ({
+    page,
+  }) => {
+    for (const [width, file] of [
+      [375, `/arquitectura-vertical-${locale}.svg`],
+      [1440, `/arquitectura-${locale}.svg`],
+    ] as const) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`/${locale}/projects/payments-service`);
+      const img = page.locator('article img[src*="arquitectura"]');
+      await img.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => img.evaluate((el: HTMLImageElement) => el.currentSrc))
+        .toContain(file);
+      await expect
+        .poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth))
+        .toBeGreaterThan(0);
     }
   });
 }

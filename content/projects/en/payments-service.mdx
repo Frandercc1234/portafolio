@@ -18,6 +18,9 @@ stack:
   - Kubernetes
   - Testcontainers
   - GitHub Actions
+  - Docker
+  - Helm
+  - Grafana
 cardStack:
   - Java 21
   - Spring Boot
@@ -60,6 +63,17 @@ I coded with AI assistance (Claude Code). The decisions, the stop rules and the 
 
 A transactional outbox saves the event in the same transaction as the payment. A separate relay publishes it to RabbitMQ, and a notifications service consumes it without duplicates. Anything that cannot be processed goes to a dead-letter queue (DLQ). The tests run against real PostgreSQL and RabbitMQ, with Testcontainers.
 
+<Figure
+  src="/projects/payments-service/arquitectura-en.svg"
+  width="720"
+  height="1024"
+  mobileSrc="/projects/payments-service/arquitectura-vertical-en.svg"
+  mobileWidth="360"
+  mobileHeight="1320"
+  alt="Flow of a payment: the merchant backend gets a JWT from Keycloak with client credentials and calls POST /payments with an Idempotency-Key. The API writes the payment, the ledger entries and the outbox event in one PostgreSQL transaction. The outbox relay reads pending events and publishes them to RabbitMQ with publisher confirms. The notifications service consumes them, saves to its own database and sends what fails to a dead-letter queue. A simulated provider calls the webhook with an HMAC-SHA256 signature. Traces go to Tempo, Prometheus reads metrics and Grafana shows both."
+  caption="The path of a payment, from the token to the notification."
+/>
+
 **Observability.** Every payment creates a trace that crosses the API, the relay and the consumer, with OpenTelemetry and Tempo. A Grafana dashboard shows payments per second, p50/p95/p99 latency, the pending outbox and the DLQ.
 
 <Figure
@@ -84,7 +98,7 @@ I discarded checking "if it exists, don't insert" in Java, because there is a ra
 
 ### A transactional outbox that does not break the trace
 
-The database and the broker do not share a transaction. If I publish inside `POST /payments` and the application dies between the commit and the publish, the payment exists and nobody knows. So the event is saved with the payment and a separate relay publishes it.
+The database and the broker do not share a transaction. If I publish inside `POST /payments` and the application dies between the commit and the publish, the payment exists and nobody knows. So the event is saved with the payment and a separate relay publishes it. If the event cannot be written, the payment rolls back. With RabbitMQ down, `POST /payments` still returns 201 and the event goes out when the broker is back.
 
 The outbox also stores the request's `traceparent`. That way the relay publishes inside the same trace and the consumer continues it. I discarded CDC with Debezium: it solves the same problem but adds Kafka Connect, which is too much infrastructure for this scope.
 
