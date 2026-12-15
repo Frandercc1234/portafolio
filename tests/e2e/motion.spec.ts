@@ -116,8 +116,8 @@ test.describe('sin preferencia de movimiento', () => {
       }
     });
     await page.goto('/en');
-    await page.locator('#projects a[href$="/projects/pipeline-bccr"]').click();
-    await expect(page).toHaveURL(/\/en\/projects\/pipeline-bccr$/, { timeout: 20000 });
+    await page.locator('#projects a[href$="/projects/asada-gamalotal"]').click();
+    await expect(page).toHaveURL(/\/en\/projects\/asada-gamalotal$/, { timeout: 20000 });
     await expect(page.locator('h1')).toBeVisible();
     expect(await page.evaluate(() => (window as unknown as { __vt: number }).__vt)).toBe(1);
   });

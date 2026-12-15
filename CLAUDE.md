@@ -26,15 +26,16 @@ Portafolio web de Frander Centeno, desarrollador fullstack en Costa Rica.
 
 | slug | Proyecto | Fuente del contenido |
 |---|---|---|
+| `comprobante-cr` | Validador y firmador no oficial de comprobantes electrónicos 4.4 de Costa Rica: librería Java 21, CLI, API Spring Boot y web en Next.js. Contexto `personal`, 2026, `featured: true`, `order: 1` (el primero y en grande) | README, `docs/metricas.md`, `docs/adr/` y capturas de `web/tests/capturas/` del repo `Frandercc1234/comprobante-cr`. Demo: https://comprobante-cr.vercel.app |
 | `purareserva` | Reservas de tours en Guanacaste, Next.js + Supabase + asistente IA | README, `DESIGN.md` y `PRODUCT.md` del repo `Frandercc1234/purareserva`. Demo: https://purareserva.vercel.app |
-| `payments-service` | Backend de pagos con dos microservicios (pagos y notificaciones), Java 21 + Spring Boot 3 + PostgreSQL + RabbitMQ. Contexto `personal`, 2026, `featured: true`, `order: 2` | README, `docs/rendimiento.md` y `docs/guia-de-estudio.md` del repo `Frandercc1234/payments-service`. Sin demo |
+| `payments-service` | Backend de pagos con dos microservicios (pagos y notificaciones), Java 21 + Spring Boot 3 + PostgreSQL + RabbitMQ. Contexto `personal`, 2026, `featured: true`, `order: 3` | README, `docs/rendimiento.md` y `docs/guia-de-estudio.md` del repo `Frandercc1234/payments-service`. Sin demo |
 | `turismo-cr` | Dashboard de llegadas internacionales del ICT, Python + DuckDB + Streamlit. Sale de los destacados (`featured: false`) y va en "Other projects" / "Otros proyectos" | README del repo `Frandercc1234/turismo-cr`. Demo: https://turismo-cr-7juydxs6ebdqwumreibouf.streamlit.app/ |
 | `asada-gamalotal` | Sistema de inventario para una ASADA (práctica profesional), Next.js + Supabase | README del repo `Frandercc1234/asada-gamalotal-inventario` |
-| `pipeline-bccr` | Pipeline diario de indicadores económicos del BCCR con API pública y dashboard, Python + PostgreSQL + NestJS + Next.js | README y documentos del repo `Frandercc1234/pipeline-indicadores-cr`. Demo: https://pipeline-indicadores-cr.vercel.app |
+| `pipeline-bccr` | Pipeline diario de indicadores económicos del BCCR con API pública y dashboard, Python + PostgreSQL + NestJS + Next.js. Sale de los destacados (`featured: false`) y va en "Other projects" / "Otros proyectos" | README y documentos del repo `Frandercc1234/pipeline-indicadores-cr`. Demo: https://pipeline-indicadores-cr.vercel.app |
 | `nicoya-zmt` | Sistema de la Zona Marítimo Terrestre, Municipalidad de Nicoya (proyecto universitario) | Texto de la sección 9.4. En producción: https://zmtmn-usuarios.municoya.go.cr |
-| `qa-cypress` | Suite de QA con Cypress y TypeScript que prueba este portafolio en producción (90 pruebas, 17 casos, CI diario). Encontró 2 bugs reales de responsive. Contexto `personal`, 2026, `featured: false`, `order: 7` | README y `docs/plan-de-pruebas.md` del repo `Frandercc1234/portafolio-qa-cypress`. Sin demo |
+| `qa-cypress` | Suite de QA con Cypress y TypeScript que prueba este portafolio en producción (90 pruebas, 17 casos, CI diario). Encontró 2 bugs reales de responsive. Contexto `personal`, 2026, `featured: false`, `order: 8` | README y `docs/plan-de-pruebas.md` del repo `Frandercc1234/portafolio-qa-cypress`. Sin demo |
 
-`qa-cypress` y `turismo-cr` tienen caso propio, no entran a los destacados y van en la lista "Other projects" / "Otros proyectos" (03) del inicio. `risk-calculator` salió del portafolio.
+`pipeline-bccr`, `turismo-cr` y `qa-cypress` tienen caso propio, no entran a los destacados y van en la lista "Other projects" / "Otros proyectos" (03) del inicio. `risk-calculator` salió del portafolio.
 
 ### Fuera de alcance
 
@@ -234,8 +235,8 @@ Todas las páginas son estáticas (`dynamic = 'error'` en páginas de contenido)
 
 1. **Hero:** nombre, rol que rota cada ~2.6 s (Full Stack Developer, QA Automation, Back-End Developer, Data Analyst, cada uno con sus herramientas en acento), una línea de valor (web apps y dashboards de datos para pymes e instituciones públicas) y tres botones con icono: WhatsApp (principal), LinkedIn y GitHub. Ubicación, estado y la cinta de tecnologías. Sin "Download CV" ni "Contact": el CV va en el header y al final de la página.
 2. **Sobre mí (01)**, justo después del hero: 3 o 4 oraciones en primera persona (planifica, prueba en móvil, entrega probado, qué busca) y debajo, a todo el ancho, "Now" (graduación, en qué anda y ubicación UTC-6), "Looking for" y "Before". Las secciones llevan índice: About (01), Selected work (02), Other projects (03), Stack (04), Experience (05), Contact (06).
-3. **Casos destacados:** los proyectos con `featured: true` en orden, en filas con la misma estructura (portada, título, `tagline` y la etiqueta "TIPO · 2 tecnologías · contexto" en una línea; el rol solo va en el caso). Desde 1024: portada en las columnas 1 a 7 y texto en 8 a 12. Orden: `purareserva`, `payments-service`, `nicoya-zmt`, `pipeline-bccr`, `asada-gamalotal`. Toda la fila enlaza al caso.
-4. **Other projects / Otros proyectos (03):** lista compacta sin imagen con `turismo-cr` y `qa-cypress`: caso y repo, y demo si existe.
+3. **Casos destacados:** los proyectos con `featured: true` en orden, en filas con la misma estructura (portada, título, `tagline` y la etiqueta "TIPO · 2 tecnologías · contexto" en una línea; el rol solo va en el caso). Desde 1024: portada en las columnas 1 a 7 y texto en 8 a 12. Orden: `comprobante-cr` (en grande), `purareserva`, `payments-service`, `nicoya-zmt`, `asada-gamalotal`. Toda la fila enlaza al caso.
+4. **Other projects / Otros proyectos (03):** lista compacta sin imagen con `pipeline-bccr`, `turismo-cr` y `qa-cypress`: caso y repo, y demo si existe.
 5. **Stack:** los 5 grupos de `stack.ts`, cada tecnología en un recuadro con su icono de `simple-icons` delante (un solo color, acento en hover; REST con un SVG propio).
 6. **Experiencia y educación:** línea de tiempo simple con `experience.ts`.
 7. **Contacto:** formulario (nombre, correo, mensaje, Turnstile) y al costado correo, LinkedIn y GitHub.
@@ -375,7 +376,7 @@ Antes de cada paso de diseño, cargar la skill que se indica. Después de cada p
 ### Paso 7. Caso de estudio
 
 - `projects/[slug]/page.tsx`, componentes de `components/project/` y `components/mdx/`, `generateStaticParams`, metadatos por caso, "Next project".
-- **Verificación:** `npm run build` genera las 14 páginas de casos (7 casos × 2 idiomas). Capturas a 375 y 1440 de `purareserva` en los dos idiomas. Slug inexistente da 404.
+- **Verificación:** `npm run build` genera las 16 páginas de casos (8 casos × 2 idiomas). Capturas a 375 y 1440 de `purareserva` en los dos idiomas. Slug inexistente da 404.
 
 ### Paso 8. Formulario de contacto
 
@@ -386,7 +387,7 @@ Antes de cada paso de diseño, cargar la skill que se indica. Después de cada p
 
 - `generateMetadata` en inicio y casos (título, descripción, `alternates` con `hreflang`, `openGraph`, `twitter`). `sitemap.ts`, `robots.ts`, `opengraph-image.tsx` de inicio y de caso. JSON-LD `Person` en el inicio (nombre, cargo, URL, `sameAs` con GitHub y LinkedIn).
 - Las imágenes Open Graph usan instancias estáticas de Newsreader y Schibsted Grotesk en `src/assets/fonts/` (Satori no lee WOFF2 ni fuentes variables), con su licencia OFL.
-- **Verificación:** `npm run build`; `/sitemap.xml` lista 16 URLs (2 inicios y 14 casos); `/en/opengraph-image` y `/en/projects/purareserva/opengraph-image` devuelven PNG de 1200x630.
+- **Verificación:** `npm run build`; `/sitemap.xml` lista 18 URLs (2 inicios y 16 casos); `/en/opengraph-image` y `/en/projects/purareserva/opengraph-image` devuelven PNG de 1200x630.
 
 ### Paso 10. Movimiento y detalles (Emil)
 

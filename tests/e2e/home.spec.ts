@@ -1,7 +1,13 @@
 import { expect, test } from '@playwright/test';
 
 // Orden de los destacados (campo `order`, solo los `featured: true`).
-const SLUGS = ['purareserva', 'payments-service', 'nicoya-zmt', 'pipeline-bccr', 'asada-gamalotal'];
+const SLUGS = [
+  'comprobante-cr',
+  'purareserva',
+  'payments-service',
+  'nicoya-zmt',
+  'asada-gamalotal',
+];
 
 const TEXT = {
   en: {
@@ -11,10 +17,10 @@ const TEXT = {
     repo: /^Repository/,
     facts: ['Now', 'Looking for', 'Before'],
     titles: [
+      'comprobante-cr: Costa Rica e-invoice validator',
       'PuraReserva',
       'Payments service: idempotency, outbox and Kubernetes',
       'Maritime Zone system, Nicoya',
-      'Costa Rica economic indicators pipeline',
       'ASADA inventory system',
     ],
   },
@@ -25,10 +31,10 @@ const TEXT = {
     repo: /^Repositorio/,
     facts: ['Ahora', 'Busco', 'Antes'],
     titles: [
+      'comprobante-cr: validador de comprobantes electrónicos',
       'PuraReserva',
       'Servicio de pagos: idempotencia, outbox y Kubernetes',
       'Sistema de la Zona Marítimo Terrestre, Nicoya',
-      'Pipeline de indicadores del BCCR',
       'Sistema de inventario de la ASADA',
     ],
   },
@@ -181,15 +187,18 @@ for (const locale of ['en', 'es'] as const) {
       expect(outlines).toEqual(['none', 'solid']);
     });
 
-    test('"Other projects" lista turismo-cr y la suite de QA, sin imagen', async ({ page }) => {
+    test('"Other projects" lista el pipeline, turismo-cr y la suite de QA, sin imagen', async ({
+      page,
+    }) => {
       await page.goto(`/${locale}`);
       await expect(page.getByRole('heading', { level: 2, name: TEXT[locale].more })).toBeVisible();
       const items = page.getByRole('list', { name: TEXT[locale].more }).locator(':scope > li');
-      await expect(items).toHaveCount(2);
+      await expect(items).toHaveCount(3);
       await expect(items.getByRole('img')).toHaveCount(0);
       for (const [i, slug, repo] of [
-        [0, 'turismo-cr', 'turismo-cr'],
-        [1, 'qa-cypress', 'portafolio-qa-cypress'],
+        [0, 'pipeline-bccr', 'pipeline-indicadores-cr'],
+        [1, 'turismo-cr', 'turismo-cr'],
+        [2, 'qa-cypress', 'portafolio-qa-cypress'],
       ] as const) {
         await expect(
           items.nth(i).getByRole('link', { name: TEXT[locale].caseLink }),
@@ -200,7 +209,8 @@ for (const locale of ['en', 'es'] as const) {
         );
       }
       await expect(items.nth(0).getByRole('link', { name: /^Demo/ })).toHaveCount(1);
-      await expect(items.nth(1).getByRole('link', { name: /^Demo/ })).toHaveCount(0);
+      await expect(items.nth(1).getByRole('link', { name: /^Demo/ })).toHaveCount(1);
+      await expect(items.nth(2).getByRole('link', { name: /^Demo/ })).toHaveCount(0);
     });
 
     test('risk-calculator ya no aparece', async ({ page }) => {
