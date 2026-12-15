@@ -300,3 +300,7 @@ El caso usa el mismo tema oscuro y el mismo header. Las portadas de 10.6 estaban
 
 - Stack: quinto grupo, "Infra y observabilidad" (aprobado por Frander). 3 columnas en 1024 y 5 desde 1280, con filas compartidas (`subgrid`) para que los recuadros arranquen alineados.
 - Caso `payments-service`: diagrama SVG propio con los tokens del sitio y las fuentes embebidas; ancho desde 600 px y vertical debajo. El naranja solo marca los números de los pasos. Lo genera `design/diagramas/arquitectura-pagos.mjs`.
+
+### 11.8 Portada de payments-service
+
+- La portada dejó de ser el diagrama resumido (repetía el diagrama del caso). Ahora es la captura real del dashboard de Grafana (`p6-dashboard-carga.png` del repo), igual en los dos idiomas: `portada-v5.webp` (16:10) y `portada-vertical-v5.webp` (menos de 600 px, con los paneles apilados). La genera `design/diagramas/portada-pagos.mjs`; reemplaza lo dicho en 10.6 sobre este caso.

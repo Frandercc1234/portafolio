@@ -33,12 +33,12 @@ metrics:
     label: pagos paralelos aceptados
 links:
   repo: https://github.com/Frandercc1234/payments-service
-cover: /projects/payments-service/portada-v4.es.webp
-coverAlt: 'Diagrama de arquitectura: el backend del comercio obtiene un token de Keycloak y llama a la API de pagos, que escribe en PostgreSQL; un relay publica en RabbitMQ y un servicio de notificaciones consume los eventos, con observabilidad, en Compose o Kubernetes'
+cover: /projects/payments-service/portada-v5.webp
+coverAlt: 'Dashboard de Grafana durante un barrido de 5, 25 y 50 pagos por segundo, con la latencia, el outbox vaciándose solo y la DLQ en cero'
 coverMobile:
-  src: /projects/payments-service/portada-vertical-v4.es.webp
-  width: 981
-  height: 2076
+  src: /projects/payments-service/portada-vertical-v5.webp
+  width: 732
+  height: 1549
 featured: true
 order: 2
 ---
@@ -120,11 +120,6 @@ El token vence solo, lleva roles y audiencia, y la API lo valida con la clave p�
 - 50 pagos en paralelo contra un saldo para 10: se aceptan exactamente 10 y el saldo nunca baja de cero.
 - Validar el JWT en cada pago cuesta menos de 1 ms en la p95.
 - La CI corre 124 pruebas, la prueba de punta a punta con tokens reales, la traza y el umbral de carga. Un workflow aparte levanta todo en Kubernetes desde cero en cada push a `main`.
-
-<Figure
-  src="/projects/payments-service/dashboard-carga.webp"
-  alt="Dashboard de Grafana durante un barrido de 5, 25 y 50 pagos por segundo, con la latencia, el outbox vaciándose solo y la DLQ en cero"
-/>
 
 Midiendo encontré problemas que no se veían en las pruebas:
 

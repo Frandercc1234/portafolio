@@ -107,7 +107,6 @@ for (const locale of ['en', 'es'] as const) {
   test(`la portada de payments-service es vertical solo en celular (${locale})`, async ({
     page,
   }) => {
-    const file = locale === 'es' ? /portada-vertical-v4\.es\.webp/ : /portada-vertical-v4\.webp/;
     for (const path of [`/${locale}/projects/payments-service`, `/${locale}`]) {
       for (const [width, vertical] of [
         [375, true],
@@ -119,9 +118,14 @@ for (const locale of ['en', 'es'] as const) {
         await cover.scrollIntoViewIfNeeded();
         await expect
           .poll(() => cover.evaluate((el: HTMLImageElement) => decodeURIComponent(el.currentSrc)))
-          .toMatch(vertical ? file : /portada-v4(\.es)?\.webp/);
+          .toMatch(vertical ? /portada-vertical-v5\.webp/ : /portada-v5\.webp/);
         const box = (await cover.boundingBox())!;
         expect(box.height > box.width, `${path} a ${width}`).toBe(vertical);
+        // La imagen tiene la proporción de su marco: object-fit no le recorta los lados.
+        const natural = await cover.evaluate(
+          (el: HTMLImageElement) => el.naturalWidth / el.naturalHeight,
+        );
+        expect(Math.abs(natural - box.width / box.height), `recorte en ${path}`).toBeLessThan(0.02);
       }
     }
   });
