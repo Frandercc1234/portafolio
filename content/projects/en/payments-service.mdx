@@ -33,12 +33,12 @@ metrics:
     label: parallel payments accepted
 links:
   repo: https://github.com/Frandercc1234/payments-service
-cover: /projects/payments-service/portada-v4.webp
-coverAlt: 'Architecture diagram: the merchant backend gets a token from Keycloak and calls the payments API, which writes to PostgreSQL; a relay publishes to RabbitMQ and a notifications service consumes the events, with observability, on Compose or Kubernetes'
+cover: /projects/payments-service/portada-v5.webp
+coverAlt: 'Grafana dashboard during a load sweep of 5, 25 and 50 payments per second, with latency, the outbox draining on its own and the DLQ at zero'
 coverMobile:
-  src: /projects/payments-service/portada-vertical-v4.webp
-  width: 981
-  height: 2076
+  src: /projects/payments-service/portada-vertical-v5.webp
+  width: 732
+  height: 1549
 featured: true
 order: 2
 ---
@@ -120,11 +120,6 @@ The token expires on its own, carries roles and audience, and the API validates 
 - 50 parallel payments against a balance for 10: exactly 10 are accepted and the balance never goes below zero.
 - Validating the JWT on every payment costs less than 1 ms at p95.
 - The CI runs 124 tests, the end-to-end test with real tokens, the trace check and the load threshold. A separate workflow brings everything up on Kubernetes from scratch on every push to `main`.
-
-<Figure
-  src="/projects/payments-service/dashboard-carga.webp"
-  alt="Grafana dashboard during a sweep of 5, 25 and 50 payments per second, with latency, the outbox draining on its own and the DLQ at zero"
-/>
 
 Measuring showed problems the tests did not:
 

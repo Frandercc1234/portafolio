@@ -119,7 +119,7 @@ describe('traducciones', () => {
       expect(q.year).toBe(p.meta.year);
       expect(q.stack).toEqual(p.meta.stack);
       expect(q.links).toEqual(p.meta.links);
-      // La única portada con texto propio por idioma es el diagrama de payments-service.
+      // Una portada puede tener versión propia por idioma (.es.webp).
       expect(q.cover?.replace('.es.webp', '.webp')).toBe(p.meta.cover);
       expect(q.coverMobile?.src.replace('.es.webp', '.webp')).toBe(p.meta.coverMobile?.src);
       expect(q.type).toBe(p.meta.type);
