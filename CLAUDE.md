@@ -150,7 +150,7 @@ export const projectSchema = z.object({
   role: z.string().max(80),              // ej. "Full stack developer, solo project"
   context: z.enum(['personal', 'internship', 'university', 'client']),
   year: z.number().int().min(2023).max(2030),
-  stack: z.array(z.string()).min(2).max(10),
+  stack: z.array(z.string()).min(2).max(13),
   metrics: z.array(z.object({            // máximo 3, se muestran grandes
     value: z.string().max(12),           // "99", "+50.9%", "5"
     label: z.string().max(40),
@@ -189,7 +189,7 @@ Componentes permitidos dentro del MDX (`src/components/mdx/`): `<Figure src alt 
 ### 6.3 Datos fijos
 
 - `src/data/experience.ts`: ASADA Gamalotal (práctica, jul 2025 a dic 2025), proyecto Municipalidad de Nicoya (2024 a 2025), educación (Ingeniería en Sistemas, Universidad Nacional, 2025), certificaciones (DataCamp: AI Engineer for Developers, Data Engineer, Data Analyst, Python Developer, SQL Associate; Scrum Fundamentals Certified; PM4R Professional del BID), idiomas (español nativo, inglés B1).
-- `src/data/stack.ts`: Frontend (React, Next.js, TypeScript, Tailwind), Backend (NestJS, Java, Spring Boot, Supabase, PostgreSQL, RabbitMQ, REST), Datos (Python, pandas, DuckDB, Streamlit, Plotly), Calidad (Playwright, Cypress, Vitest, GitHub Actions). Todo lo que aparece en el stack tiene respaldo en algún proyecto del sitio (lo comprueba `content.test.ts`).
+- `src/data/stack.ts`: Frontend (React, Next.js, TypeScript, Tailwind), Backend (NestJS, Java, Spring Boot, Supabase, PostgreSQL, RabbitMQ, REST), Datos (Python, pandas, DuckDB, Streamlit, Plotly), Calidad (Playwright, Cypress, Vitest, GitHub Actions), Infra y observabilidad (Docker, Kubernetes, Helm, Grafana, OpenTelemetry). Todo lo que aparece en el stack tiene respaldo en algún proyecto del sitio (lo comprueba `content.test.ts`).
 - `src/lib/site.ts`: `SITE_URL` desde env, GitHub `https://github.com/Frandercc1234`, LinkedIn `https://www.linkedin.com/in/frander-centeno-6a1982323/`, WhatsApp `https://wa.me/50683183074`, correo público `centenofrander@gmail.com`.
 
 ## 7. Seguridad
@@ -236,7 +236,7 @@ Todas las páginas son estáticas (`dynamic = 'error'` en páginas de contenido)
 2. **Sobre mí (01)**, justo después del hero: 3 o 4 oraciones en primera persona (planifica, prueba en móvil, entrega probado, qué busca) y debajo, a todo el ancho, "Now" (graduación, en qué anda y ubicación UTC-6), "Looking for" y "Before". Las secciones llevan índice: About (01), Selected work (02), Other projects (03), Stack (04), Experience (05), Contact (06).
 3. **Casos destacados:** los proyectos con `featured: true` en orden, en filas con la misma estructura (portada, título, `tagline` y la etiqueta "TIPO · 2 tecnologías · contexto" en una línea; el rol solo va en el caso). Desde 1024: portada en las columnas 1 a 7 y texto en 8 a 12. Orden: `purareserva`, `payments-service`, `nicoya-zmt`, `pipeline-bccr`, `asada-gamalotal`. Toda la fila enlaza al caso.
 4. **Other projects / Otros proyectos (03):** lista compacta sin imagen con `turismo-cr` y `qa-cypress`: caso y repo, y demo si existe.
-5. **Stack:** los 4 grupos de `stack.ts`, cada tecnología en un recuadro con su icono de `simple-icons` delante (un solo color, acento en hover; REST con un SVG propio).
+5. **Stack:** los 5 grupos de `stack.ts`, cada tecnología en un recuadro con su icono de `simple-icons` delante (un solo color, acento en hover; REST con un SVG propio).
 6. **Experiencia y educación:** línea de tiempo simple con `experience.ts`.
 7. **Contacto:** formulario (nombre, correo, mensaje, Turnstile) y al costado correo, LinkedIn y GitHub.
 

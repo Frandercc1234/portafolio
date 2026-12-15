@@ -77,7 +77,7 @@ test('cada tecnología del stack lleva su icono servido desde el sitio', async (
   await skipIntro(page);
   await page.goto('/en');
   const tiles = page.locator('#stack li.tile');
-  await expect(tiles).toHaveCount(20);
+  await expect(tiles).toHaveCount(25);
   const icons = await tiles.evaluateAll((els) =>
     els.map((el) => {
       const icon = el.querySelector('.tile-icon, .tile-rest');

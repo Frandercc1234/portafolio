@@ -4,7 +4,7 @@ import type { Locale } from '@/lib/content';
 export type StackItem = { name: string; icon: string };
 
 export type StackGroup = {
-  id: 'frontend' | 'backend' | 'data' | 'quality';
+  id: 'frontend' | 'backend' | 'data' | 'quality' | 'infra';
   label: Record<Locale, string>;
   items: StackItem[];
 };
@@ -54,6 +54,17 @@ export const stackGroups: StackGroup[] = [
       { name: 'Cypress', icon: 'cypress' },
       { name: 'Vitest', icon: 'vitest' },
       { name: 'GitHub Actions', icon: 'githubactions' },
+    ],
+  },
+  {
+    id: 'infra',
+    label: { en: 'Infrastructure and observability', es: 'Infra y observabilidad' },
+    items: [
+      { name: 'Docker', icon: 'docker' },
+      { name: 'Kubernetes', icon: 'kubernetes' },
+      { name: 'Helm', icon: 'helm' },
+      { name: 'Grafana', icon: 'grafana' },
+      { name: 'OpenTelemetry', icon: 'opentelemetry' },
     ],
   },
 ];

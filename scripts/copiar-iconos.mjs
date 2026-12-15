@@ -26,6 +26,11 @@ const SLUGS = [
   'cypress',
   'vitest',
   'githubactions',
+  'docker',
+  'kubernetes',
+  'helm',
+  'grafana',
+  'opentelemetry',
 ];
 
 const src = path.resolve('node_modules/simple-icons/icons');

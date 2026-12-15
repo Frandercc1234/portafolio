@@ -20,7 +20,7 @@ export const projectSchema = z
     role: z.string().max(80),
     context: z.enum(['personal', 'internship', 'university', 'client']),
     year: z.number().int().min(2023).max(2030),
-    stack: z.array(z.string()).min(2).max(10),
+    stack: z.array(z.string()).min(2).max(13),
     metrics: z
       .array(
         z.object({
