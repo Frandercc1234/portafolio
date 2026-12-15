@@ -1,0 +1,116 @@
+---
+slug: comprobante-cr
+title: 'comprobante-cr: validador de comprobantes electrónicos'
+summary: 'Validador y firmador no oficial de comprobantes de Costa Rica (v4.4): XSD, 42 reglas, errores explicados en español y firma XAdES local.'
+tagline: 'Valida comprobantes de Costa Rica y explica cada error, con su referencia al Anexo.'
+type: back-end
+role: Desarrollador full stack, construido con Claude Code
+context: personal
+year: 2026
+stack:
+  - Java 21
+  - Spring Boot
+  - Apache Santuario
+  - picocli
+  - JMH
+  - Next.js
+  - Tailwind
+  - CodeMirror
+  - Playwright
+  - Docker
+  - GitHub Actions
+cardStack:
+  - Java 21
+  - Next.js
+metrics:
+  - value: '42'
+    label: reglas de negocio
+  - value: '1 002'
+    label: pruebas con mvn verify
+  - value: '94,0 %'
+    label: cobertura de líneas en core
+links:
+  demo: https://comprobante-cr.vercel.app
+  repo: https://github.com/Frandercc1234/comprobante-cr
+cover: /projects/comprobante-cr/portada-v1.webp
+coverAlt: 'Validador con una factura que tiene un error de clave: un error CLAVE-FECHA en rojo señala la línea 3 del XML. La interfaz está en español.'
+coverMobile:
+  src: /projects/comprobante-cr/portada-vertical-v1.webp
+  width: 375
+  height: 812
+featured: true
+order: 1
+---
+
+## Problema
+
+Hacienda rechaza comprobantes electrónicos con mensajes que no siempre son claros. Revisar el XML contra el XSD oficial no alcanza: no detecta errores como una clave con otra fecha o totales que no cuadran.
+
+Esta herramienta revisa facturas, notas de crédito, notas de débito y tiquetes de la versión 4.4. No es oficial: no está afiliada al Ministerio de Hacienda y no reemplaza su validación.
+
+<Callout>
+  La demo corre en un servidor gratuito que se duerme. El primer uso puede tardar cerca de un minuto
+  y medio.
+</Callout>
+
+## Mi rol
+
+Lo construí con Claude Code. Yo definí el alcance y las decisiones, revisé cada paso y aprobé el avance. Un segundo agente revisaba antes de cada commit, y las decisiones de arquitectura están en ADR.
+
+## Qué construí
+
+El validador lee el XML de forma segura, lo revisa contra el XSD, aplica 42 reglas de negocio (conjunto 4.4-2026-04) y revisa la firma. Cada error se explica en español, con una referencia al Anexo. También firma con XAdES-EPES en su propia máquina.
+
+- `core`: la librería en Java 21, sin Spring. Firma con Apache Santuario.
+- `cli`: el comando `fe`, hecho con picocli. Valida, firma, verifica y lista las reglas.
+- `api`: una API con Spring Boot, sin base de datos y con límite de uso por IP, en Docker sobre el plan gratis de Render.
+- `web`: un sitio en Next.js 16 con Tailwind 4 y CodeMirror 6, en Vercel. El editor anota cada error junto a su línea.
+- `bench`: benchmarks JMH.
+
+No se guarda ningún comprobante, y la llave de firma nunca pasa por la web. La CI en GitHub Actions corre las pruebas de Java, una prueba rápida de la CLI, la imagen de la API en Docker, el sitio con Playwright y gitleaks.
+
+El [release v0.1.0](https://github.com/Frandercc1234/comprobante-cr/releases/tag/v0.1.0) trae `fe.jar` con su `SHA256SUMS`. La licencia es Apache-2.0.
+
+## Decisiones clave
+
+### Los XSD oficiales se descargan, no se copian al repositorio
+
+Las condiciones de uso de los XSD oficiales no son claras. Por eso la librería descarga cada XSD en el primer uso y verifica su SHA-256 antes de usarlo. Descarté copiar los archivos al repositorio.
+
+### Desde el sitio de Hacienda, no desde su CDN
+
+Los XSD del CDN estaban desactualizados y no incluían los últimos cambios. Validar con ellos rechazaría comprobantes que hoy son válidos. Los vigentes se descargan de `www.hacienda.go.cr`, y también se puede usar un directorio local.
+
+### La firma ausente es un error, no una advertencia
+
+El plan inicial la marcaba como advertencia, pero el Anexo y los XSD hacen obligatoria la firma. Ahora es un solo error. Para revisar un borrador antes de firmarlo hay una opción que omite ese hallazgo y ningún otro.
+
+## Resultados
+
+- 42 reglas, cada una con su caso de prueba sintético (43 XML de prueba).
+- 1 002 pruebas con `mvn verify`.
+- 94,0 % de cobertura de líneas en `core`. El mínimo exigido en CI es 85 %.
+
+Tiempo de validación de la librería con la JVM caliente, p50 / p95:
+
+- 1 línea de detalle: 1,76 / 2,79 ms.
+- 50 líneas: 5,96 / 7,83 ms.
+- 500 líneas: 51,3 / 62,2 ms.
+
+Medido en un Ryzen 5 4500U con 7,4 GB, Windows 11 y Temurin 21, el 2026-12-15. Son tiempos de la librería, no de la API. La API pública en el plan gratis de Render tarda unos 80 s en arrancar en frío y unos 4 s en la primera validación.
+
+### Límites
+
+- La firma se probó con las pruebas del proyecto, no contra la plataforma de Hacienda.
+- No valida la cadena de certificados del BCCR.
+- Se probó con datos sintéticos.
+- Pasar aquí no garantiza que Hacienda acepte el comprobante.
+
+## Qué haría después
+
+Esto queda fuera del alcance actual:
+
+- Los comprobantes 08 (compra), 09 (exportación) y 10 (recibo de pago).
+- Validar el código CAByS contra el catálogo completo. Hoy se valida el formato.
+- Validar la cadena de certificados.
+- Los mensajes del receptor y el envío de comprobantes a Hacienda.

@@ -2,11 +2,12 @@ import { expect, test } from '@playwright/test';
 
 // Orden de los casos (campo `order` del frontmatter).
 const SLUGS = [
+  'comprobante-cr',
   'purareserva',
   'payments-service',
   'nicoya-zmt',
-  'pipeline-bccr',
   'asada-gamalotal',
+  'pipeline-bccr',
   'turismo-cr',
   'qa-cypress',
 ];
@@ -104,31 +105,45 @@ for (const locale of ['en', 'es'] as const) {
     }
   });
 
-  test(`la portada de payments-service es vertical solo en celular (${locale})`, async ({
-    page,
-  }) => {
-    for (const path of [`/${locale}/projects/payments-service`, `/${locale}`]) {
-      for (const [width, vertical] of [
-        [375, true],
-        [1440, false],
-      ] as const) {
-        await page.setViewportSize({ width, height: 900 });
-        await page.goto(path);
-        const cover = page.locator('[data-cover] picture img');
-        await cover.scrollIntoViewIfNeeded();
-        await expect
-          .poll(() => cover.evaluate((el: HTMLImageElement) => decodeURIComponent(el.currentSrc)))
-          .toMatch(vertical ? /portada-vertical-v5\.webp/ : /portada-v5\.webp/);
-        const box = (await cover.boundingBox())!;
-        expect(box.height > box.width, `${path} a ${width}`).toBe(vertical);
-        // La imagen tiene la proporción de su marco: object-fit no le recorta los lados.
-        const natural = await cover.evaluate(
-          (el: HTMLImageElement) => el.naturalWidth / el.naturalHeight,
-        );
-        expect(Math.abs(natural - box.width / box.height), `recorte en ${path}`).toBeLessThan(0.02);
+  for (const [slug, version] of [
+    ['comprobante-cr', 'v1'],
+    ['payments-service', 'v5'],
+  ] as const) {
+    test(`la portada de ${slug} es vertical solo en celular (${locale})`, async ({ page }) => {
+      for (const path of [`/${locale}/projects/${slug}`, `/${locale}`]) {
+        for (const [width, vertical] of [
+          [375, true],
+          [1440, false],
+        ] as const) {
+          await page.setViewportSize({ width, height: 900 });
+          await page.goto(path);
+          // En el inicio hay más de una portada vertical: se busca la de la tarjeta del proyecto.
+          const scope =
+            path === `/${locale}`
+              ? page.locator('[data-card]', { has: page.locator(`a[href$="/projects/${slug}"]`) })
+              : page.locator('main');
+          const cover = scope.locator('[data-cover] picture img').first();
+          await cover.scrollIntoViewIfNeeded();
+          await expect
+            .poll(() => cover.evaluate((el: HTMLImageElement) => decodeURIComponent(el.currentSrc)))
+            .toMatch(
+              vertical
+                ? new RegExp(`${slug}/portada-vertical-${version}\\.webp`)
+                : new RegExp(`${slug}/portada-${version}\\.webp`),
+            );
+          const box = (await cover.boundingBox())!;
+          expect(box.height > box.width, `${path} a ${width}`).toBe(vertical);
+          // La imagen tiene la proporción de su marco: object-fit no le recorta los lados.
+          const natural = await cover.evaluate(
+            (el: HTMLImageElement) => el.naturalWidth / el.naturalHeight,
+          );
+          expect(Math.abs(natural - box.width / box.height), `recorte en ${path}`).toBeLessThan(
+            0.02,
+          );
+        }
       }
-    }
-  });
+    });
+  }
 
   test(`el diagrama de arquitectura carga en ${locale}, vertical solo en celular`, async ({
     page,

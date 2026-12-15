@@ -1,0 +1,115 @@
+---
+slug: comprobante-cr
+title: 'comprobante-cr: Costa Rica e-invoice validator'
+summary: 'Unofficial validator and signer for Costa Rica e-invoices (v4.4): XSD, 42 business rules, errors explained in Spanish, local XAdES signing.'
+tagline: 'Validates Costa Rica e-invoices and explains each error, with its Annex reference.'
+type: back-end
+role: Full stack developer, built with Claude Code
+context: personal
+year: 2026
+stack:
+  - Java 21
+  - Spring Boot
+  - Apache Santuario
+  - picocli
+  - JMH
+  - Next.js
+  - Tailwind
+  - CodeMirror
+  - Playwright
+  - Docker
+  - GitHub Actions
+cardStack:
+  - Java 21
+  - Next.js
+metrics:
+  - value: '42'
+    label: business rules
+  - value: '1,002'
+    label: tests with mvn verify
+  - value: '94.0%'
+    label: line coverage in core
+links:
+  demo: https://comprobante-cr.vercel.app
+  repo: https://github.com/Frandercc1234/comprobante-cr
+cover: /projects/comprobante-cr/portada-v1.webp
+coverAlt: 'Validator with an invoice that has a wrong key loaded: a red CLAVE-FECHA error points to line 3 of the XML. The interface is in Spanish.'
+coverMobile:
+  src: /projects/comprobante-cr/portada-vertical-v1.webp
+  width: 375
+  height: 812
+featured: true
+order: 1
+---
+
+## Problem
+
+Costa Rica's Ministry of Finance (Hacienda) rejects electronic invoices with messages that are not always clear. Checking the XML against the official XSD is not enough: it misses errors such as a key with a different date, or totals that do not add up.
+
+This tool checks version 4.4 invoices, credit notes, debit notes and tickets. It is unofficial: it is not affiliated with Hacienda and does not replace its validation.
+
+<Callout>
+  The demo runs on a free server that sleeps. The first use can take close to a minute and a half.
+</Callout>
+
+## My role
+
+I built it with Claude Code. I defined the scope and the decisions, reviewed each step and approved progress. A second agent reviewed before each commit, and the architecture decisions are recorded in ADRs.
+
+## What I built
+
+The validator reads the XML securely, checks it against the XSD, applies 42 business rules (set 4.4-2026-04) and checks the signature. Each error is explained in Spanish, with a reference to the Annex. It can also sign with XAdES-EPES on your own machine.
+
+- `core`: the Java 21 library, without Spring. It signs with Apache Santuario.
+- `cli`: the `fe` command, made with picocli. It validates, signs, verifies and lists the rules.
+- `api`: a Spring Boot API with no database and a rate limit per IP, in Docker on the Render free plan.
+- `web`: a Next.js 16 site with Tailwind 4 and CodeMirror 6, on Vercel. The editor marks each error next to its line.
+- `bench`: JMH benchmarks.
+
+No invoice is stored, and the signing key never goes through the website. CI on GitHub Actions runs the Java tests, a CLI smoke test, the API image in Docker, the website with Playwright, and gitleaks.
+
+The [v0.1.0 release](https://github.com/Frandercc1234/comprobante-cr/releases/tag/v0.1.0) has `fe.jar` with its `SHA256SUMS`. The license is Apache-2.0.
+
+## Key decisions
+
+### The official XSD files are downloaded, not copied into the repo
+
+The terms of use of the official XSD files are not clear. So the library downloads each XSD on first use and checks its SHA-256 before using it. I discarded copying the files into the repository.
+
+### From Hacienda's website, not from its CDN
+
+The XSD files on the CDN were outdated and did not include the latest changes. Validating with them would reject invoices that are valid today. The current ones are downloaded from `www.hacienda.go.cr`, and a local directory can be used instead.
+
+### A missing signature is an error, not a warning
+
+The first plan reported it as a warning, but the Annex and the XSD files make the signature mandatory. It is now a single error. To check a draft before signing it, there is an option that skips that finding and nothing else.
+
+## Results
+
+- 42 rules, each one with its own synthetic test case (43 test XML files).
+- 1,002 tests run with `mvn verify`.
+- 94.0% line coverage in `core`. The minimum required in CI is 85%.
+
+Library validation time with a warm JVM, p50 / p95:
+
+- 1 detail line: 1.76 / 2.79 ms.
+- 50 lines: 5.96 / 7.83 ms.
+- 500 lines: 51.3 / 62.2 ms.
+
+Measured on a Ryzen 5 4500U with 7.4 GB, Windows 11 and Temurin 21, on 2026-12-15. These are times of the library, not of the API. The public API on the free plan of Render takes about 80 s on a cold start, and about 4 s for the first validation.
+
+### Limits
+
+- The signature was tested with the project's own tests, not against Hacienda's platform.
+- It does not validate the BCCR certificate chain.
+- It was tested with synthetic data.
+- Passing here does not guarantee that Hacienda accepts the invoice.
+
+## What I'd do next
+
+These are outside the current scope:
+
+- Vouchers 08 (purchase), 09 (export) and 10 (payment receipt).
+- Checking the CAByS product code against the full catalog. Today only its format is checked.
+- Validating the certificate chain.
+- Receiver messages and sending invoices to Hacienda.

@@ -6,6 +6,7 @@ import { stackGroups } from '@/data/stack';
 import { projectSchema, getProjects, LOCALES, type Locale } from '@/lib/content';
 
 const SLUGS = [
+  'comprobante-cr',
   'purareserva',
   'payments-service',
   'nicoya-zmt',
@@ -42,7 +43,7 @@ describe.each(LOCALES)('proyectos (%s)', (locale) => {
     }
   });
 
-  it('tiene los 7 casos de estudio', () => {
+  it('tiene los 8 casos de estudio', () => {
     expect(
       files(locale)
         .map((f) => f.file.replace(/\.mdx$/, ''))
@@ -125,7 +126,9 @@ describe('traducciones', () => {
       expect(q.type).toBe(p.meta.type);
       expect(q.cardStack).toEqual(p.meta.cardStack);
       expect(q.featured).toBe(p.meta.featured);
-      expect(q.metrics.map((m) => m.value)).toEqual(p.meta.metrics.map((m) => m.value));
+      // Las cifras cambian de formato por idioma (1,002 / 1 002; 94.0% / 94,0 %).
+      const digits = (m: { value: string }) => m.value.replace(/[\s.,]/g, '');
+      expect(q.metrics.map(digits)).toEqual(p.meta.metrics.map(digits));
     });
   });
 });
@@ -137,13 +140,13 @@ describe('inicio', () => {
     const slugs = (featured: boolean) =>
       projects.filter((p) => p.featured === featured).map((p) => p.slug);
     expect(slugs(true)).toEqual([
+      'comprobante-cr',
       'purareserva',
       'payments-service',
       'nicoya-zmt',
-      'pipeline-bccr',
       'asada-gamalotal',
     ]);
-    expect(slugs(false)).toEqual(['turismo-cr', 'qa-cypress']);
+    expect(slugs(false)).toEqual(['pipeline-bccr', 'turismo-cr', 'qa-cypress']);
   });
 
   it('cada tecnología del stack tiene respaldo en el stack de algún proyecto', () => {

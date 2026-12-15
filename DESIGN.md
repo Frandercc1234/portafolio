@@ -185,9 +185,9 @@ Todas pasan AA para texto normal (4.5:1). `line` (1.24:1) es solo decorativo. `c
 ### 10.5 Inicio
 
 1. **Hero:** a la izquierda nombre (Display), rol (Título, ink-soft), línea de valor y dos botones. A la derecha, desde 1024, tres datos apilados con filete ink arriba: Now, Looking for y Before (en español: Ahora, Busco y Antes). La ubicación va en "Now". Debajo de 1024 los datos van bajo los botones.
-2. **Selected work:** cinco filas con la misma estructura, en este orden: `purareserva`, `payments-service`, `nicoya-zmt`, `pipeline-bccr` y `asada-gamalotal`. Cada una: portada, título, una línea (`tagline`) y la etiqueta "TIPO · 2 tecnologías · contexto", en una sola línea a 375, 768, 1024 y 1440 (con el espaciado de letras en 0.02em a 375 y 0.04em desde 768). El tipo es Web, Back-end o Data. El rol queda solo en la página del caso. No hay grupos. A 768 la fila va apilada: al lado, la etiqueta no cabía en una línea.
-3. **More projects / Más proyectos:** lista compacta sin imagen con `turismo-cr` y `qa-cypress`: nombre, una línea, etiqueta y enlaces. Reemplaza a "Other projects". `risk-calculator` sale del portafolio.
-4. "Next project" sigue el mismo orden: las cinco filas, después `turismo-cr`, `qa-cypress` y de vuelta a `purareserva`.
+2. **Selected work:** cinco filas con la misma estructura, en este orden: `comprobante-cr`, `purareserva`, `payments-service`, `nicoya-zmt` y `asada-gamalotal`. Cada una: portada, título, una línea (`tagline`) y la etiqueta "TIPO · 2 tecnologías · contexto", en una sola línea a 375, 768, 1024 y 1440 (con el espaciado de letras en 0.02em a 375 y 0.04em desde 768). El tipo es Web, Back-end o Data. El rol queda solo en la página del caso. No hay grupos. A 768 la fila va apilada: al lado, la etiqueta no cabía en una línea.
+3. **More projects / Más proyectos:** lista compacta sin imagen con `pipeline-bccr`, `turismo-cr` y `qa-cypress`: nombre, una línea, etiqueta y enlaces. Reemplaza a "Other projects". `risk-calculator` sale del portafolio.
+4. "Next project" sigue el mismo orden: las cinco filas, después `pipeline-bccr`, `turismo-cr`, `qa-cypress` y de vuelta a `comprobante-cr`.
 5. Stack, experiencia, sobre mí y contacto usan el reparto de columnas de 10.1.
 
 ### 10.6 Portadas
@@ -304,3 +304,7 @@ El caso usa el mismo tema oscuro y el mismo header. Las portadas de 10.6 estaban
 ### 11.8 Portada de payments-service
 
 - La portada dejó de ser el diagrama resumido (repetía el diagrama del caso). Ahora es la captura real del dashboard de Grafana (`p6-dashboard-carga.png` del repo), igual en los dos idiomas: `portada-v5.webp` (16:10) y `portada-vertical-v5.webp` (menos de 600 px, con los paneles apilados). La genera `design/diagramas/portada-pagos.mjs`; reemplaza lo dicho en 10.6 sobre este caso.
+
+### 11.9 Portada de comprobante-cr
+
+- Captura real del validador (`web/tests/capturas/` del repo), a sangre como en 11.5: `portada-v1.webp` (16:10) y `portada-vertical-v1.webp` (menos de 600 px). La interfaz está en español en los dos idiomas.

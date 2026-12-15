@@ -22,7 +22,14 @@ test('Tab llega primero a "Skip to content" y su foco es visible', async ({ page
   await expect(page).toHaveURL(/#main$/);
 });
 
-for (const path of ['/en', '/es', '/en/projects/purareserva', '/es/projects/pipeline-bccr']) {
+for (const path of [
+  '/en',
+  '/es',
+  '/en/projects/purareserva',
+  '/es/projects/pipeline-bccr',
+  '/en/projects/comprobante-cr',
+  '/es/projects/comprobante-cr',
+]) {
   test(`axe: sin violaciones serias ni críticas en ${path}`, async ({ page }) => {
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
