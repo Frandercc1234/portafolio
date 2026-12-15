@@ -56,3 +56,18 @@
 .si-githubactions {
   --icon: url('/icons/stack/githubactions.svg');
 }
+.si-docker {
+  --icon: url('/icons/stack/docker.svg');
+}
+.si-kubernetes {
+  --icon: url('/icons/stack/kubernetes.svg');
+}
+.si-helm {
+  --icon: url('/icons/stack/helm.svg');
+}
+.si-grafana {
+  --icon: url('/icons/stack/grafana.svg');
+}
+.si-opentelemetry {
+  --icon: url('/icons/stack/opentelemetry.svg');
+}
