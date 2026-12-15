@@ -29,19 +29,27 @@ function useScrollReveal(pathname: string) {
     }
 
     const timers: number[] = [];
+    const reveal = (el: HTMLElement) => {
+      io.unobserve(el);
+      el.classList.add('sr-in');
+      timers.push(
+        window.setTimeout(() => {
+          el.removeAttribute('data-sr');
+          el.classList.remove('sr-in');
+          el.style.removeProperty('--i');
+        }, REVEAL_MS),
+      );
+    };
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
           const el = entry.target as HTMLElement;
-          io.unobserve(el);
-          el.classList.add('sr-in');
-          timers.push(
-            window.setTimeout(() => {
-              el.removeAttribute('data-sr');
-              el.classList.remove('sr-in');
-              el.style.removeProperty('--i');
-            }, REVEAL_MS),
+          // En una tarjeta, texto e imagen entran juntos: mientras el texto sigue desplazado, el
+          // enlace que cubre la tarjeta se queda en el texto y tocar la portada no abre el caso.
+          const card = el.closest('[data-card]');
+          (card ? card.querySelectorAll<HTMLElement>('[data-sr]:not(.sr-in)') : [el]).forEach(
+            reveal,
           );
         }
       },
