@@ -315,6 +315,7 @@ Página de ingeniería sobre la suite de Cypress. No agrega colores, tipos, comp
 
 - **Encabezado:** como el de un caso (h1, frase en 20 a 24 px), la fecha de la última corrida con el punto de acento y dos botones: repositorio (principal) y plan de pruebas.
 - **Cifras:** el bloque de métricas del caso (125, 29, 5) a todo el ancho y debajo dos barras, lado a lado desde 1024: las 125 pruebas apiladas (API, móvil, escritorio) y los 29 casos como segmentos por tipo. Solo tokens (acento, ink, ink-soft y contorno de acento) y cada valor escrito en la leyenda. Los conteos por tipo salen de los datos (`src/lib/qa.ts`).
+- **Primera pantalla:** desde 1024, el encabezado ocupa 5/12 y las cifras con sus barras 7/12, en la misma fila, para que se vea evidencia sin bajar; el diagrama empieza debajo. En celular van apilados.
 - **Diagrama:** SVG propio como el de pagos (`public/qa/pipeline-*.svg`), pieza principal a todo el ancho debajo de las barras; bajo 1024 px va la versión vertical. Lint, API y E2E se dibujan en paralelo porque así corren en el workflow.
 - **Cuerpo:** cada bloque (cómo funciona, casos, bugs, decisiones, límites) lleva el título a la izquierda y el contenido en dos tercios a la derecha desde 1024; el texto se queda en 68ch. En "cómo funciona" va una captura de la última corrida de Actions.
 - **Matriz:** un `<details>` por tipo con su conteo en el encabezado; el primero abierto. Dentro, tabla real de ID y caso. Sin scroll horizontal. El estado no se repite por fila: la corrida va una vez, arriba. Solo CP-10 lleva nota.

@@ -37,7 +37,7 @@ export function Bars() {
   const percent = (value: number) => `${(value / LAST_RUN.total) * 100}%`;
 
   return (
-    <div data-sr="up" className="mt-8 grid gap-8 lg:grid-cols-2 lg:gap-12">
+    <div data-sr="up" className="mt-8 grid gap-8 lg:mt-6 lg:grid-cols-1 lg:gap-6 xl:grid-cols-2">
       <div data-bar="tests">
         <p className="eyebrow">{t('bar.tests', { total: LAST_RUN.total })}</p>
         <svg aria-hidden="true" className="mt-3 h-4 w-full rounded-[4px]">
