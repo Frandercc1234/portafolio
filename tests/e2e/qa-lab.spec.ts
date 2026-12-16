@@ -15,7 +15,7 @@ for (const locale of LOCALES) {
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('h1')).toHaveText('QA Lab');
     const main = page.locator('#main');
-    for (const value of ['125', '29', '5']) {
+    for (const value of ['121', '29', '5']) {
       await expect(main.getByText(value, { exact: true })).toBeVisible();
     }
     await expect(main.locator('tbody tr')).toHaveCount(29);
@@ -111,10 +111,10 @@ for (const locale of LOCALES) {
     );
   });
 
-  test(`/${locale}/qa: la barra de 125 y los casos por tipo`, async ({ page }) => {
+  test(`/${locale}/qa: la barra de 121 y los casos por tipo`, async ({ page }) => {
     await page.goto(`/${locale}/qa`);
     const tests = page.locator('[data-bar="tests"] li');
-    await expect(tests).toHaveText([/^8 /, /^57 /, /^60 /]);
+    await expect(tests).toHaveText([/^8 /, /^55 /, /^58 /]);
     const texts = await page.locator('[data-bar="cases"] li').allTextContents();
     expect(texts).toHaveLength(4);
     expect(texts.reduce((sum, text) => sum + Number.parseInt(text, 10), 0)).toBe(29);

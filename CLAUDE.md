@@ -379,7 +379,7 @@ Antes de cada paso de diseño, cargar la skill que se indica. Después de cada p
 ### Paso 7. Caso de estudio
 
 - `projects/[slug]/page.tsx`, componentes de `components/project/` y `components/mdx/`, `generateStaticParams`, metadatos por caso, "Next project".
-- **Verificación:** `npm run build` genera las 16 páginas de casos (8 casos × 2 idiomas). Capturas a 375 y 1440 de `purareserva` en los dos idiomas. Slug inexistente da 404.
+- **Verificación:** `npm run build` genera las 14 páginas de casos (7 casos × 2 idiomas). Capturas a 375 y 1440 de `purareserva` en los dos idiomas. Slug inexistente da 404.
 
 ### Paso 8. Formulario de contacto
 
@@ -390,7 +390,7 @@ Antes de cada paso de diseño, cargar la skill que se indica. Después de cada p
 
 - `generateMetadata` en inicio y casos (título, descripción, `alternates` con `hreflang`, `openGraph`, `twitter`). `sitemap.ts`, `robots.ts`, `opengraph-image.tsx` de inicio y de caso. JSON-LD `Person` en el inicio (nombre, cargo, URL, `sameAs` con GitHub y LinkedIn).
 - Las imágenes Open Graph usan instancias estáticas de Newsreader y Schibsted Grotesk en `src/assets/fonts/` (Satori no lee WOFF2 ni fuentes variables), con su licencia OFL.
-- **Verificación:** `npm run build`; `/sitemap.xml` lista 20 URLs (2 inicios, 2 de /qa y 16 casos); `/en/opengraph-image` y `/en/projects/purareserva/opengraph-image` devuelven PNG de 1200x630.
+- **Verificación:** `npm run build`; `/sitemap.xml` lista 18 URLs (2 inicios, 2 de /qa y 14 casos); `/en/opengraph-image` y `/en/projects/purareserva/opengraph-image` devuelven PNG de 1200x630.
 
 ### Paso 10. Movimiento y detalles (Emil)
 
@@ -424,7 +424,7 @@ Antes de cada paso de diseño, cargar la skill que se indica. Después de cada p
 - `content.test.ts`: todos los MDX validan contra `projectSchema`; cada slug existe en `en` y `es`; `order` no se repite.
 - `contact-schema.test.ts`: caso válido, cada campo inválido, honeypot con texto y envío en menos de 3 s.
 
-- `qa-lab.test.ts`: 29 casos con ID único CP-01 a CP-29, el desglose 8 + 57 + 60 suma 125 y hay 5 bugs; los conteos por tipo suman 29 y las imágenes de cada bug existen en `public/`.
+- `qa-lab.test.ts`: 29 casos con ID único CP-01 a CP-29, el desglose 8 + 55 + 58 suma 121 y hay 5 bugs; los conteos por tipo suman 29 y las imágenes de cada bug existen en `public/`.
 
 **Playwright (`tests/e2e/`, proyectos `mobile` y `desktop`)**
 - `home.spec.ts`: `/` redirige a `/en` (con `Accept-Language: en`) y a `/es` (con `es`); el hero muestra nombre y botón de CV; los casos destacados enlazan a su página; sin scroll horizontal (`scrollWidth <= innerWidth`).
