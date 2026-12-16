@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Results } from '@/components/project/Results';
+import { Bars } from '@/components/qa/Bars';
 import { BugList } from '@/components/qa/BugList';
 import { CaseMatrix } from '@/components/qa/CaseMatrix';
 import { Inline } from '@/components/qa/Inline';
+import { Pipeline } from '@/components/qa/Pipeline';
 import { ButtonLink } from '@/components/ui/Button';
 import { ArrowIcon } from '@/components/ui/Icons';
 import {
@@ -44,11 +47,11 @@ const backLink = 'inline-flex min-h-11 items-center text-[15px] text-ink-soft ho
 
 function Block({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section aria-labelledby={id}>
+    <section aria-labelledby={id} className="case-prose qa-block">
       <h2 id={id} data-sr="up">
         {title}
       </h2>
-      {children}
+      <div className="qa-body">{children}</div>
     </section>
   );
 }
@@ -98,15 +101,10 @@ function QaLab({ locale }: { locale: Locale }) {
           { value: String(BUGS.length), label: t('metrics.bugs') },
         ]}
       />
-      <p data-sr="up" className="mt-4 text-[15px] text-ink-soft">
-        {t('breakdown', {
-          api: LAST_RUN.api,
-          mobile: LAST_RUN.mobile,
-          desktop: LAST_RUN.desktop,
-        })}
-      </p>
+      <Bars />
+      <Pipeline locale={locale} />
 
-      <article className="case-prose mt-16 md:mt-24">
+      <article>
         <Block id="qa-how" title={t('how')}>
           <ul data-sr="up">
             {HOW_IT_WORKS.map((item) => (
@@ -115,10 +113,24 @@ function QaLab({ locale }: { locale: Locale }) {
               </li>
             ))}
           </ul>
+          <figure data-sr="up" className="mt-6">
+            <Image
+              src="/qa/actions.webp"
+              alt={t('actions.alt')}
+              width={1256}
+              height={552}
+              unoptimized
+              loading="lazy"
+              className="h-auto w-full rounded-image border border-line"
+            />
+            <figcaption className="fs-label mt-2 text-ink-soft">
+              {t('actions.caption', { date: LAST_RUN.date })}
+            </figcaption>
+          </figure>
         </Block>
 
         <Block id="qa-cases" title={t('cases')}>
-          <CaseMatrix locale={locale} labelledBy="qa-cases" />
+          <CaseMatrix locale={locale} />
         </Block>
 
         <Block id="qa-bugs" title={t('bugs')}>

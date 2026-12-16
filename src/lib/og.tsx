@@ -27,6 +27,8 @@ type Props = {
   title: string;
   subtitle: string;
   footer: string;
+  /** Cifras en grande debajo del subtítulo (QA Lab). */
+  stats?: { value: string; label: string }[];
 };
 
 function titleSize(title: string) {
@@ -41,7 +43,7 @@ function clip(text: string, max: number) {
 }
 
 /** Imagen Open Graph de 1200×630 con las fuentes y los colores del sitio. */
-export async function renderOgImage({ eyebrow, title, subtitle, footer }: Props) {
+export async function renderOgImage({ eyebrow, title, subtitle, footer, stats }: Props) {
   return new ImageResponse(
     <div
       style={{
@@ -75,7 +77,7 @@ export async function renderOgImage({ eyebrow, title, subtitle, footer }: Props)
           style={{
             fontFamily: 'Newsreader',
             fontWeight: 500,
-            fontSize: titleSize(title),
+            fontSize: stats ? 104 : titleSize(title),
             lineHeight: 1.04,
             letterSpacing: -2,
           }}
@@ -85,6 +87,18 @@ export async function renderOgImage({ eyebrow, title, subtitle, footer }: Props)
         <div style={{ fontSize: 34, lineHeight: 1.35, marginTop: 28, maxWidth: 980 }}>
           {clip(subtitle, 130)}
         </div>
+        {stats && (
+          <div style={{ display: 'flex', gap: 72, marginTop: 36 }}>
+            {stats.map((s) => (
+              <div key={s.label} style={{ display: 'flex', flexDirection: 'column' }}>
+                <div style={{ fontFamily: 'Newsreader', fontSize: 64, color: COLOR.accent }}>
+                  {s.value}
+                </div>
+                <div style={{ fontSize: 24, color: COLOR.soft }}>{s.label}</div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
       <div style={{ fontSize: 28, color: COLOR.soft }}>{footer}</div>
     </div>,

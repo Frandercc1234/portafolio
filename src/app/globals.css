@@ -884,6 +884,33 @@ html[data-intro] [data-sr].sr-in {
     -0.25em 0 0 var(--color-surface),
     0.25em 0 0 var(--color-surface);
 }
+/* QA Lab: cada bloque, título a la izquierda y contenido a la derecha desde 1024 px. */
+.case-prose.qa-block {
+  width: 100%;
+  margin-top: 72px;
+}
+.case-prose.qa-block > h2 {
+  margin: 0 0 24px;
+}
+.qa-body {
+  min-width: 0;
+}
+.qa-body > :is(p, ul, div) {
+  max-width: 68ch;
+}
+.qa-body > div:first-child > h3 {
+  margin-top: 0;
+}
+@media (min-width: 1024px) {
+  .case-prose.qa-block {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: 48px;
+    align-items: start;
+    margin-top: 112px;
+  }
+}
+
 .case-fig {
   margin: 40px 0;
 }

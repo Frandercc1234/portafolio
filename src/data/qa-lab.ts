@@ -194,6 +194,27 @@ export type Bug = {
   shots?: Shot[];
 };
 
+/** Par antes y después de un bug: recortes de `design/pr-desbordes/`. `at` es el ancho medido. */
+function pair(
+  bug: number,
+  width: number,
+  height: number,
+  at: number,
+  before: [en: string, es: string],
+  after: [en: string, es: string],
+): Shot[] {
+  return [
+    { state: 'antes', alt: before, en: 'Before', es: 'Antes' },
+    { state: 'despues', alt: after, en: 'After', es: 'Después' },
+  ].map(({ state, alt: [altEn, altEs], en, es }) => ({
+    src: `/qa/bug-${bug}-${state}.webp`,
+    width,
+    height,
+    alt: { en: altEn, es: altEs },
+    caption: { en: `${en}, at ${at} px`, es: `${es}, a ${at} px` },
+  }));
+}
+
 const PR5 = { href: `${SITE_PULL}/5`, label: 'portafolio#5' };
 const PR20 = { href: `${SITE_PULL}/20`, label: 'portafolio#20' };
 
@@ -217,6 +238,20 @@ export const BUGS: Bug[] = [
     severity: 'medium',
     source: issue(1),
     fix: PR5,
+    shots: pair(
+      1,
+      320,
+      68,
+      320,
+      [
+        'Header at 320 px, light theme: the Menu button is cut off at the right edge.',
+        'Cabecera a 320 px, tema claro e interfaz en inglés: el botón Menu queda cortado en el borde derecho.',
+      ],
+      [
+        'The same header after the fix: the name takes two lines and the whole Menu button fits.',
+        'La misma cabecera ya corregida: el nombre ocupa dos líneas y el botón Menu entra completo.',
+      ],
+    ),
   },
   {
     title: {
@@ -230,6 +265,20 @@ export const BUGS: Bug[] = [
     severity: 'medium',
     source: issue(2),
     fix: PR5,
+    shots: pair(
+      2,
+      504,
+      254,
+      1024,
+      [
+        'Contact section at 1024 px, light theme: the email address is cut off at the right edge of the screen.',
+        'Sección de contacto a 1024 px, tema claro e interfaz en inglés: el correo queda cortado en el borde derecho de la pantalla.',
+      ],
+      [
+        'The same section after the fix: the whole email address fits on screen.',
+        'La misma sección ya corregida: el correo se ve completo.',
+      ],
+    ),
   },
   {
     title: {
@@ -247,6 +296,20 @@ export const BUGS: Bug[] = [
     },
     source: FINDINGS,
     fix: PR20,
+    shots: pair(
+      3,
+      375,
+      160,
+      375,
+      [
+        'Bottom of the home page in a 375 px window: there is a horizontal scrollbar.',
+        'Parte de abajo del inicio en una ventana de 375 px, interfaz en inglés: hay una barra de scroll horizontal.',
+      ],
+      [
+        'The same view after the fix: there is no horizontal scrollbar.',
+        'La misma vista ya corregida: no hay barra de scroll horizontal.',
+      ],
+    ),
   },
   {
     title: {
@@ -261,28 +324,20 @@ export const BUGS: Bug[] = [
     },
     source: FINDINGS,
     fix: PR20,
-    shots: [
-      {
-        src: '/qa/bug-4-antes.webp',
-        width: 360,
-        height: 104,
-        alt: {
-          en: 'Header at 360 px: the Menu button is cut off at the right edge.',
-          es: 'Cabecera a 360 px: el botón Menu queda cortado en el borde derecho.',
-        },
-        caption: { en: 'Before', es: 'Antes' },
-      },
-      {
-        src: '/qa/bug-4-despues.webp',
-        width: 360,
-        height: 104,
-        alt: {
-          en: 'The same header after the fix: the whole Menu button fits on screen.',
-          es: 'La misma cabecera ya corregida: el botón Menu entra completo en la pantalla.',
-        },
-        caption: { en: 'After', es: 'Después' },
-      },
-    ],
+    shots: pair(
+      4,
+      360,
+      104,
+      360,
+      [
+        'Header at 360 px: the Menu button is cut off at the right edge.',
+        'Cabecera a 360 px, interfaz en inglés: el botón Menu queda cortado en el borde derecho.',
+      ],
+      [
+        'The same header after the fix: the whole Menu button fits on screen.',
+        'La misma cabecera ya corregida: el botón Menu entra completo en la pantalla.',
+      ],
+    ),
   },
   {
     title: {
@@ -297,6 +352,20 @@ export const BUGS: Bug[] = [
     },
     source: FINDINGS,
     fix: PR20,
+    shots: pair(
+      5,
+      360,
+      88,
+      1024,
+      [
+        'Header at 1024 px: the Download CV button is split into two lines.',
+        'Cabecera a 1024 px, interfaz en inglés: el botón Download CV está partido en dos líneas.',
+      ],
+      [
+        'The same header after the fix: the Download CV button fits on one line.',
+        'La misma cabecera ya corregida: el botón Download CV entra en una línea.',
+      ],
+    ),
   },
 ];
 

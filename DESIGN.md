@@ -314,9 +314,10 @@ El caso usa el mismo tema oscuro y el mismo header. Las portadas de 10.6 estaban
 Página de ingeniería sobre la suite de Cypress. No agrega colores, tipos, componentes de movimiento ni entradas de menú.
 
 - **Encabezado:** como el de un caso (h1, frase en 20 a 24 px), la fecha de la última corrida con el punto de acento y dos botones: repositorio (principal) y plan de pruebas.
-- **Cifras:** el bloque de métricas del caso (125, 29, 5) y debajo, en `ink-soft`, el desglose 8 + 57 + 60.
-- **Cuerpo:** la columna de lectura de 68ch del caso (`.case-prose`): cómo funciona, casos, bugs, decisiones y límites. Cada bloque entra con `[data-sr]`; la tabla de casos no, porque es más alta que la pantalla.
-- **Matriz:** tabla real. Desde 768 px, tres columnas (ID en acento, caso, tipo como etiqueta) con filetes `line`. En celular cada fila se apila: ID y caso en una línea y el tipo debajo del caso. Sin scroll horizontal. El estado no se repite por fila: la corrida va una vez, arriba. Solo CP-10 lleva nota.
-- **Bugs:** lista ordenada con filete entre entradas: título, dónde, severidad, causa (solo si está escrita) y enlaces al PR y a donde quedó registrado. El de 360 px lleva el antes y el después (`public/qa/`, recorte de `design/pr-desbordes/`), lado a lado desde 768.
+- **Cifras:** el bloque de métricas del caso (125, 29, 5) a todo el ancho y debajo dos barras, lado a lado desde 1024: las 125 pruebas apiladas (API, móvil, escritorio) y los 29 casos como segmentos por tipo. Solo tokens (acento, ink, ink-soft y contorno de acento) y cada valor escrito en la leyenda. Los conteos por tipo salen de los datos (`src/lib/qa.ts`).
+- **Diagrama:** SVG propio como el de pagos (`public/qa/pipeline-*.svg`), pieza principal a todo el ancho debajo de las barras; bajo 1024 px va la versión vertical. Lint, API y E2E se dibujan en paralelo porque así corren en el workflow.
+- **Cuerpo:** cada bloque (cómo funciona, casos, bugs, decisiones, límites) lleva el título a la izquierda y el contenido en dos tercios a la derecha desde 1024; el texto se queda en 68ch. En "cómo funciona" va una captura de la última corrida de Actions.
+- **Matriz:** un `<details>` por tipo con su conteo en el encabezado; el primero abierto. Dentro, tabla real de ID y caso. Sin scroll horizontal. El estado no se repite por fila: la corrida va una vez, arriba. Solo CP-10 lleva nota.
+- **Bugs:** lista ordenada con filete entre entradas: título, dónde, severidad, causa (solo si está escrita), enlaces al PR y a donde quedó registrado, y el par antes y después al ancho medido (`public/qa/`, recortes de `design/pr-desbordes/`), lado a lado desde 768.
 - **Límites:** bloque con filete de acento a la izquierda.
 - **Salida:** enlaces al caso `qa-cypress` y al inicio. La página se enlaza desde el footer y desde el caso.

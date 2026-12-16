@@ -147,7 +147,6 @@
       "cases": "casos de prueba",
       "bugs": "bugs encontrados y corregidos"
     },
-    "breakdown": "{api} de API · {mobile} E2E en móvil · {desktop} E2E en escritorio",
     "how": "Cómo funciona",
     "cases": "Casos de prueba",
     "columns": {
@@ -160,6 +159,19 @@
       "regression": "Regresión",
       "a11y": "Accesibilidad",
       "api": "API"
+    },
+    "bar": {
+      "tests": "{total} pruebas en la última corrida",
+      "cases": "{total} casos de prueba por tipo",
+      "api": "API",
+      "mobile": "E2E móvil",
+      "desktop": "E2E escritorio"
+    },
+    "caseCount": "{count} casos",
+    "diagramAlt": "Diagrama de la suite: un push o la corrida diaria de las 06:00 UTC contra producción arranca GitHub Actions en el repo de pruebas, con lint, pruebas de API, E2E móvil 375×812 y E2E escritorio 1440×900. Si falla, la CI sube capturas y videos, el hallazgo queda como issue con la plantilla de bug y la corrección se hace en el repo del portafolio. La suite no modifica el sitio.",
+    "actions": {
+      "alt": "Corrida de GitHub Actions del repo de pruebas en la rama main, interfaz en inglés: estado Success, con los jobs lint, api y e2e aprobados.",
+      "caption": "Corrida de CI en main, {date}."
     },
     "bugs": "Bugs encontrados",
     "bug": {
