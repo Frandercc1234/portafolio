@@ -19,19 +19,23 @@ test.describe('SEO', () => {
     );
   });
 
-  test('el sitemap lista 18 URLs (2 inicios y 16 casos) con hreflang', async ({ request }) => {
+  test('el sitemap lista 20 URLs (2 inicios, 2 de /qa y 16 casos) con hreflang', async ({
+    request,
+  }) => {
     const res = await request.get('/sitemap.xml');
     expect(res.status()).toBe(200);
     const xml = await res.text();
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    expect(locs).toHaveLength(18);
-    expect(new Set(locs).size).toBe(18);
+    expect(locs).toHaveLength(20);
+    expect(new Set(locs).size).toBe(20);
+    expect(locs.some((l) => l.endsWith('/en/qa'))).toBe(true);
+    expect(locs.some((l) => l.endsWith('/es/qa'))).toBe(true);
     for (const slug of SLUGS) {
       expect(locs.some((l) => l.endsWith(`/en/projects/${slug}`))).toBe(true);
       expect(locs.some((l) => l.endsWith(`/es/projects/${slug}`))).toBe(true);
     }
     // Cada URL trae sus dos alternativas (incluida ella misma).
-    expect([...xml.matchAll(/hreflang="/g)]).toHaveLength(36);
+    expect([...xml.matchAll(/hreflang="/g)]).toHaveLength(40);
   });
 
   test('robots.txt permite todo y apunta al sitemap', async ({ request }) => {
@@ -73,6 +77,8 @@ test.describe('SEO', () => {
   for (const path of [
     '/en/opengraph-image',
     '/es/opengraph-image',
+    '/en/qa/opengraph-image',
+    '/es/qa/opengraph-image',
     '/en/projects/purareserva/opengraph-image',
     '/en/projects/comprobante-cr/opengraph-image',
     '/es/projects/comprobante-cr/opengraph-image',

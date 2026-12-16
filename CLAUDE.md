@@ -21,6 +21,7 @@ Portafolio web de Frander Centeno, desarrollador fullstack en Costa Rica.
 5. Formulario de contacto con Resend y Cloudflare Turnstile.
 6. SEO: metadatos, sitemap, robots, imágenes Open Graph generadas por página y datos estructurados `Person`.
 7. Movimiento y detalles pulidos: entradas, hover, focus y transiciones entre páginas, todo con `prefers-reduced-motion`.
+8. QA Lab (`/en/qa` y `/es/qa`), aprobado por Frander el 2026-12-16: la suite de Cypress que prueba este sitio, su plan, los 29 casos, los 5 bugs corregidos, las decisiones y los límites. Solo datos del repo `Frandercc1234/portafolio-qa-cypress`, con la fecha de la corrida. Se enlaza desde el footer y desde el caso `qa-cypress`; no va en el menú ni en la lista de casos.
 
 ### Casos de estudio iniciales
 
@@ -100,6 +101,7 @@ portafolio/
 │   │   │   ├── page.tsx          # inicio
 │   │   │   ├── opengraph-image.tsx
 │   │   │   ├── not-found.tsx
+│   │   │   ├── qa/                   # QA Lab: page.tsx y sus imágenes sociales
 │   │   │   └── projects/[slug]/
 │   │   │       ├── page.tsx      # caso de estudio
 │   │   │       └── opengraph-image.tsx
@@ -112,6 +114,7 @@ portafolio/
 │   │   ├── home/                 # Hero, FeaturedProjects, Stack, Experience, About, Contact
 │   │   ├── project/              # CaseHeader, CaseMeta, Figure, Results, NextProject
 │   │   ├── mdx/                  # componentes permitidos dentro del MDX
+│   │   ├── qa/                   # CaseMatrix, BugList (QA Lab)
 │   │   └── ui/                   # Button, Link, Tag, Input, Textarea
 │   ├── lib/
 │   │   ├── content.ts            # lee y valida los MDX
@@ -120,6 +123,7 @@ portafolio/
 │   │   └── site.ts               # URL base, redes, WhatsApp, correo público
 │   ├── data/
 │   │   ├── experience.ts         # experiencia y educación (en/es)
+│   │   ├── qa-lab.ts             # datos del QA Lab (en/es)
 │   │   └── stack.ts              # grupos de tecnologías
 │   ├── i18n/
 │   │   ├── routing.ts
@@ -216,7 +220,7 @@ Componentes permitidos dentro del MDX (`src/components/mdx/`): `<Figure src alt 
 | `generateStaticParams` en `projects/[slug]` | ninguna | Todos los pares idioma y slug | |
 | `sendContact(prevState, formData)` (Server Action) | `FormData` del formulario | `{ ok: true }` o `{ ok: false, error: 'VALIDATION' \| 'TURNSTILE' \| 'SEND' , fields?: string[] }` | `VALIDATION` con campos, `TURNSTILE`, `SEND` si Resend falla |
 | `verifyTurnstile(token, ip)` en `lib/turnstile.ts` | token e IP | `boolean` | `false` si la red falla |
-| `sitemap.ts` | | URLs de inicio y casos en ambos idiomas con `alternates.languages` | |
+| `sitemap.ts` | | URLs de inicio, QA Lab y casos en ambos idiomas con `alternates.languages` | |
 | `robots.ts` | | Permite todo y apunta al sitemap | |
 | `opengraph-image.tsx` (inicio y caso) | idioma y slug | PNG 1200x630 con nombre, rol o título del caso, con las fuentes del sitio | |
 
@@ -387,7 +391,7 @@ Antes de cada paso de diseño, cargar la skill que se indica. Después de cada p
 
 - `generateMetadata` en inicio y casos (título, descripción, `alternates` con `hreflang`, `openGraph`, `twitter`). `sitemap.ts`, `robots.ts`, `opengraph-image.tsx` de inicio y de caso. JSON-LD `Person` en el inicio (nombre, cargo, URL, `sameAs` con GitHub y LinkedIn).
 - Las imágenes Open Graph usan instancias estáticas de Newsreader y Schibsted Grotesk en `src/assets/fonts/` (Satori no lee WOFF2 ni fuentes variables), con su licencia OFL.
-- **Verificación:** `npm run build`; `/sitemap.xml` lista 18 URLs (2 inicios y 16 casos); `/en/opengraph-image` y `/en/projects/purareserva/opengraph-image` devuelven PNG de 1200x630.
+- **Verificación:** `npm run build`; `/sitemap.xml` lista 20 URLs (2 inicios, 2 de /qa y 16 casos); `/en/opengraph-image` y `/en/projects/purareserva/opengraph-image` devuelven PNG de 1200x630.
 
 ### Paso 10. Movimiento y detalles (Emil)
 
@@ -421,8 +425,11 @@ Antes de cada paso de diseño, cargar la skill que se indica. Después de cada p
 - `content.test.ts`: todos los MDX validan contra `projectSchema`; cada slug existe en `en` y `es`; `order` no se repite.
 - `contact-schema.test.ts`: caso válido, cada campo inválido, honeypot con texto y envío en menos de 3 s.
 
+- `qa-lab.test.ts`: 29 casos con ID único CP-01 a CP-29, el desglose 8 + 57 + 60 suma 125 y hay 5 bugs.
+
 **Playwright (`tests/e2e/`, proyectos `mobile` y `desktop`)**
 - `home.spec.ts`: `/` redirige a `/en` (con `Accept-Language: en`) y a `/es` (con `es`); el hero muestra nombre y botón de CV; los casos destacados enlazan a su página; sin scroll horizontal (`scrollWidth <= innerWidth`).
+- `qa-lab.spec.ts`: `/qa` carga en los dos idiomas con sus cifras, 29 filas, 5 bugs y el bloque de límites; llegan los enlaces del footer y del caso `qa-cypress`; el selector conserva `/qa`; sin scroll horizontal de 320 a 1440; axe; 404 bajo `/qa`.
 - `locale.spec.ts`: el selector cambia de `/en/projects/purareserva` a `/es/projects/purareserva`.
 - `project.spec.ts`: cada caso carga en los dos idiomas con `h1`; "Next project" enlaza al siguiente; slug falso da 404.
 - `contact.spec.ts`: errores por campo con el formulario vacío; envío válido con claves de prueba muestra el mensaje de éxito.

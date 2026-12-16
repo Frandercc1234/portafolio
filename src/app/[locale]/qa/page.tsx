@@ -1,0 +1,174 @@
+import type { Metadata } from 'next';
+import { useTranslations } from 'next-intl';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { Results } from '@/components/project/Results';
+import { BugList } from '@/components/qa/BugList';
+import { CaseMatrix } from '@/components/qa/CaseMatrix';
+import { Inline } from '@/components/qa/Inline';
+import { ButtonLink } from '@/components/ui/Button';
+import { ArrowIcon } from '@/components/ui/Icons';
+import {
+  BUGS,
+  DECISIONS,
+  HOW_IT_WORKS,
+  LAST_RUN,
+  LIMITS,
+  OPEN_BUGS,
+  QA_PLAN_URL,
+  QA_REPO,
+  SUMMARY,
+  TEST_CASES,
+} from '@/data/qa-lab';
+import { Link } from '@/i18n/routing';
+import type { Locale } from '@/lib/content';
+import { pageMetadata, SITE_NAME } from '@/lib/seo';
+
+export const dynamic = 'error';
+
+type Params = { locale: string };
+
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'QaLab' });
+  return pageMetadata({
+    locale: locale as Locale,
+    path: '/qa',
+    title: `${t('title')} | ${SITE_NAME}`,
+    description: SUMMARY[locale as Locale],
+    type: 'article',
+  });
+}
+
+const external = { target: '_blank', rel: 'noopener noreferrer' } as const;
+const backLink = 'inline-flex min-h-11 items-center text-[15px] text-ink-soft hover:text-ink';
+
+function Block({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+  return (
+    <section aria-labelledby={id}>
+      <h2 id={id} data-sr="up">
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
+}
+
+function QaLab({ locale }: { locale: Locale }) {
+  const t = useTranslations('QaLab');
+  const layout = useTranslations('Layout');
+  const project = useTranslations('Project');
+
+  return (
+    <div className="wrap vt-fallback overflow-x-clip">
+      <header className="pt-12">
+        <h1 className="reveal text-[44px] leading-[1.05] tracking-[-0.025em] md:text-7xl">
+          {t('title')}
+        </h1>
+        <p className="reveal reveal-1 mt-5 max-w-[36ch] text-xl leading-[1.4] md:text-2xl">
+          {SUMMARY[locale]}
+        </p>
+        <p className="reveal reveal-2 mt-6 flex items-center gap-3 text-[15px] text-ink-soft">
+          <span aria-hidden="true" className="status-dot shrink-0" />
+          {t('lastRun', { date: LAST_RUN.date })}
+        </p>
+        <div className="reveal reveal-3 mt-8 flex flex-col gap-4 md:flex-row">
+          {[
+            { href: QA_REPO, label: project('repo'), variant: 'primary' as const },
+            { href: QA_PLAN_URL, label: t('plan'), variant: 'secondary' as const },
+          ].map((button) => (
+            <ButtonLink
+              key={button.href}
+              href={button.href}
+              variant={button.variant}
+              {...external}
+              className="w-full md:w-auto"
+            >
+              {button.label}
+              <span className="sr-only"> {layout('external')}</span>
+              <ArrowIcon />
+            </ButtonLink>
+          ))}
+        </div>
+      </header>
+
+      <Results
+        metrics={[
+          { value: String(LAST_RUN.total), label: t('metrics.tests') },
+          { value: String(TEST_CASES.length), label: t('metrics.cases') },
+          { value: String(BUGS.length), label: t('metrics.bugs') },
+        ]}
+      />
+      <p data-sr="up" className="mt-4 text-[15px] text-ink-soft">
+        {t('breakdown', {
+          api: LAST_RUN.api,
+          mobile: LAST_RUN.mobile,
+          desktop: LAST_RUN.desktop,
+        })}
+      </p>
+
+      <article className="case-prose mt-16 md:mt-24">
+        <Block id="qa-how" title={t('how')}>
+          <ul data-sr="up">
+            {HOW_IT_WORKS.map((item) => (
+              <li key={item.en}>
+                <Inline text={item[locale]} />
+              </li>
+            ))}
+          </ul>
+        </Block>
+
+        <Block id="qa-cases" title={t('cases')}>
+          <CaseMatrix locale={locale} labelledBy="qa-cases" />
+        </Block>
+
+        <Block id="qa-bugs" title={t('bugs')}>
+          <BugList locale={locale} />
+        </Block>
+
+        <Block id="qa-decisions" title={t('decisions')}>
+          {DECISIONS.map((d) => (
+            <div key={d.title.en} data-sr="up">
+              <h3>
+                <Inline text={d.title[locale]} />
+              </h3>
+              <p>
+                <Inline text={d.text[locale]} />
+              </p>
+            </div>
+          ))}
+        </Block>
+
+        <Block id="qa-limits" title={t('limits')}>
+          <div data-sr="up" data-limits className="border-l-2 border-accent pl-5">
+            <ul>
+              {LIMITS.map((item) => (
+                <li key={item.en}>{item[locale]}</li>
+              ))}
+            </ul>
+            <p>{OPEN_BUGS[locale]}</p>
+          </div>
+        </Block>
+      </article>
+
+      <nav
+        aria-label={t('more')}
+        className="sec-last mt-24 flex flex-col border-t border-line pt-8"
+      >
+        <Link href="/projects/qa-cypress" className={backLink}>
+          <span aria-hidden="true">←&nbsp;</span>
+          {t('backCase')}
+        </Link>
+        <Link href="/" className={backLink}>
+          <span aria-hidden="true">←&nbsp;</span>
+          {project('back')}
+        </Link>
+      </nav>
+    </div>
+  );
+}
+
+export default async function QaPage({ params }: { params: Promise<Params> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  return <QaLab locale={locale as Locale} />;
+}

@@ -49,3 +49,19 @@ for (const slug of ['comprobante-cr', 'purareserva']) {
     });
   }
 }
+
+for (const locale of ['en', 'es']) {
+  test(`captura del QA Lab y del footer (${locale})`, async ({ page }, testInfo) => {
+    fs.mkdirSync(OUT, { recursive: true });
+    await skipIntro(page);
+    await page.goto(`/${locale}/qa`, { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts.ready);
+    await revealAll(page);
+    await page.waitForTimeout(500);
+    const width = testInfo.project.name === 'mobile' ? 375 : 1440;
+    await page.screenshot({ path: path.join(OUT, `qa-${locale}-${width}.png`), fullPage: true });
+    await page
+      .locator('footer')
+      .screenshot({ path: path.join(OUT, `footer-${locale}-${width}.png`) });
+  });
+}

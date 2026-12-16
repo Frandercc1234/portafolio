@@ -21,7 +21,8 @@
     "mainNav": "Navegación principal",
     "footer": {
       "built": "Hecho con Next.js, desplegado en Vercel",
-      "rights": "Frander Centeno"
+      "rights": "Frander Centeno",
+      "qaLab": "QA Lab"
     },
     "external": "(se abre en una pestaña nueva)",
     "intro": {
@@ -136,5 +137,42 @@
     "text": "La página que buscás no existe.",
     "home": "Ir al inicio",
     "projects": "Ver proyectos"
+  },
+  "QaLab": {
+    "title": "QA Lab",
+    "lastRun": "Última corrida: {date}, en CI. Todas las pruebas pasan.",
+    "plan": "Plan de pruebas",
+    "metrics": {
+      "tests": "pruebas automatizadas",
+      "cases": "casos de prueba",
+      "bugs": "bugs encontrados y corregidos"
+    },
+    "breakdown": "{api} de API · {mobile} E2E en móvil · {desktop} E2E en escritorio",
+    "how": "Cómo funciona",
+    "cases": "Casos de prueba",
+    "columns": {
+      "id": "ID",
+      "case": "Caso",
+      "type": "Tipo"
+    },
+    "types": {
+      "e2e": "E2E",
+      "regression": "Regresión",
+      "a11y": "Accesibilidad",
+      "api": "API"
+    },
+    "bugs": "Bugs encontrados",
+    "bug": {
+      "where": "Dónde",
+      "severity": "Severidad",
+      "cause": "Causa",
+      "fixedIn": "Corregido en",
+      "medium": "Media",
+      "low": "Baja"
+    },
+    "decisions": "Decisiones clave",
+    "limits": "Límites",
+    "more": "Más",
+    "backCase": "Volver al caso qa-cypress"
   }
 }

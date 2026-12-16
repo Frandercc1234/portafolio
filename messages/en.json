@@ -21,7 +21,8 @@
     "mainNav": "Main navigation",
     "footer": {
       "built": "Built with Next.js, deployed on Vercel",
-      "rights": "Frander Centeno"
+      "rights": "Frander Centeno",
+      "qaLab": "QA Lab"
     },
     "external": "(opens in a new tab)",
     "intro": {
@@ -136,5 +137,42 @@
     "text": "The page you are looking for does not exist.",
     "home": "Go home",
     "projects": "See projects"
+  },
+  "QaLab": {
+    "title": "QA Lab",
+    "lastRun": "Last run: {date}, in CI. All tests pass.",
+    "plan": "Test plan",
+    "metrics": {
+      "tests": "automated tests",
+      "cases": "test cases",
+      "bugs": "bugs found and fixed"
+    },
+    "breakdown": "{api} API · {mobile} E2E on mobile · {desktop} E2E on desktop",
+    "how": "How it works",
+    "cases": "Test cases",
+    "columns": {
+      "id": "ID",
+      "case": "Case",
+      "type": "Type"
+    },
+    "types": {
+      "e2e": "E2E",
+      "regression": "Regression",
+      "a11y": "Accessibility",
+      "api": "API"
+    },
+    "bugs": "Bugs found",
+    "bug": {
+      "where": "Where",
+      "severity": "Severity",
+      "cause": "Cause",
+      "fixedIn": "Fixed in",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "decisions": "Key decisions",
+    "limits": "Limits",
+    "more": "More",
+    "backCase": "Back to the qa-cypress case"
   }
 }

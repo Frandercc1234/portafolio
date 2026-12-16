@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { ExternalLink } from '@/components/ui/ExternalLink';
+import { Link } from '@/i18n/routing';
 import { SOCIAL } from '@/lib/site';
 
 export async function Footer() {
@@ -33,6 +34,14 @@ export async function Footer() {
             >
               LinkedIn
             </ExternalLink>
+          </li>
+          <li>
+            <Link
+              href="/qa"
+              className="flex min-h-11 min-w-11 items-center underline hover:text-accent"
+            >
+              {t('footer.qaLab')}
+            </Link>
           </li>
         </ul>
         <p className="text-ink-soft">
