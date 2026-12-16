@@ -68,7 +68,11 @@ export default async function LocaleLayout({
           <PageEffects />
           <SkipLink />
           <Header />
-          <main id="main">{children}</main>
+          {/* Recorta la retícula del hero, que con 50vw se pasa por el ancho de la barra de scroll.
+              `clip` y no `hidden`: no crea contenedor de scroll ni afecta al header sticky. */}
+          <main id="main" className="overflow-x-clip">
+            {children}
+          </main>
           <Footer />
         </NextIntlClientProvider>
         <Analytics />

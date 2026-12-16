@@ -17,18 +17,23 @@ export async function Header() {
 
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-paper/80 backdrop-blur-md">
-      <div className="wrap flex min-h-14 items-center justify-between gap-4 md:min-h-[72px]">
+      <div className="wrap flex min-h-14 items-center justify-between gap-1.5 sm:gap-4 md:min-h-[72px]">
         <Link
           href="/"
-          className="flex min-h-11 shrink-0 items-center font-serif text-lg font-semibold whitespace-nowrap md:text-[22px] max-[359px]:shrink max-[359px]:leading-tight max-[359px]:whitespace-normal"
+          className="flex min-h-11 min-w-0 items-center font-serif text-lg leading-tight font-semibold md:text-[22px] lg:shrink-0 lg:whitespace-nowrap"
         >
           {t('name')}
         </Link>
         <MainNav items={items} label={t('mainNav')} />
-        <div className="flex items-center gap-1 lg:gap-5">
+        <div className="flex shrink-0 items-center sm:gap-1 lg:gap-3 xl:gap-5">
           <LocaleSwitch />
           <div className="hidden lg:block">
-            <ButtonLink href={CV_URL[locale]} download variant="secondary">
+            <ButtonLink
+              href={CV_URL[locale]}
+              download
+              variant="secondary"
+              className="whitespace-nowrap"
+            >
               {t('downloadCv')}
               <DownloadIcon />
             </ButtonLink>
