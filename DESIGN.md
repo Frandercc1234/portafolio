@@ -308,3 +308,15 @@ El caso usa el mismo tema oscuro y el mismo header. Las portadas de 10.6 estaban
 ### 11.9 Portada de comprobante-cr
 
 - Captura real del validador (`web/tests/capturas/` del repo), a sangre como en 11.5: `portada-v1.webp` (16:10) y `portada-vertical-v1.webp` (menos de 600 px). La interfaz está en español en los dos idiomas.
+
+### 11.10 QA Lab (`/qa`, aprobado por Frander: 2026-12-16)
+
+Página de ingeniería sobre la suite de Cypress. No agrega colores, tipos, componentes de movimiento ni entradas de menú.
+
+- **Encabezado:** como el de un caso (h1, frase en 20 a 24 px), la fecha de la última corrida con el punto de acento y dos botones: repositorio (principal) y plan de pruebas.
+- **Cifras:** el bloque de métricas del caso (125, 29, 5) y debajo, en `ink-soft`, el desglose 8 + 57 + 60.
+- **Cuerpo:** la columna de lectura de 68ch del caso (`.case-prose`): cómo funciona, casos, bugs, decisiones y límites. Cada bloque entra con `[data-sr]`; la tabla de casos no, porque es más alta que la pantalla.
+- **Matriz:** tabla real. Desde 768 px, tres columnas (ID en acento, caso, tipo como etiqueta) con filetes `line`. En celular cada fila se apila: ID y caso en una línea y el tipo debajo del caso. Sin scroll horizontal. El estado no se repite por fila: la corrida va una vez, arriba. Solo CP-10 lleva nota.
+- **Bugs:** lista ordenada con filete entre entradas: título, dónde, severidad, causa (solo si está escrita) y enlaces al PR y a donde quedó registrado. El de 360 px lleva el antes y el después (`public/qa/`, recorte de `design/pr-desbordes/`), lado a lado desde 768.
+- **Límites:** bloque con filete de acento a la izquierda.
+- **Salida:** enlaces al caso `qa-cypress` y al inicio. La página se enlaza desde el footer y desde el caso.

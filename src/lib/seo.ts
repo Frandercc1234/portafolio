@@ -9,7 +9,7 @@ const OG_LOCALE: Record<Locale, string> = { en: 'en_US', es: 'es_CR' };
 
 type Options = {
   locale: Locale;
-  /** Ruta sin idioma: '' para el inicio, '/projects/<slug>' para un caso. */
+  /** Ruta sin idioma: '' para el inicio, '/qa' o '/projects/<slug>' para un caso. */
   path: string;
   title: string;
   description: string;

@@ -3,7 +3,14 @@ import { expect, test } from '@playwright/test';
 // Corre solo en el proyecto `barras-clasicas`: headless esconde las barras de scroll y con ellas
 // no se ven los desbordes que aparecen en Windows y Linux (la barra le quita ancho a la página).
 const WIDTHS = [320, 360, 375, 768, 1024, 1100, 1280, 1440];
-const PATHS = ['/en', '/es', '/en/projects/comprobante-cr', '/es/projects/comprobante-cr'];
+const PATHS = [
+  '/en',
+  '/es',
+  '/en/projects/comprobante-cr',
+  '/es/projects/comprobante-cr',
+  '/en/qa',
+  '/es/qa',
+];
 
 for (const path of PATHS) {
   for (const width of WIDTHS) {
