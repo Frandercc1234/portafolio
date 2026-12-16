@@ -343,7 +343,7 @@ Antes de cada paso de diseño, cargar la skill que se indica. Después de cada p
 
 ### Paso 2. Idiomas
 
-- next-intl con `en` (por defecto) y `es`, `localePrefix: 'always'`. `/` redirige a `/en` o `/es` según `Accept-Language`. `messages/en.json` y `es.json` con todos los textos de la interfaz.
+- next-intl con `en` (por defecto) y `es`, `localePrefix: 'always'`. `/` redirige siempre a `/en` (sin detección de idioma); el español se elige con el selector. `messages/en.json` y `es.json` con todos los textos de la interfaz.
 - Layout con `<html lang>`, header y footer de 9.1 sin estilos finales.
 - **Verificación:** `npm run build`; abrir `/en` y `/es`, el selector cambia de idioma y conserva la ruta.
 
@@ -427,7 +427,7 @@ Antes de cada paso de diseño, cargar la skill que se indica. Después de cada p
 - `qa-lab.test.ts`: 29 casos con ID único CP-01 a CP-29, el desglose 8 + 55 + 58 suma 121 y hay 5 bugs; los conteos por tipo suman 29 y las imágenes de cada bug existen en `public/`.
 
 **Playwright (`tests/e2e/`, proyectos `mobile` y `desktop`)**
-- `home.spec.ts`: `/` redirige a `/en` (con `Accept-Language: en`) y a `/es` (con `es`); el hero muestra nombre y botón de CV; los casos destacados enlazan a su página; sin scroll horizontal (`scrollWidth <= innerWidth`).
+- `home.spec.ts`: `/` redirige a `/en` también con el navegador en español; el hero muestra nombre y botón de CV; los casos destacados enlazan a su página; sin scroll horizontal (`scrollWidth <= innerWidth`).
 - `qa-lab.spec.ts`: `/qa` carga en los dos idiomas con sus cifras, 29 filas, 5 bugs y el bloque de límites; las imágenes y el diagrama cargan y las barras dan sus valores; llegan el enlace del menú y la redirección del caso viejo `qa-cypress`; el selector conserva `/qa`; sin scroll horizontal de 320 a 1440; axe; 404 bajo `/qa`.
 - `locale.spec.ts`: el selector cambia de `/en/projects/purareserva` a `/es/projects/purareserva`.
 - `project.spec.ts`: cada caso carga en los dos idiomas con `h1`; "Next project" enlaza al siguiente; slug falso da 404.

@@ -40,7 +40,7 @@ const TEXT = {
   },
 } as const;
 
-test.describe('redirección según Accept-Language', () => {
+test.describe('entrada por "/"', () => {
   test.describe('inglés', () => {
     test.use({ locale: 'en' });
     test('/ redirige a /en', async ({ page }) => {
@@ -51,9 +51,9 @@ test.describe('redirección según Accept-Language', () => {
 
   test.describe('español', () => {
     test.use({ locale: 'es' });
-    test('/ redirige a /es', async ({ page }) => {
+    test('/ redirige a /en aunque el navegador esté en español', async ({ page }) => {
       await page.goto('/');
-      await expect(page).toHaveURL(/\/es$/);
+      await expect(page).toHaveURL(/\/en$/);
     });
   });
 

@@ -122,8 +122,8 @@ export const TEST_CASES: TestCase[] = [
   testCase(
     17,
     'api',
-    '`Accept-Language: es` redirects to `/es`',
-    '`Accept-Language: es` redirige a `/es`',
+    '`/` opens in English even with `Accept-Language: es`',
+    '`/` abre en inglés aunque llegue `Accept-Language: es`',
   ),
   testCase(18, 'e2e', 'Hero: WhatsApp, LinkedIn and GitHub', 'Hero: WhatsApp, LinkedIn y GitHub'),
   testCase(19, 'e2e', 'Home sections in order', 'Secciones del inicio en orden'),
