@@ -12,10 +12,10 @@ const SITE_PULL = 'https://github.com/Frandercc1234/portafolio/pull';
 
 export const LAST_RUN = {
   date: '2026-12-16',
-  total: 125,
+  total: 121,
   api: 8,
-  mobile: 57,
-  desktop: 60,
+  mobile: 55,
+  desktop: 58,
 } as const;
 
 export const SUMMARY: Localized = {
@@ -113,7 +113,7 @@ export const TEST_CASES: TestCase[] = [
       es: 'Pasa tras corregir los hallazgos 1 y 2 del 2026-12-15 (los bugs 3 y 4 de abajo).',
     },
   ),
-  testCase(11, 'api', '`sitemap.xml`: 200 and 20 URLs', '`sitemap.xml`: 200 y 20 URLs'),
+  testCase(11, 'api', '`sitemap.xml`: 200 and 18 URLs', '`sitemap.xml`: 200 y 18 URLs'),
   testCase(12, 'api', '`robots.txt` points to the sitemap', '`robots.txt` apunta al sitemap'),
   testCase(13, 'api', 'The home OG is `image/png`', 'OG del inicio es `image/png`'),
   testCase(14, 'api', 'A case OG is `image/png`', 'OG de un caso es `image/png`'),
@@ -143,8 +143,8 @@ export const TEST_CASES: TestCase[] = [
   testCase(
     23,
     'e2e',
-    'The 3 cases in "Other projects" open their case',
-    'Los 3 casos de "Other projects" navegan a su caso',
+    'The 2 cases in "Other projects" open their case',
+    'Los 2 casos de "Other projects" navegan a su caso',
   ),
   testCase(
     24,
@@ -156,8 +156,8 @@ export const TEST_CASES: TestCase[] = [
   testCase(
     26,
     'e2e',
-    '"Next project" goes through the 8 cases',
-    '"Next project" recorre los 8 casos',
+    '"Next project" goes through the 7 cases',
+    '"Next project" recorre los 7 casos',
   ),
   testCase(27, 'e2e', '`comprobante-cr`: case figures', '`comprobante-cr`: cifras del caso'),
   testCase(

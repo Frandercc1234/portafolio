@@ -10,10 +10,10 @@ describe('datos del QA Lab', () => {
     expect(TEST_CASES.map((c) => c.id)).toEqual(expected);
   });
 
-  it('el desglose 8 + 57 + 60 suma las 125 pruebas de la última corrida', () => {
-    expect([LAST_RUN.api, LAST_RUN.mobile, LAST_RUN.desktop]).toEqual([8, 57, 60]);
+  it('el desglose 8 + 55 + 58 suma las 121 pruebas de la última corrida', () => {
+    expect([LAST_RUN.api, LAST_RUN.mobile, LAST_RUN.desktop]).toEqual([8, 55, 58]);
     expect(LAST_RUN.api + LAST_RUN.mobile + LAST_RUN.desktop).toBe(LAST_RUN.total);
-    expect(LAST_RUN.total).toBe(125);
+    expect(LAST_RUN.total).toBe(121);
   });
 
   it('los conteos por tipo salen de los datos y suman 29', () => {
