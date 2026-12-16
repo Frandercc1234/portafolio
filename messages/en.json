@@ -147,7 +147,6 @@
       "cases": "test cases",
       "bugs": "bugs found and fixed"
     },
-    "breakdown": "{api} API · {mobile} E2E on mobile · {desktop} E2E on desktop",
     "how": "How it works",
     "cases": "Test cases",
     "columns": {
@@ -160,6 +159,19 @@
       "regression": "Regression",
       "a11y": "Accessibility",
       "api": "API"
+    },
+    "bar": {
+      "tests": "{total} tests in the last run",
+      "cases": "{total} test cases by type",
+      "api": "API",
+      "mobile": "E2E mobile",
+      "desktop": "E2E desktop"
+    },
+    "caseCount": "{count} cases",
+    "diagramAlt": "Diagram of the suite: a push or the daily run at 06:00 UTC against production starts GitHub Actions in the test repo, with lint, API tests, E2E mobile 375×812 and E2E desktop 1440×900. If it fails, CI uploads screenshots and videos, the finding becomes an issue with the bug template and the fix is made in the portfolio repo. The suite does not change the site.",
+    "actions": {
+      "alt": "GitHub Actions run of the test repo on the main branch: status Success, with the lint, api and e2e jobs passed.",
+      "caption": "CI run on main, {date}."
     },
     "bugs": "Bugs found",
     "bug": {

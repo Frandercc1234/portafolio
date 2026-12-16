@@ -21,9 +21,9 @@ function BugEntry({ bug, locale }: { bug: Bug; locale: Locale }) {
   ];
 
   return (
-    <li data-sr="up" className="border-t border-line py-6">
+    <li data-sr="up" className="border-t border-line py-8">
       <h3 style={{ marginTop: 0 }}>{bug.title[locale]}</h3>
-      <dl className="grid gap-3">
+      <dl className="grid gap-3 md:grid-cols-2 md:gap-x-8">
         {facts.map(([label, value]) => (
           <div key={label}>
             <dt className="eyebrow">{label}</dt>
@@ -44,16 +44,17 @@ function BugEntry({ bug, locale }: { bug: Bug; locale: Locale }) {
       </dl>
       {bug.note && <p className="mt-2 text-ink-soft">{bug.note[locale]}</p>}
       {bug.shots && (
-        <div className="mt-4 grid gap-4 md:grid-cols-2">
+        <div className="mt-5 grid items-start gap-4 md:grid-cols-2">
           {bug.shots.map((shot) => (
-            <figure key={shot.src} className="max-w-[360px]">
+            <figure key={shot.src} className="min-w-0">
               <Image
                 src={shot.src}
                 alt={shot.alt[locale]}
                 width={shot.width}
                 height={shot.height}
                 unoptimized
-                className="h-auto w-full rounded-image border border-line"
+                loading="lazy"
+                className="h-auto max-w-full rounded-image border border-line"
               />
               <figcaption className="fs-label mt-2 text-ink-soft">
                 {shot.caption[locale]}

@@ -114,7 +114,7 @@ portafolio/
 │   │   ├── home/                 # Hero, FeaturedProjects, Stack, Experience, About, Contact
 │   │   ├── project/              # CaseHeader, CaseMeta, Figure, Results, NextProject
 │   │   ├── mdx/                  # componentes permitidos dentro del MDX
-│   │   ├── qa/                   # CaseMatrix, BugList (QA Lab)
+│   │   ├── qa/                   # CaseMatrix, BugList, Bars, Pipeline (QA Lab)
 │   │   └── ui/                   # Button, Link, Tag, Input, Textarea
 │   ├── lib/
 │   │   ├── content.ts            # lee y valida los MDX
@@ -425,11 +425,11 @@ Antes de cada paso de diseño, cargar la skill que se indica. Después de cada p
 - `content.test.ts`: todos los MDX validan contra `projectSchema`; cada slug existe en `en` y `es`; `order` no se repite.
 - `contact-schema.test.ts`: caso válido, cada campo inválido, honeypot con texto y envío en menos de 3 s.
 
-- `qa-lab.test.ts`: 29 casos con ID único CP-01 a CP-29, el desglose 8 + 57 + 60 suma 125 y hay 5 bugs.
+- `qa-lab.test.ts`: 29 casos con ID único CP-01 a CP-29, el desglose 8 + 57 + 60 suma 125 y hay 5 bugs; los conteos por tipo suman 29 y las imágenes de cada bug existen en `public/`.
 
 **Playwright (`tests/e2e/`, proyectos `mobile` y `desktop`)**
 - `home.spec.ts`: `/` redirige a `/en` (con `Accept-Language: en`) y a `/es` (con `es`); el hero muestra nombre y botón de CV; los casos destacados enlazan a su página; sin scroll horizontal (`scrollWidth <= innerWidth`).
-- `qa-lab.spec.ts`: `/qa` carga en los dos idiomas con sus cifras, 29 filas, 5 bugs y el bloque de límites; llegan los enlaces del footer y del caso `qa-cypress`; el selector conserva `/qa`; sin scroll horizontal de 320 a 1440; axe; 404 bajo `/qa`.
+- `qa-lab.spec.ts`: `/qa` carga en los dos idiomas con sus cifras, 29 filas, 5 bugs y el bloque de límites; las imágenes y el diagrama cargan y las barras dan sus valores; llegan los enlaces del footer y del caso `qa-cypress`; el selector conserva `/qa`; sin scroll horizontal de 320 a 1440; axe; 404 bajo `/qa`.
 - `locale.spec.ts`: el selector cambia de `/en/projects/purareserva` a `/es/projects/purareserva`.
 - `project.spec.ts`: cada caso carga en los dos idiomas con `h1`; "Next project" enlaza al siguiente; slug falso da 404.
 - `contact.spec.ts`: errores por campo con el formulario vacío; envío válido con claves de prueba muestra el mensaje de éxito.

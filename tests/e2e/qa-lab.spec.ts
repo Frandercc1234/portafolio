@@ -59,7 +59,7 @@ for (const locale of LOCALES) {
   });
 
   test(`/${locale}/qa no se desplaza en horizontal de 320 a 1440 px`, async ({ page }) => {
-    for (const width of [320, 375, 768, 1024, 1440]) {
+    for (const width of [320, 360, 375, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 800 });
       await page.goto(`/${locale}/qa`);
       await page.evaluate(() => document.fonts.ready);
@@ -69,6 +69,49 @@ for (const locale of LOCALES) {
       }));
       expect(size.scroll, `a ${width} px`).toBeLessThanOrEqual(size.client);
     }
+  });
+}
+
+for (const locale of LOCALES) {
+  test(`/${locale}/qa: las imágenes de los bugs, el diagrama y la corrida cargan`, async ({
+    page,
+  }) => {
+    await page.goto(`/${locale}/qa`);
+    await revealAll(page);
+    const images = page.locator('#main ol img, #main figure img');
+    await expect(page.locator('#main ol > li img')).toHaveCount(10);
+    await expect(page.locator('[data-pipeline] img')).toHaveCount(1);
+    for (const img of await images.all()) {
+      await img.scrollIntoViewIfNeeded();
+      await expect(img).toHaveAttribute('alt', /.{20,}/);
+      await expect
+        .poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth))
+        .toBeGreaterThan(0);
+    }
+    const drawn = await page
+      .locator('[data-pipeline] img')
+      .evaluate((el: HTMLImageElement) => el.currentSrc);
+    const wide = (page.viewportSize()?.width ?? 0) >= 1024;
+    expect(drawn).toContain(
+      wide ? `/qa/pipeline-${locale}.svg` : `/qa/pipeline-vertical-${locale}.svg`,
+    );
+  });
+
+  test(`/${locale}/qa: la barra de 125 y los casos por tipo`, async ({ page }) => {
+    await page.goto(`/${locale}/qa`);
+    const tests = page.locator('[data-bar="tests"] li');
+    await expect(tests).toHaveText([/^8 /, /^57 /, /^60 /]);
+    const texts = await page.locator('[data-bar="cases"] li').allTextContents();
+    expect(texts).toHaveLength(4);
+    expect(texts.reduce((sum, text) => sum + Number.parseInt(text, 10), 0)).toBe(29);
+
+    const groups = page.locator('details[data-type]');
+    await expect(groups).toHaveCount(4);
+    await expect(groups.first()).toHaveAttribute('open', '');
+    const second = groups.nth(1);
+    await second.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    await expect(second.locator('tbody tr').first()).toBeVisible();
   });
 }
 
