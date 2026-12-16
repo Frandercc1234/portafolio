@@ -11,7 +11,7 @@ const QA_FINDINGS_URL = `${QA_REPO}/blob/main/docs/hallazgos-2026-12-15.md`;
 const SITE_PULL = 'https://github.com/Frandercc1234/portafolio/pull';
 
 export const LAST_RUN = {
-  date: '2026-12-15',
+  date: '2026-12-16',
   total: 125,
   api: 8,
   mobile: 57,
@@ -113,7 +113,7 @@ export const TEST_CASES: TestCase[] = [
       es: 'Pasa tras corregir los hallazgos 1 y 2 del 2026-12-15 (los bugs 3 y 4 de abajo).',
     },
   ),
-  testCase(11, 'api', '`sitemap.xml`: 200 and 18 URLs', '`sitemap.xml`: 200 y 18 URLs'),
+  testCase(11, 'api', '`sitemap.xml`: 200 and 20 URLs', '`sitemap.xml`: 200 y 20 URLs'),
   testCase(12, 'api', '`robots.txt` points to the sitemap', '`robots.txt` apunta al sitemap'),
   testCase(13, 'api', 'The home OG is `image/png`', 'OG del inicio es `image/png`'),
   testCase(14, 'api', 'A case OG is `image/png`', 'OG de un caso es `image/png`'),
@@ -363,6 +363,6 @@ export const LIMITS: Localized[] = [
 
 /** Del plan de pruebas ("Bugs conocidos"), revisado el día de la última corrida. */
 export const OPEN_BUGS: Localized = {
-  en: 'The test plan, last reviewed on 2026-12-15, lists no open bugs.',
-  es: 'El plan de pruebas, revisado por última vez el 2026-12-15, no registra bugs abiertos.',
+  en: 'The test plan, last reviewed on 2026-12-16, lists no open bugs.',
+  es: 'El plan de pruebas, revisado por última vez el 2026-12-16, no registra bugs abiertos.',
 };
