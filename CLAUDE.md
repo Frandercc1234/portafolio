@@ -189,7 +189,7 @@ Componentes permitidos dentro del MDX (`src/components/mdx/`): `<Figure src alt 
 
 ### 6.3 Datos fijos
 
-- `src/data/experience.ts`: ASADA Gamalotal (práctica, jul 2025 a dic 2025), proyecto Municipalidad de Nicoya (2024 a 2025), educación (Ingeniería en Sistemas, Universidad Nacional, 2025), certificaciones (DataCamp: AI Engineer for Developers, Data Engineer, Data Analyst, Python Developer, SQL Associate; Scrum Fundamentals Certified; PM4R Professional del BID), idiomas (español nativo, inglés B1).
+- `src/data/experience.ts`: ASADA Gamalotal (práctica, jul 2025 a dic 2025), proyecto Municipalidad de Nicoya (2024 a 2025), educación (Ingeniería en Sistemas, Universidad Nacional, 2025), certificaciones (DataCamp: AI Engineer for Developers, Data Engineer, Data Analyst, Python Developer, SQL Associate; Scrum Fundamentals Certified; PM4R Professional del BID), idiomas (español nativo, inglés B2).
 - `src/data/stack.ts`: Frontend (React, Next.js, TypeScript, Tailwind), Backend (NestJS, Java, Spring Boot, Supabase, PostgreSQL, RabbitMQ, REST), Datos (Python, pandas, DuckDB, Streamlit, Plotly), Calidad (Playwright, Cypress, Vitest, GitHub Actions), Infra y observabilidad (Docker, Kubernetes, Helm, Grafana, OpenTelemetry). Todo lo que aparece en el stack tiene respaldo en algún proyecto del sitio (lo comprueba `content.test.ts`).
 - `src/lib/site.ts`: `SITE_URL` desde env, GitHub `https://github.com/Frandercc1234`, LinkedIn `https://www.linkedin.com/in/frander-centeno-6a1982323/`, WhatsApp `https://wa.me/50683183074`, correo público `centenofrander@gmail.com`.
 
@@ -256,7 +256,7 @@ Estado de error: slug inexistente → 404 del idioma.
 
 ### 9.4 Contenido base del caso `nicoya-zmt`
 
-No hay repo público. El caso se escribe con esto: sistema de información para el departamento de Zona Marítimo Terrestre de la Municipalidad de Nicoya, proyecto universitario de la Universidad Nacional (2024 a 2025). Portal ciudadano para trámites y citas en línea, y dashboard administrativo con el estado de las solicitudes en 3 categorías (pendiente, aprobada, rechazada). En producción en https://zmtmn-usuarios.municoya.go.cr. Datos dados por Frander: stack React, TypeScript, Next.js (también como backend) y MariaDB, no Supabase; rol full stack en un equipo de 4 estudiantes; ya tiene avisos por correo al ciudadano, pruebas y diseño para celular; en producción con ciudadanos reales, reemplazó un proceso presencial y en papel; citas en franjas fijas de media hora que la jefa del departamento administra y bloquea desde el dashboard. Sin métricas. Sin capturas de datos personales: solo pantallas sin datos o con datos de ejemplo.
+No hay repo público. El caso se escribe con esto: sistema de información para el departamento de Zona Marítimo Terrestre de la Municipalidad de Nicoya, proyecto universitario de la Universidad Nacional (2024 a 2025). Portal ciudadano para trámites y citas en línea, y dashboard administrativo con el estado de las solicitudes en 3 categorías (pendiente, aprobada, rechazada). En producción en https://zmtmn-usuarios.municoya.go.cr. Datos dados por Frander: stack React, TypeScript, Next.js en el frontend, NestJS en el backend y MariaDB, no Supabase; rol full stack en un equipo de 4 estudiantes; ya tiene avisos por correo al ciudadano, pruebas y diseño para celular; en producción con ciudadanos reales, reemplazó un proceso presencial y en papel; citas en franjas fijas de media hora que la jefa del departamento administra y bloquea desde el dashboard. Sin métricas. Sin capturas de datos personales: solo pantallas sin datos o con datos de ejemplo.
 
 ### 9.5 404
 
@@ -451,7 +451,7 @@ Antes de cada paso de diseño, cargar la skill que se indica. Después de cada p
 - **Supuesto:** Resend sin dominio solo envía al correo de la cuenta. Alcanza para un formulario que le llega a Frander.
 - **Supuesto:** la foto de Frander es opcional. Si no la da, el hero es solo tipográfico.
 - **Riesgo:** el demo de turismo-cr en Streamlit Community Cloud se duerme y tarda en despertar. En la tarjeta y en el caso se avisa "may take ~30 s to wake up".
-- **Riesgo:** inglés B1. Los textos en inglés se escriben simples y Frander los revisa antes del paso 14.
+- **Riesgo:** inglés B2. Los textos en inglés se escriben simples y Frander los revisa antes del paso 14.
 - **Riesgo:** el caso de Nicoya no tiene repo público ni métricas. Se apoya en el sistema en producción y en el rol.
 - **Riesgo:** Taste o Impeccable pueden proponer cambios que choquen con la maqueta aprobada. Manda la maqueta; los cambios grandes se consultan con Frander.
 

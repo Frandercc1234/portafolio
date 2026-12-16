@@ -42,6 +42,6 @@ export const certifications: Text = {
 };
 
 export const languages: Text = {
-  en: 'Spanish, native. English, B1.',
-  es: 'Español, nativo. Inglés, B1.',
+  en: 'Spanish, native. English, B2.',
+  es: 'Español, nativo. Inglés, B2.',
 };
