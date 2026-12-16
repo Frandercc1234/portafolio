@@ -11,7 +11,8 @@
       "projects": "Proyectos",
       "stack": "Stack",
       "experience": "Experiencia",
-      "contact": "Contacto"
+      "contact": "Contacto",
+      "qaLab": "QA Lab"
     },
     "downloadCv": "Descargar CV",
     "openMenu": "Menú",
@@ -21,8 +22,7 @@
     "mainNav": "Navegación principal",
     "footer": {
       "built": "Hecho con Next.js, desplegado en Vercel",
-      "rights": "Frander Centeno",
-      "qaLab": "QA Lab"
+      "rights": "Frander Centeno"
     },
     "external": "(se abre en una pestaña nueva)",
     "intro": {
@@ -88,6 +88,10 @@
         "case": "Caso de estudio",
         "demo": "Demo",
         "repo": "Repositorio"
+      },
+      "qa": {
+        "title": "Suite de QA para este portafolio",
+        "tagline": "Pruebas E2E y de API que corren contra este sitio en producción."
       }
     },
     "stack": {
@@ -184,7 +188,6 @@
     },
     "decisions": "Decisiones clave",
     "limits": "Límites",
-    "more": "Más",
-    "backCase": "Volver al caso qa-cypress"
+    "more": "Más"
   }
 }

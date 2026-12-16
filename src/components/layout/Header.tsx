@@ -13,14 +13,17 @@ const SECTIONS = ['about', 'projects', 'stack', 'experience', 'contact'] as cons
 export async function Header() {
   const t = await getTranslations('Layout');
   const locale = (await getLocale()) as 'en' | 'es';
-  const items = SECTIONS.map((id) => ({ id, href: `/${locale}#${id}`, label: t(`nav.${id}`) }));
+  const items = [
+    ...SECTIONS.map((id) => ({ id, href: `/${locale}#${id}`, label: t(`nav.${id}`) })),
+    { id: 'qa', href: `/${locale}/qa`, label: t('nav.qaLab') },
+  ];
 
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-paper/80 backdrop-blur-md">
       <div className="wrap flex min-h-14 items-center justify-between gap-1.5 sm:gap-4 md:min-h-[72px]">
         <Link
           href="/"
-          className="flex min-h-11 min-w-0 items-center font-serif text-lg leading-tight font-semibold md:text-[22px] lg:shrink-0 lg:whitespace-nowrap"
+          className="flex min-h-11 min-w-0 items-center font-serif text-lg leading-tight font-semibold md:text-[22px] lg:shrink-0 lg:text-lg xl:text-[22px] lg:whitespace-nowrap"
         >
           {t('name')}
         </Link>

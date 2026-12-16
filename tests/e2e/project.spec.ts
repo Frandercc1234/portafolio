@@ -9,7 +9,6 @@ const SLUGS = [
   'asada-gamalotal',
   'pipeline-bccr',
   'turismo-cr',
-  'qa-cypress',
 ];
 
 for (const locale of ['en', 'es'] as const) {

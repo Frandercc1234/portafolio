@@ -38,12 +38,21 @@ export function MainNav({ items, label }: { items: Item[]; label: string }) {
   }, [pathname, items]);
 
   return (
-    <nav aria-label={label} className="hidden items-center gap-3 lg:flex xl:gap-8">
+    <nav
+      aria-label={label}
+      className="hidden items-center gap-2 lg:flex lg:text-[15px] xl:gap-8 xl:text-[length:inherit]"
+    >
       {items.map((item) => (
         <a
           key={item.id}
           href={item.href}
-          aria-current={active === item.id ? 'true' : undefined}
+          aria-current={
+            item.id === 'qa' && pathname === '/qa'
+              ? 'page'
+              : active === item.id
+                ? 'true'
+                : undefined
+          }
           className="link-grow nav-link flex min-h-11 items-center font-medium whitespace-nowrap"
         >
           {item.label}

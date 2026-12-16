@@ -21,7 +21,7 @@ Portafolio web de Frander Centeno, desarrollador fullstack en Costa Rica.
 5. Formulario de contacto con Resend y Cloudflare Turnstile.
 6. SEO: metadatos, sitemap, robots, imágenes Open Graph generadas por página y datos estructurados `Person`.
 7. Movimiento y detalles pulidos: entradas, hover, focus y transiciones entre páginas, todo con `prefers-reduced-motion`.
-8. QA Lab (`/en/qa` y `/es/qa`), aprobado por Frander el 2026-12-16: la suite de Cypress que prueba este sitio, su plan, los 29 casos, los 5 bugs corregidos, las decisiones y los límites. Solo datos del repo `Frandercc1234/portafolio-qa-cypress`, con la fecha de la corrida. Se enlaza desde el footer y desde el caso `qa-cypress`; no va en el menú ni en la lista de casos.
+8. QA Lab (`/en/qa` y `/es/qa`), aprobado por Frander el 2026-12-16: la suite de Cypress que prueba este sitio, su plan, los 29 casos, los 5 bugs corregidos, las decisiones y los límites. Solo datos del repo `Frandercc1234/portafolio-qa-cypress`, con la fecha de la corrida. Va en el menú de arriba y en la fila de la suite de "Otros proyectos". No hay caso aparte: `/projects/qa-cypress` redirige a `/qa`.
 
 ### Casos de estudio iniciales
 
@@ -34,9 +34,8 @@ Portafolio web de Frander Centeno, desarrollador fullstack en Costa Rica.
 | `asada-gamalotal` | Sistema de inventario para una ASADA (práctica profesional), Next.js + Supabase | README del repo `Frandercc1234/asada-gamalotal-inventario` |
 | `pipeline-bccr` | Pipeline diario de indicadores económicos del BCCR con API pública y dashboard, Python + PostgreSQL + NestJS + Next.js. Sale de los destacados (`featured: false`) y va en "Other projects" / "Otros proyectos" | README y documentos del repo `Frandercc1234/pipeline-indicadores-cr`. Demo: https://pipeline-indicadores-cr.vercel.app |
 | `nicoya-zmt` | Sistema de la Zona Marítimo Terrestre, Municipalidad de Nicoya (proyecto universitario) | Texto de la sección 9.4. En producción: https://zmtmn-usuarios.municoya.go.cr |
-| `qa-cypress` | Suite de QA con Cypress y TypeScript que prueba este portafolio en producción (125 pruebas, 29 casos, CI diario). Encontró 5 bugs reales de responsive. Contexto `personal`, 2026, `featured: false`, `order: 8` | README y `docs/plan-de-pruebas.md` del repo `Frandercc1234/portafolio-qa-cypress`. Sin demo |
 
-`pipeline-bccr`, `turismo-cr` y `qa-cypress` tienen caso propio, no entran a los destacados y van en la lista "Other projects" / "Otros proyectos" (03) del inicio. `risk-calculator` salió del portafolio.
+`pipeline-bccr` y `turismo-cr` tienen caso propio, no entran a los destacados y van en la lista "Other projects" / "Otros proyectos" (03) del inicio, junto con la fila de la suite de QA, que lleva a `/qa`. `risk-calculator` salió del portafolio.
 
 ### Fuera de alcance
 
@@ -240,7 +239,7 @@ Todas las páginas son estáticas (`dynamic = 'error'` en páginas de contenido)
 1. **Hero:** nombre, rol que rota cada ~2.6 s (Full Stack Developer, QA Automation, Back-End Developer, Data Analyst, cada uno con sus herramientas en acento), una línea de valor (web apps y dashboards de datos para pymes e instituciones públicas) y tres botones con icono: WhatsApp (principal), LinkedIn y GitHub. Ubicación, estado y la cinta de tecnologías. Sin "Download CV" ni "Contact": el CV va en el header y al final de la página.
 2. **Sobre mí (01)**, justo después del hero: 3 o 4 oraciones en primera persona (planifica, prueba en móvil, entrega probado, qué busca) y debajo, a todo el ancho, "Now" (graduación, en qué anda y ubicación UTC-6), "Looking for" y "Before". Las secciones llevan índice: About (01), Selected work (02), Other projects (03), Stack (04), Experience (05), Contact (06).
 3. **Casos destacados:** los proyectos con `featured: true` en orden, en filas con la misma estructura (portada, título, `tagline` y la etiqueta "TIPO · 2 tecnologías · contexto" en una línea; el rol solo va en el caso). Desde 1024: portada en las columnas 1 a 7 y texto en 8 a 12. Orden: `comprobante-cr` (en grande), `purareserva`, `payments-service`, `nicoya-zmt`, `asada-gamalotal`. Toda la fila enlaza al caso.
-4. **Other projects / Otros proyectos (03):** lista compacta sin imagen con `pipeline-bccr`, `turismo-cr` y `qa-cypress`: caso y repo, y demo si existe.
+4. **Other projects / Otros proyectos (03):** lista compacta sin imagen con `pipeline-bccr` y `turismo-cr` (caso y repo, y demo si existe) y la suite de QA (QA Lab y repo).
 5. **Stack:** los 5 grupos de `stack.ts`, cada tecnología en un recuadro con su icono de `simple-icons` delante (un solo color, acento en hover; REST con un SVG propio).
 6. **Experiencia y educación:** línea de tiempo simple con `experience.ts`.
 7. **Contacto:** formulario (nombre, correo, mensaje, Turnstile) y al costado correo, LinkedIn y GitHub.
@@ -429,7 +428,7 @@ Antes de cada paso de diseño, cargar la skill que se indica. Después de cada p
 
 **Playwright (`tests/e2e/`, proyectos `mobile` y `desktop`)**
 - `home.spec.ts`: `/` redirige a `/en` (con `Accept-Language: en`) y a `/es` (con `es`); el hero muestra nombre y botón de CV; los casos destacados enlazan a su página; sin scroll horizontal (`scrollWidth <= innerWidth`).
-- `qa-lab.spec.ts`: `/qa` carga en los dos idiomas con sus cifras, 29 filas, 5 bugs y el bloque de límites; las imágenes y el diagrama cargan y las barras dan sus valores; llegan los enlaces del footer y del caso `qa-cypress`; el selector conserva `/qa`; sin scroll horizontal de 320 a 1440; axe; 404 bajo `/qa`.
+- `qa-lab.spec.ts`: `/qa` carga en los dos idiomas con sus cifras, 29 filas, 5 bugs y el bloque de límites; las imágenes y el diagrama cargan y las barras dan sus valores; llegan el enlace del menú y la redirección del caso viejo `qa-cypress`; el selector conserva `/qa`; sin scroll horizontal de 320 a 1440; axe; 404 bajo `/qa`.
 - `locale.spec.ts`: el selector cambia de `/en/projects/purareserva` a `/es/projects/purareserva`.
 - `project.spec.ts`: cada caso carga en los dos idiomas con `h1`; "Next project" enlaza al siguiente; slug falso da 404.
 - `contact.spec.ts`: errores por campo con el formulario vacío; envío válido con claves de prueba muestra el mensaje de éxito.

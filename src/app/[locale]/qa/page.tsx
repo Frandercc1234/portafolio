@@ -172,10 +172,6 @@ function QaLab({ locale }: { locale: Locale }) {
         aria-label={t('more')}
         className="sec-last mt-24 flex flex-col border-t border-line pt-8"
       >
-        <Link href="/projects/qa-cypress" className={backLink}>
-          <span aria-hidden="true">←&nbsp;</span>
-          {t('backCase')}
-        </Link>
         <Link href="/" className={backLink}>
           <span aria-hidden="true">←&nbsp;</span>
           {project('back')}

@@ -13,7 +13,6 @@ const SLUGS = [
   'pipeline-bccr',
   'asada-gamalotal',
   'turismo-cr',
-  'qa-cypress',
 ];
 
 const HEADINGS: Record<Locale, string[]> = {
@@ -146,13 +145,14 @@ describe('inicio', () => {
       'nicoya-zmt',
       'asada-gamalotal',
     ]);
-    expect(slugs(false)).toEqual(['pipeline-bccr', 'turismo-cr', 'qa-cypress']);
+    expect(slugs(false)).toEqual(['pipeline-bccr', 'turismo-cr']);
   });
 
   it('cada tecnología del stack tiene respaldo en el stack de algún proyecto', () => {
     // "REST" no es una tecnología de ningún frontmatter: la respaldan las API HTTP de estos casos.
     const apis = ['payments-service', 'pipeline-bccr'];
-    const used = projects.flatMap((p) => p.stack);
+    // Cypress lo respalda QA Lab (/qa), que no tiene MDX.
+    const used = [...projects.flatMap((p) => p.stack), 'Cypress'];
     for (const item of stackGroups.flatMap((g) => g.items.map((i) => i.name))) {
       if (item === 'REST') {
         expect(projects.map((p) => p.slug)).toEqual(expect.arrayContaining(apis));
