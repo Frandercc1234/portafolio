@@ -198,7 +198,6 @@ for (const locale of ['en', 'es'] as const) {
       for (const [i, slug, repo] of [
         [0, 'pipeline-bccr', 'pipeline-indicadores-cr'],
         [1, 'turismo-cr', 'turismo-cr'],
-        [2, 'qa-cypress', 'portafolio-qa-cypress'],
       ] as const) {
         await expect(
           items.nth(i).getByRole('link', { name: TEXT[locale].caseLink }),
@@ -210,6 +209,15 @@ for (const locale of ['en', 'es'] as const) {
       }
       await expect(items.nth(0).getByRole('link', { name: /^Demo/ })).toHaveCount(1);
       await expect(items.nth(1).getByRole('link', { name: /^Demo/ })).toHaveCount(1);
+      // La suite de QA no tiene caso: su fila lleva a QA Lab.
+      await expect(items.nth(2).getByRole('link', { name: 'QA Lab' })).toHaveAttribute(
+        'href',
+        `/${locale}/qa`,
+      );
+      await expect(items.nth(2).getByRole('link', { name: TEXT[locale].repo })).toHaveAttribute(
+        'href',
+        'https://github.com/Frandercc1234/portafolio-qa-cypress',
+      );
       await expect(items.nth(2).getByRole('link', { name: /^Demo/ })).toHaveCount(0);
     });
 

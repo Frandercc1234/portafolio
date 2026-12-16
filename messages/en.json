@@ -11,7 +11,8 @@
       "projects": "Projects",
       "stack": "Stack",
       "experience": "Experience",
-      "contact": "Contact"
+      "contact": "Contact",
+      "qaLab": "QA Lab"
     },
     "downloadCv": "Download CV",
     "openMenu": "Menu",
@@ -21,8 +22,7 @@
     "mainNav": "Main navigation",
     "footer": {
       "built": "Built with Next.js, deployed on Vercel",
-      "rights": "Frander Centeno",
-      "qaLab": "QA Lab"
+      "rights": "Frander Centeno"
     },
     "external": "(opens in a new tab)",
     "intro": {
@@ -88,6 +88,10 @@
         "case": "Case study",
         "demo": "Demo",
         "repo": "Repository"
+      },
+      "qa": {
+        "title": "QA suite for this portfolio",
+        "tagline": "E2E and API tests that run against this live site."
       }
     },
     "stack": {
@@ -184,7 +188,6 @@
     },
     "decisions": "Key decisions",
     "limits": "Limits",
-    "more": "More",
-    "backCase": "Back to the qa-cypress case"
+    "more": "More"
   }
 }

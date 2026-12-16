@@ -186,8 +186,8 @@ Todas pasan AA para texto normal (4.5:1). `line` (1.24:1) es solo decorativo. `c
 
 1. **Hero:** a la izquierda nombre (Display), rol (Título, ink-soft), línea de valor y dos botones. A la derecha, desde 1024, tres datos apilados con filete ink arriba: Now, Looking for y Before (en español: Ahora, Busco y Antes). La ubicación va en "Now". Debajo de 1024 los datos van bajo los botones.
 2. **Selected work:** cinco filas con la misma estructura, en este orden: `comprobante-cr`, `purareserva`, `payments-service`, `nicoya-zmt` y `asada-gamalotal`. Cada una: portada, título, una línea (`tagline`) y la etiqueta "TIPO · 2 tecnologías · contexto", en una sola línea a 375, 768, 1024 y 1440 (con el espaciado de letras en 0.02em a 375 y 0.04em desde 768). El tipo es Web, Back-end o Data. El rol queda solo en la página del caso. No hay grupos. A 768 la fila va apilada: al lado, la etiqueta no cabía en una línea.
-3. **More projects / Más proyectos:** lista compacta sin imagen con `pipeline-bccr`, `turismo-cr` y `qa-cypress`: nombre, una línea, etiqueta y enlaces. Reemplaza a "Other projects". `risk-calculator` sale del portafolio.
-4. "Next project" sigue el mismo orden: las cinco filas, después `pipeline-bccr`, `turismo-cr`, `qa-cypress` y de vuelta a `comprobante-cr`.
+3. **More projects / Más proyectos:** lista compacta sin imagen con `pipeline-bccr`, `turismo-cr` y la suite de QA (enlaza a `/qa`, no tiene caso): nombre, una línea, etiqueta y enlaces. Reemplaza a "Other projects". `risk-calculator` sale del portafolio.
+4. "Next project" sigue el mismo orden: las cinco filas, después `pipeline-bccr`, `turismo-cr` y de vuelta a `comprobante-cr`.
 5. Stack, experiencia, sobre mí y contacto usan el reparto de columnas de 10.1.
 
 ### 10.6 Portadas
@@ -258,7 +258,7 @@ Todo pasa AA para texto normal; de hecho todo supera 7:1 (AAA). `line` (1.30:1) 
 ### 11.2 Piezas nuevas
 
 1. **Intro "FC".** Pantalla negra (`#050506`) con las letras F (ink) y C (acento) que suben, una línea de acento que se dibuja y debajo los roles que rotan (Full Stack Developer, QA Automation, Data Analyst). Dura unos 3 s y sale hacia arriba. Una vez por sesión (`sessionStorage`). No bloquea la navegación: no recibe clics (`pointer-events: none`), la página carga e hidrata debajo, y cualquier tecla, clic o rueda la cierra. Con `prefers-reduced-motion: reduce` no se muestra. Sin JavaScript tampoco.
-2. **Header fijo** (sticky, fondo paper al 80 % con desenfoque): nombre, menú About me, Projects, Stack, Experience y Contact con la sección activa subrayada en acento (scroll-spy), selector EN/ES y "Download CV". Debajo de 1024 el menú pasa a un panel desplegable.
+2. **Header fijo** (sticky, fondo paper al 80 % con desenfoque): nombre, menú About me, Projects, Stack, Experience, Contact y QA Lab (página aparte) con la sección activa subrayada en acento (scroll-spy), selector EN/ES y "Download CV". Debajo de 1024 el menú pasa a un panel desplegable.
 3. **Hero:** monograma "FC" calado detrás (solo contorno en `line`), retícula de puntos de acento que se desvanece, nombre, rol que rota cada 2.6 s (Full Stack Developer, QA Automation, Back-End Developer, Data Analyst) con sus herramientas en acento, línea de valor y tres botones con icono: WhatsApp (principal), LinkedIn y GitHub. Debajo, ubicación y estado con punto de acento, y la **cinta de tecnologías** (marquee) con filetes arriba y abajo. El CV no va en el hero: va en el header y al final de la página.
 4. **About me (01)** justo después del hero: título a la izquierda, párrafo en serif a la derecha y, debajo a todo el ancho, Now / Looking for / Before en tres columnas desde 1024.
 5. **Índices** `(01)` a `(06)` en acento sobre cada h2: About (01), Selected work (02), Other projects (03), Stack (04), Experience (05), Contact (06).
@@ -311,7 +311,7 @@ El caso usa el mismo tema oscuro y el mismo header. Las portadas de 10.6 estaban
 
 ### 11.10 QA Lab (`/qa`, aprobado por Frander: 2026-12-16)
 
-Página de ingeniería sobre la suite de Cypress. No agrega colores, tipos, componentes de movimiento ni entradas de menú.
+Página de ingeniería sobre la suite de Cypress. No agrega colores, tipos, componentes de movimiento. Tiene entrada en el menú de arriba (2026-12-16).
 
 - **Encabezado:** como el de un caso (h1, frase en 20 a 24 px), la fecha de la última corrida con el punto de acento y dos botones: repositorio (principal) y plan de pruebas.
 - **Cifras:** el bloque de métricas del caso (125, 29, 5) a todo el ancho y debajo dos barras, lado a lado desde 1024: las 125 pruebas apiladas (API, móvil, escritorio) y los 29 casos como segmentos por tipo. Solo tokens (acento, ink, ink-soft y contorno de acento) y cada valor escrito en la leyenda. Los conteos por tipo salen de los datos (`src/lib/qa.ts`).
@@ -321,4 +321,4 @@ Página de ingeniería sobre la suite de Cypress. No agrega colores, tipos, comp
 - **Matriz:** un `<details>` por tipo con su conteo en el encabezado; el primero abierto. Dentro, tabla real de ID y caso. Sin scroll horizontal. El estado no se repite por fila: la corrida va una vez, arriba. Solo CP-10 lleva nota.
 - **Bugs:** lista ordenada con filete entre entradas: título, dónde, severidad, causa (solo si está escrita), enlaces al PR y a donde quedó registrado, y el par antes y después al ancho medido (`public/qa/`, recortes de `design/pr-desbordes/`), lado a lado desde 768.
 - **Límites:** bloque con filete de acento a la izquierda.
-- **Salida:** enlaces al caso `qa-cypress` y al inicio. La página se enlaza desde el footer y desde el caso.
+- **Salida:** enlace al inicio. La página se enlaza desde el menú y desde la fila de la suite en "Más proyectos".

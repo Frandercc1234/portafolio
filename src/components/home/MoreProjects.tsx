@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { ExternalLink } from '@/components/ui/ExternalLink';
 import { Link } from '@/i18n/routing';
+import { QA_REPO } from '@/data/qa-lab';
 import type { ProjectMeta } from '@/lib/content';
 import { Section } from './Section';
 
@@ -11,8 +12,6 @@ export function MoreProjects({ projects }: { projects: ProjectMeta[] }) {
   const t = useTranslations('Home.featured');
   const p = useTranslations('Project');
   const rest = projects.filter((p) => !p.featured);
-  if (rest.length === 0) return null;
-
   return (
     <Section id="other" index={3} title={t('more')}>
       <ul aria-labelledby="other-title">
@@ -46,6 +45,24 @@ export function MoreProjects({ projects }: { projects: ProjectMeta[] }) {
             </div>
           </li>
         ))}
+        {/* La suite de QA no es un caso: su página es QA Lab. */}
+        <li
+          data-sr="up"
+          className="flex flex-col gap-3 border-t border-line py-6 md:flex-row md:items-center md:justify-between md:gap-8"
+        >
+          <div>
+            <h3 className="text-[28px] leading-tight">{t('qa.title')}</h3>
+            <p className="mt-1 text-ink-soft">{t('qa.tagline')}</p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-x-6">
+            <Link href="/qa" className={linkClass}>
+              QA Lab
+            </Link>
+            <ExternalLink href={QA_REPO} className={linkClass}>
+              {t('links.repo')}
+            </ExternalLink>
+          </div>
+        </li>
       </ul>
     </Section>
   );

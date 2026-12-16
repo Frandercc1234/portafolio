@@ -31,6 +31,12 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   // Sin el indicador de Next en desarrollo, para que no aparezca en las capturas de Playwright.
   devIndicators: false,
+  async redirects() {
+    // El caso de la suite de QA se fusionó con QA Lab; los enlaces viejos siguen llegando.
+    return [
+      { source: '/:locale(en|es)/projects/qa-cypress', destination: '/:locale/qa', permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },

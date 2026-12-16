@@ -14,7 +14,7 @@ test('el menú abre, lleva a las anclas y cierra con Escape', async ({ page }, t
   }).toPass({ timeout: 20_000 });
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
 
-  // Los cinco enlaces llevan a su ancla y el menú se cierra.
+  // Los cinco enlaces a secciones llevan a su ancla y el menú se cierra.
   for (const [name, id] of [
     ['About me', 'about'],
     ['Projects', 'projects'],
@@ -29,6 +29,8 @@ test('el menú abre, lleva a las anclas y cierra con Escape', async ({ page }, t
     await toggle.click();
     await expect(panel).toBeVisible();
   }
+
+  await expect(panel.getByRole('link', { name: 'QA Lab' })).toHaveAttribute('href', '/en/qa');
 
   await page.keyboard.press('Escape');
   await expect(panel).toHaveCount(0);

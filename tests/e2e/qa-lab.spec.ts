@@ -26,22 +26,36 @@ for (const locale of LOCALES) {
     await expect(limits.locator('li')).toHaveCount(6);
   });
 
-  test(`el enlace del footer llega al QA Lab (${locale})`, async ({ page }) => {
+  test(`el menú de arriba llega al QA Lab (${locale})`, async ({ page }) => {
     await page.goto(`/${locale}`);
-    const link = page.locator('footer').getByRole('link', { name: 'QA Lab' });
-    const box = await link.boundingBox();
-    expect(box?.height).toBeGreaterThanOrEqual(44);
-    expect(box?.width).toBeGreaterThanOrEqual(44);
+    const toggle = page.locator('button[aria-controls="mobile-menu"]');
+    if (await toggle.isVisible()) await toggle.click();
+    const link = page.locator('header').getByRole('link', { name: 'QA Lab' });
     await link.click();
+    await expect(page).toHaveURL(new RegExp(`/${locale}/qa$`));
+    await expect(page.locator('h1')).toHaveText('QA Lab');
+    await expect(page.locator('footer').getByRole('link', { name: 'QA Lab' })).toHaveCount(0);
+  });
+
+  test(`el caso viejo qa-cypress redirige al QA Lab (${locale})`, async ({ page }) => {
+    await page.goto(`/${locale}/projects/qa-cypress`);
     await expect(page).toHaveURL(new RegExp(`/${locale}/qa$`));
     await expect(page.locator('h1')).toHaveText('QA Lab');
   });
 
-  test(`el enlace del caso qa-cypress llega al QA Lab (${locale})`, async ({ page }) => {
-    await page.goto(`/${locale}/projects/qa-cypress`);
-    await page.locator('article').getByRole('link', { name: 'QA Lab' }).click();
-    await expect(page).toHaveURL(new RegExp(`/${locale}/qa$`));
-    await expect(page.locator('h1')).toHaveText('QA Lab');
+  test(`el menú completo entra en una línea a 1024 (${locale})`, async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await page.goto(`/${locale}/qa`);
+    const header = page.getByRole('banner');
+    await expect(header.getByRole('link', { name: 'QA Lab' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    expect((await header.boundingBox())?.height).toBeLessThanOrEqual(74);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
   });
 
   test(`axe: sin violaciones serias ni críticas en /${locale}/qa`, async ({ page }) => {
