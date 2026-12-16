@@ -14,9 +14,23 @@ export default defineConfig({
   projects: [
     {
       name: 'mobile',
+      testIgnore: 'barras.spec.ts',
       use: { browserName: 'chromium', viewport: { width: 375, height: 812 }, hasTouch: true },
     },
-    { name: 'desktop', use: { browserName: 'chromium', viewport: { width: 1440, height: 900 } } },
+    {
+      name: 'desktop',
+      testIgnore: 'barras.spec.ts',
+      use: { browserName: 'chromium', viewport: { width: 1440, height: 900 } },
+    },
+    // Barras de scroll clásicas, como en Windows y Linux (headless las esconde por defecto).
+    {
+      name: 'barras-clasicas',
+      testMatch: 'barras.spec.ts',
+      use: {
+        browserName: 'chromium',
+        launchOptions: { ignoreDefaultArgs: ['--hide-scrollbars'] },
+      },
+    },
   ],
   // Build de producción + next start: lo mismo que se despliega. CONTACT_DRY_RUN=1 evita que el
   // formulario envíe correos (valida y verifica Turnstile, pero no llama a Resend), y las claves

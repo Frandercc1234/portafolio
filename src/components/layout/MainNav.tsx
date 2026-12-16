@@ -38,7 +38,7 @@ export function MainNav({ items, label }: { items: Item[]; label: string }) {
   }, [pathname, items]);
 
   return (
-    <nav aria-label={label} className="hidden items-center gap-6 lg:flex xl:gap-8">
+    <nav aria-label={label} className="hidden items-center gap-3 lg:flex xl:gap-8">
       {items.map((item) => (
         <a
           key={item.id}

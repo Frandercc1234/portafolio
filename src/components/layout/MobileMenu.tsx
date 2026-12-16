@@ -43,7 +43,7 @@ export function MobileMenu({ items, openLabel, closeLabel, cvHref, cvLabel }: Pr
           setUsed(true);
           setOpen((v) => !v);
         }}
-        className={buttonClass('secondary', 'btn-plain px-3.5')}
+        className={buttonClass('secondary', 'btn-plain px-2 sm:px-3.5')}
       >
         {open ? closeLabel : openLabel}
       </button>
