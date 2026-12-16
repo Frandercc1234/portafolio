@@ -63,45 +63,51 @@ function QaLab({ locale }: { locale: Locale }) {
 
   return (
     <div className="wrap vt-fallback overflow-x-clip">
-      <header className="pt-12">
-        <h1 className="reveal text-[44px] leading-[1.05] tracking-[-0.025em] md:text-7xl">
-          {t('title')}
-        </h1>
-        <p className="reveal reveal-1 mt-5 max-w-[36ch] text-xl leading-[1.4] md:text-2xl">
-          {SUMMARY[locale]}
-        </p>
-        <p className="reveal reveal-2 mt-6 flex items-center gap-3 text-[15px] text-ink-soft">
-          <span aria-hidden="true" className="status-dot shrink-0" />
-          {t('lastRun', { date: LAST_RUN.date })}
-        </p>
-        <div className="reveal reveal-3 mt-8 flex flex-col gap-4 md:flex-row">
-          {[
-            { href: QA_REPO, label: project('repo'), variant: 'primary' as const },
-            { href: QA_PLAN_URL, label: t('plan'), variant: 'secondary' as const },
-          ].map((button) => (
-            <ButtonLink
-              key={button.href}
-              href={button.href}
-              variant={button.variant}
-              {...external}
-              className="w-full md:w-auto"
-            >
-              {button.label}
-              <span className="sr-only"> {layout('external')}</span>
-              <ArrowIcon />
-            </ButtonLink>
-          ))}
-        </div>
-      </header>
+      {/* Desde 1024, la presentación a la izquierda y las cifras con sus barras a la derecha, para
+          que se vean sin bajar. */}
+      <div className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-12 lg:pt-10">
+        <header className="pt-12 lg:pt-0">
+          <h1 className="reveal text-[44px] leading-[1.05] tracking-[-0.025em] md:text-7xl">
+            {t('title')}
+          </h1>
+          <p className="reveal reveal-1 mt-5 max-w-[36ch] text-xl leading-[1.4] md:text-2xl">
+            {SUMMARY[locale]}
+          </p>
+          <p className="reveal reveal-2 mt-6 flex items-center gap-3 text-[15px] text-ink-soft">
+            <span aria-hidden="true" className="status-dot shrink-0" />
+            {t('lastRun', { date: LAST_RUN.date })}
+          </p>
+          <div className="reveal reveal-3 mt-8 flex flex-col gap-4 md:flex-row md:flex-wrap">
+            {[
+              { href: QA_REPO, label: project('repo'), variant: 'primary' as const },
+              { href: QA_PLAN_URL, label: t('plan'), variant: 'secondary' as const },
+            ].map((button) => (
+              <ButtonLink
+                key={button.href}
+                href={button.href}
+                variant={button.variant}
+                {...external}
+                className="w-full whitespace-nowrap md:w-auto"
+              >
+                {button.label}
+                <span className="sr-only"> {layout('external')}</span>
+                <ArrowIcon />
+              </ButtonLink>
+            ))}
+          </div>
+        </header>
 
-      <Results
-        metrics={[
-          { value: String(LAST_RUN.total), label: t('metrics.tests') },
-          { value: String(TEST_CASES.length), label: t('metrics.cases') },
-          { value: String(BUGS.length), label: t('metrics.bugs') },
-        ]}
-      />
-      <Bars />
+        <div className="min-w-0 lg:[&>ul]:mt-0">
+          <Results
+            metrics={[
+              { value: String(LAST_RUN.total), label: t('metrics.tests') },
+              { value: String(TEST_CASES.length), label: t('metrics.cases') },
+              { value: String(BUGS.length), label: t('metrics.bugs') },
+            ]}
+          />
+          <Bars />
+        </div>
+      </div>
       <Pipeline locale={locale} />
 
       <article>

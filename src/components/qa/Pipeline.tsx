@@ -5,7 +5,7 @@ import type { Locale } from '@/lib/content';
 export function Pipeline({ locale }: { locale: Locale }) {
   const t = useTranslations('QaLab');
   return (
-    <figure data-sr="up" data-pipeline className="mt-12 md:mt-16">
+    <figure data-sr="up" data-pipeline className="mt-12 lg:mt-10">
       <picture>
         <source
           media="(max-width: 1023px)"
