@@ -34,7 +34,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     // El caso de la suite de QA se fusionó con QA Lab; los enlaces viejos siguen llegando.
     return [
-      { source: '/:locale(en|es)/projects/qa-cypress', destination: '/:locale/qa', permanent: true },
+      {
+        source: '/:locale(en|es)/projects/qa-cypress',
+        destination: '/:locale/qa',
+        permanent: true,
+      },
     ];
   },
   async headers() {
