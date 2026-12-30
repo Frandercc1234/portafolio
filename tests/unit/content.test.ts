@@ -7,6 +7,7 @@ import { projectSchema, getProjects, LOCALES, type Locale } from '@/lib/content'
 
 const SLUGS = [
   'comprobante-cr',
+  'purareserva-mobile',
   'purareserva',
   'payments-service',
   'nicoya-zmt',
@@ -42,7 +43,7 @@ describe.each(LOCALES)('proyectos (%s)', (locale) => {
     }
   });
 
-  it('tiene los 7 casos de estudio', () => {
+  it('tiene los 8 casos de estudio', () => {
     expect(
       files(locale)
         .map((f) => f.file.replace(/\.mdx$/, ''))
@@ -140,6 +141,7 @@ describe('inicio', () => {
       projects.filter((p) => p.featured === featured).map((p) => p.slug);
     expect(slugs(true)).toEqual([
       'comprobante-cr',
+      'purareserva-mobile',
       'purareserva',
       'payments-service',
       'nicoya-zmt',
@@ -167,7 +169,7 @@ describe('inicio', () => {
 
   it('cada tecnología del stack tiene su icono en public/icons/stack/', () => {
     for (const { name, icon } of stackGroups.flatMap((g) => g.items)) {
-      if (icon === 'rest') continue; // SVG propio, en línea.
+      if (icon === 'rest' || icon === 'maestro') continue; // SVG propios, en línea.
       const file = path.join(process.cwd(), 'public', 'icons', 'stack', `${icon}.svg`);
       expect(fs.existsSync(file), `falta el icono de ${name}: ${icon}.svg`).toBe(true);
     }

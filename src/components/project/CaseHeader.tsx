@@ -18,6 +18,11 @@ export function CaseHeader({ meta }: { meta: ProjectMeta }) {
     [t('stack'), <TagLine key="stack" items={meta.stack} />],
   ];
 
+  // Botones secundarios: repositorio y, si el proyecto los tiene, video y APK.
+  const secondary = (['repo', 'video', 'apk'] as const).flatMap((key) =>
+    meta.links[key] ? [{ key, href: meta.links[key] }] : [],
+  );
+
   return (
     <header className="pt-6">
       <h1 className="reveal text-[44px] leading-[1.05] tracking-[-0.025em] md:text-7xl">
@@ -34,8 +39,8 @@ export function CaseHeader({ meta }: { meta: ProjectMeta }) {
           </div>
         ))}
       </dl>
-      {(meta.links.demo || meta.links.repo) && (
-        <div className="reveal reveal-3 mt-8 flex flex-col gap-4 md:flex-row">
+      {(meta.links.demo || secondary.length > 0) && (
+        <div className="reveal reveal-3 mt-8 flex flex-col gap-4 md:flex-row md:flex-wrap">
           {meta.links.demo && (
             <ButtonLink href={meta.links.demo} {...external} className="w-full md:w-auto">
               {t('demo')}
@@ -43,18 +48,19 @@ export function CaseHeader({ meta }: { meta: ProjectMeta }) {
               <ArrowIcon />
             </ButtonLink>
           )}
-          {meta.links.repo && (
+          {secondary.map(({ key, href }) => (
             <ButtonLink
-              href={meta.links.repo}
+              key={key}
+              href={href}
               variant="secondary"
               {...external}
               className="w-full md:w-auto"
             >
-              {t('repo')}
+              {t(key)}
               <span className="sr-only"> {layout('external')}</span>
               <ArrowIcon />
             </ButtonLink>
-          )}
+          ))}
         </div>
       )}
       {meta.demoSleeps && <p className="mt-3 text-ink-soft">{t('wakeUp')}</p>}

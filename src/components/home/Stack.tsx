@@ -1,8 +1,15 @@
 import { useLocale, useTranslations } from 'next-intl';
-import { RestIcon } from '@/components/ui/Icons';
+import { MaestroIcon, RestIcon } from '@/components/ui/Icons';
 import { stackGroups } from '@/data/stack';
 import type { Locale } from '@/lib/content';
 import { Section } from './Section';
+
+/** Icono del recuadro: máscara de simple-icons, o un SVG propio donde no hay. */
+function TileIcon({ icon }: { icon: string }) {
+  if (icon === 'rest') return <RestIcon className="tile-rest" />;
+  if (icon === 'maestro') return <MaestroIcon className="tile-rest" />;
+  return <i aria-hidden="true" className={`tile-icon si-${icon}`} />;
+}
 
 /**
  * Stack (04): cinco grupos con un recuadro por tecnología y su icono delante. Los iconos son los
@@ -33,11 +40,7 @@ export function Stack() {
                   // "OpenTelemetry" no cabe en media columna: en infra ocupa la fila entera.
                   className={`tile${name === 'OpenTelemetry' ? ' col-span-2 lg:col-span-1' : ''}`}
                 >
-                  {icon === 'rest' ? (
-                    <RestIcon className="tile-rest" />
-                  ) : (
-                    <i aria-hidden="true" className={`tile-icon si-${icon}`} />
-                  )}
+                  <TileIcon icon={icon} />
                   <span className="min-w-0">{name}</span>
                 </li>
               ))}

@@ -1,0 +1,94 @@
+---
+slug: purareserva-mobile
+title: PuraReserva Mobile
+summary: App móvil con Expo y React Native para reservar tours en Guanacaste, sobre el mismo backend de Supabase que PuraReserva.
+tagline: 'Tours en Guanacaste desde el teléfono: reservas, depósito y agenda del operador.'
+type: mobile
+role: Desarrollador móvil, construido con Claude Code
+context: personal
+year: 2026
+stack:
+  - React Native
+  - Expo
+  - TypeScript
+  - NativeWind
+  - TanStack Query
+  - Supabase
+  - Stripe
+  - Jest
+  - Maestro
+  - GitHub Actions
+cardStack:
+  - React Native
+  - Expo
+metrics:
+  - value: '7'
+    label: flujos E2E con Maestro
+  - value: '640'
+    label: pruebas con Jest
+  - value: '5'
+    label: jobs, de la etiqueta al APK firmado
+links:
+  demo: https://purareserva-movil.vercel.app
+  repo: https://github.com/Frandercc1234/purareserva-mobile
+  video: https://youtu.be/B4Rn2YGP6J8
+  apk: https://github.com/Frandercc1234/purareserva-mobile/releases/latest
+cover: /projects/purareserva-mobile/portada-v1.webp
+coverAlt: 'Tres pantallas de la app: la lista de tours, el detalle de un tour de canopy y la agenda del operador'
+coverMobile:
+  src: /projects/purareserva-mobile/portada-vertical-v1.webp
+  width: 732
+  height: 1549
+featured: true
+order: 2
+---
+
+## Problema
+
+PuraReserva ya está en producción como sitio web para reservar tours en Guanacaste. La app lleva eso al teléfono: buscar un tour, ver las salidas con cupo, reservar y pagar el depósito. El dueño de una operadora entra con su cuenta y ve su agenda en solo lectura.
+
+Es un proyecto personal de portafolio. Los pagos funcionan solo en modo de prueba de Stripe y los tours y operadoras son de ejemplo.
+
+## Mi rol
+
+Lo construí con Claude Code. Yo definí el alcance y las reglas, aprobé el diseño y los textos, revisé cada PR y probé la app en mi iPhone.
+
+## Qué construí
+
+Una app para iPhone y Android, hecha con Expo y React Native. Es el segundo cliente de [PuraReserva](/es/projects/purareserva) y usa su mismo backend.
+
+- Explorar tours, ver salidas con cupo, reservar y pagar en Stripe Checkout.
+- Modo sin conexión: los tours y las reservas guardadas se ven sin red, y cancelar queda deshabilitado mientras no haya red.
+- Agenda del operador, en solo lectura.
+- Notificaciones locales, deep links y un asistente de IA que usa el mismo endpoint de la web.
+- Accesibilidad: roles y etiquetas, objetivos táctiles de 44 px, texto dinámico y "Reducir movimiento". VoiceOver lo probé a mano en un iPhone.
+- Pruebas: Jest, políticas RLS contra un Supabase local y Maestro en un emulador de Android en GitHub Actions.
+
+## Decisiones clave
+
+### Leer directo de Supabase y escribir por /api/movil
+
+Las políticas RLS cubren las lecturas públicas. Crear y cancelar reservas necesita la service role y Stripe, que solo viven en el servidor; pasa por tres rutas nuevas en la web, sin cambiar su comportamiento. Descarté escribir desde la app, porque habría puesto esas llaves en el teléfono.
+
+### Notificaciones locales
+
+El recordatorio lo programa el teléfono: es gratis y funciona en Expo Go. Descarté el push remoto, que Expo Go no soporta desde el SDK 53 y en iPhone requiere la membresía paga de Apple.
+
+### Firmar el APK en un job aparte
+
+El APK se compila sin ningún secreto. Otro job, sin `npm ci` ni Gradle, comprueba el SHA-256, firma y verifica, así que el código de terceros nunca ve el keystore. Descarté compilar y firmar en el mismo job.
+
+## Resultados
+
+Hay una versión web de demostración y un APK firmado en GitHub Releases. Antes de publicarse, el APK se prueba en un emulador contra producción. `npm test` corre 640 pruebas en 53 suites y Maestro cubre 7 flujos.
+
+### Límites
+
+- No está en Google Play ni en el App Store.
+- Maestro corre solo en Android.
+- TalkBack está sin probar.
+- Stripe está en modo de prueba.
+
+## Qué haría después
+
+Probar TalkBack en un teléfono Android y correr Maestro también en iOS.

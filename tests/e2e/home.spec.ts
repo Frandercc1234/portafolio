@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 // Orden de los destacados (campo `order`, solo los `featured: true`).
 const SLUGS = [
   'comprobante-cr',
+  'purareserva-mobile',
   'purareserva',
   'payments-service',
   'nicoya-zmt',
@@ -18,6 +19,7 @@ const TEXT = {
     facts: ['Now', 'Looking for', 'Before'],
     titles: [
       'comprobante-cr: Costa Rica e-invoice validator',
+      'PuraReserva Mobile',
       'PuraReserva',
       'Payments service: idempotency, outbox and Kubernetes',
       'Maritime Zone system, Nicoya',
@@ -32,6 +34,7 @@ const TEXT = {
     facts: ['Ahora', 'Busco', 'Antes'],
     titles: [
       'comprobante-cr: validador de comprobantes electrónicos',
+      'PuraReserva Mobile',
       'PuraReserva',
       'Servicio de pagos: idempotencia, outbox y Kubernetes',
       'Sistema de la Zona Marítimo Terrestre, Nicoya',
@@ -95,10 +98,10 @@ for (const locale of ['en', 'es'] as const) {
       );
     });
 
-    test('el rol del hero rota entre los cuatro', async ({ page }) => {
+    test('el rol del hero rota entre los cinco', async ({ page }) => {
       await page.goto(`/${locale}`);
       const items = page.locator('.role-item');
-      await expect(items).toHaveCount(4);
+      await expect(items).toHaveCount(5);
       const track = page.locator('.role-track');
       await expect
         .poll(() => track.evaluate((el) => getComputedStyle(el).transform), { timeout: 8000 })
@@ -128,7 +131,7 @@ for (const locale of ['en', 'es'] as const) {
           1,
         );
       }
-      // Las filas con portada son esos cinco y van en ese orden.
+      // Las filas con portada son esos seis y van en ese orden.
       const rows = page
         .getByRole('region', { name: TEXT[locale].work })
         .getByRole('heading', { level: 3 })
@@ -244,7 +247,7 @@ for (const locale of ['en', 'es'] as const) {
             lines: Math.round(el.clientHeight / parseFloat(getComputedStyle(el).lineHeight)),
           })),
         );
-        expect(labels).toHaveLength(5);
+        expect(labels).toHaveLength(6);
         expect(labels.filter((l) => l.lines !== 1)).toEqual([]);
       });
     }

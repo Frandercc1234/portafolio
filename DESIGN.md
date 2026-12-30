@@ -257,9 +257,9 @@ Todo pasa AA para texto normal; de hecho todo supera 7:1 (AAA). `line` (1.30:1) 
 
 ### 11.2 Piezas nuevas
 
-1. **Intro "FC".** Pantalla negra (`#050506`) con las letras F (ink) y C (acento) que suben, una línea de acento que se dibuja y debajo los roles que rotan (Full Stack Developer, QA Automation, Data Analyst). Dura unos 3 s y sale hacia arriba. Una vez por sesión (`sessionStorage`). No bloquea la navegación: no recibe clics (`pointer-events: none`), la página carga e hidrata debajo, y cualquier tecla, clic o rueda la cierra. Con `prefers-reduced-motion: reduce` no se muestra. Sin JavaScript tampoco.
+1. **Intro "FC".** Pantalla negra (`#050506`) con las letras F (ink) y C (acento) que suben, una línea de acento que se dibuja y debajo los roles que rotan (Full Stack Developer, Mobile Developer, QA Automation, Data Analyst). Dura unos 3 s y sale hacia arriba. Una vez por sesión (`sessionStorage`). No bloquea la navegación: no recibe clics (`pointer-events: none`), la página carga e hidrata debajo, y cualquier tecla, clic o rueda la cierra. Con `prefers-reduced-motion: reduce` no se muestra. Sin JavaScript tampoco.
 2. **Header fijo** (sticky, fondo paper al 80 % con desenfoque): nombre, menú About me, Projects, Stack, Experience, Contact y QA Lab (página aparte) con la sección activa subrayada en acento (scroll-spy), selector EN/ES y "Download CV". Debajo de 1024 el menú pasa a un panel desplegable.
-3. **Hero:** monograma "FC" calado detrás (solo contorno en `line`), retícula de puntos de acento que se desvanece, nombre, rol que rota cada 2.6 s (Full Stack Developer, QA Automation, Back-End Developer, Data Analyst) con sus herramientas en acento, línea de valor y tres botones con icono: WhatsApp (principal), LinkedIn y GitHub. Debajo, ubicación y estado con punto de acento, y la **cinta de tecnologías** (marquee) con filetes arriba y abajo. El CV no va en el hero: va en el header y al final de la página.
+3. **Hero:** monograma "FC" calado detrás (solo contorno en `line`), retícula de puntos de acento que se desvanece, nombre, rol que rota cada 2.6 s (Full Stack Developer, QA Automation, Back-End Developer, Data Analyst, Mobile Developer) con sus herramientas en acento, línea de valor y tres botones con icono: WhatsApp (principal), LinkedIn y GitHub. Debajo, ubicación y estado con punto de acento, y la **cinta de tecnologías** (marquee) con filetes arriba y abajo. El CV no va en el hero: va en el header y al final de la página.
 4. **About me (01)** justo después del hero: título a la izquierda, párrafo en serif a la derecha y, debajo a todo el ancho, Now / Looking for / Before en tres columnas desde 1024.
 5. **Índices** `(01)` a `(06)` en acento sobre cada h2: About (01), Selected work (02), Other projects (03), Stack (04), Experience (05), Contact (06).
 6. **Tarjetas de proyecto:** portada con borde `line`, **esquinas** de acento (8 trazos de 14 px a 10 px del borde, opacidad 0.4; en hover se acercan a 6 px y llegan a 1), **brillo que sigue al cursor** (gradiente radial de acento al 16 % en la posición del puntero) y una flecha en círculo de acento que entra en hover. Texto: contexto en etiqueta, título, línea y tecnologías en acento.
@@ -322,3 +322,11 @@ Página de ingeniería sobre la suite de Cypress. No agrega colores, tipos, comp
 - **Bugs:** lista ordenada con filete entre entradas: título, dónde, severidad, causa (solo si está escrita), enlaces al PR y a donde quedó registrado, y el par antes y después al ancho medido (`public/qa/`, recortes de `design/pr-desbordes/`), lado a lado desde 768.
 - **Límites:** bloque con filete de acento a la izquierda.
 - **Salida:** enlace al inicio. La página se enlaza desde el menú y desde la fila de la suite en "Más proyectos".
+
+### 11.11 Caso purareserva-mobile, dos destacados en grande y hero en pantallas bajas
+
+- **Destacados:** son seis. Los dos primeros (`comprobante-cr` y `purareserva-mobile`) van en grande y los otros cuatro en dos columnas, para que no quede una tarjeta sola.
+- **Portadas de la app:** tres capturas reales sobre `#121214`, sin recortes (`design/diagramas/portada-mobile.mjs`): 16:10 en fila; vertical con Explorar y el tour arriba y la agenda abajo.
+- **Botones del caso:** demo principal; repo, video y APK secundarios, y pasan a otra línea si no caben. El video es un enlace, no va incrustado.
+- **Hero:** desde 1024 de ancho y hasta 850 de alto, el "FC" se mide contra el alto de la pantalla y se ajustan los márgenes, para que la línea de valor y los botones se vean sin bajar.
+- **Iconos:** Maestro no está en simple-icons 12.4.0 y usa un SVG propio, como REST.

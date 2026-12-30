@@ -37,8 +37,8 @@ export const timeline: TimelineEntry[] = [
 ];
 
 export const certifications: Text = {
-  en: 'DataCamp: AI Engineer for Developers, Data Engineer, Data Analyst, Python Developer, SQL Associate. Scrum Fundamentals Certified. PM4R Professional (IDB).',
-  es: 'DataCamp: AI Engineer for Developers, Data Engineer, Data Analyst, Python Developer, SQL Associate. Scrum Fundamentals Certified. PM4R Professional del BID.',
+  en: 'DataCamp (Associate level): Data Analyst, Data Engineer, Python Developer, SQL, AI Engineer for Developers. Scrum Fundamentals Certified. PM4R Practitioner (IDB).',
+  es: 'DataCamp (nivel Associate): Data Analyst, Data Engineer, Python Developer, SQL, AI Engineer for Developers. Scrum Fundamentals Certified. PM4R Practitioner del BID.',
 };
 
 export const languages: Text = {

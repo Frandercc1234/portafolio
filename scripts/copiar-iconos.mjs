@@ -5,10 +5,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-// Los mismos slugs que src/data/stack.ts (REST usa un SVG propio, en línea).
+// Los mismos slugs que src/data/stack.ts (REST y Maestro usan un SVG propio, en línea).
 const SLUGS = [
   'react',
   'nextdotjs',
+  'expo',
   'typescript',
   'tailwindcss',
   'nestjs',
@@ -25,6 +26,7 @@ const SLUGS = [
   'playwright',
   'cypress',
   'vitest',
+  'jest',
   'githubactions',
   'docker',
   'kubernetes',

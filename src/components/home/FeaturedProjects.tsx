@@ -4,23 +4,25 @@ import { ProjectCard } from './ProjectCard';
 import { SectionHeading } from './Section';
 
 /**
- * Selected work (02): el primer destacado en grande (portada en 7 columnas y texto al lado) y los
- * demás en tarjetas, de a dos desde 768. Siguen el orden de `order`.
+ * Selected work (02): los dos primeros destacados en grande (portada en 7 columnas y texto al lado)
+ * y los demás en tarjetas, de a dos desde 768. Siguen el orden de `order`.
  */
 export function FeaturedProjects({ projects }: { projects: ProjectMeta[] }) {
   const t = useTranslations('Home.featured');
-  const [first, ...rest] = projects.filter((p) => p.featured);
+  const featured = projects.filter((p) => p.featured);
+  const big = featured.slice(0, 2);
+  const rest = featured.slice(2);
 
   return (
     <section id="projects" aria-labelledby="projects-title" className="sec">
       <div className="wrap">
         <SectionHeading id="projects" index={2} title={t('title')} />
         <ul className="grid gap-10 md:grid-cols-2 md:gap-x-6 md:gap-y-16">
-          {first && (
-            <li className="md:col-span-2">
-              <ProjectCard meta={first} big priority />
+          {big.map((meta, i) => (
+            <li key={meta.slug} className="md:col-span-2">
+              <ProjectCard meta={meta} big priority={i === 0} />
             </li>
-          )}
+          ))}
           {rest.map((meta) => (
             <li key={meta.slug}>
               <ProjectCard meta={meta} />

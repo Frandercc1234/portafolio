@@ -350,6 +350,22 @@ a:hover.underline-draw,
   pointer-events: none;
   user-select: none;
 }
+/* En pantallas anchas y bajas (portátiles) el "FC" se mide contra el alto: así la línea de valor y
+   los botones entran en la primera pantalla (DESIGN.md 11.11). */
+@media (min-width: 1024px) and (max-height: 850px) {
+  .hero {
+    padding-top: 24px;
+  }
+  .hero-mono {
+    font-size: clamp(6rem, 24vh, 16rem);
+  }
+  .role {
+    margin-top: 12px;
+  }
+  .socials {
+    margin-top: 28px;
+  }
+}
 .hero-name {
   margin-top: 8px;
   font-size: clamp(2.75rem, 1.4rem + 6vw, 5.5rem);
@@ -613,16 +629,20 @@ html:is([data-intro='play'], [data-intro='out']) .intro {
 }
 @keyframes intro-roles {
   0%,
-  26% {
+  18% {
     transform: translateY(0);
   }
-  38%,
-  62% {
-    transform: translateY(-33.333%);
+  27%,
+  45% {
+    transform: translateY(-25%);
   }
-  74%,
+  54%,
+  72% {
+    transform: translateY(-50%);
+  }
+  81%,
   100% {
-    transform: translateY(-66.666%);
+    transform: translateY(-75%);
   }
 }
 

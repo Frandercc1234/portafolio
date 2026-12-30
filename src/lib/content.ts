@@ -15,7 +15,7 @@ export const projectSchema = z
     summary: z.string().max(160), // una oración, se usa en tarjetas y meta description
     // Tarjeta del inicio: una línea y la etiqueta "TIPO · 2 tecnologías · contexto".
     tagline: z.string().max(90),
-    type: z.enum(['web', 'back-end', 'data', 'qa']),
+    type: z.enum(['web', 'mobile', 'back-end', 'data', 'qa']),
     cardStack: z.array(z.string()).length(2),
     role: z.string().max(80),
     context: z.enum(['personal', 'internship', 'university', 'client']),
@@ -32,6 +32,8 @@ export const projectSchema = z
     links: z.object({
       demo: z.string().url().optional(),
       repo: z.string().url().optional(),
+      video: z.string().url().optional(),
+      apk: z.string().url().optional(),
     }),
     // Sin captura real, la portada es un bloque tipográfico: cover y coverAlt faltan juntos.
     cover: z.string().startsWith('/projects/').optional(),

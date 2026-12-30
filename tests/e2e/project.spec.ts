@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 // Orden de los casos (campo `order` del frontmatter).
 const SLUGS = [
   'comprobante-cr',
+  'purareserva-mobile',
   'purareserva',
   'payments-service',
   'nicoya-zmt',
@@ -30,6 +31,31 @@ for (const locale of ['en', 'es'] as const) {
       const expected = SLUGS[(i + 1) % SLUGS.length];
       await expect(page.locator('nav a[href$="/projects/' + expected + '"]')).toHaveCount(1);
     }
+  });
+
+  test(`el caso de la app móvil trae demo, repo, video y APK en ${locale}`, async ({ page }) => {
+    await page.goto(`/${locale}/projects/purareserva-mobile`);
+    const header = page.locator('article header, main header').first();
+    for (const [name, href] of [
+      [locale === 'es' ? /^Ver demo/ : /^View demo/, 'https://purareserva-movil.vercel.app'],
+      [
+        locale === 'es' ? /^Ver repositorio/ : /^View repository/,
+        'https://github.com/Frandercc1234/purareserva-mobile',
+      ],
+      [locale === 'es' ? /^Ver video/ : /^Watch video/, 'https://youtu.be/B4Rn2YGP6J8'],
+      [
+        locale === 'es' ? /^APK para Android/ : /^Android APK/,
+        'https://github.com/Frandercc1234/purareserva-mobile/releases/latest',
+      ],
+    ] as const) {
+      const link = header.getByRole('link', { name });
+      await expect(link).toHaveAttribute('href', href);
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    }
+    // Un caso sin video ni APK no muestra esos botones.
+    await page.goto(`/${locale}/projects/purareserva`);
+    await expect(page.locator('a[href*="youtu.be"], a[href$="/releases/latest"]')).toHaveCount(0);
   });
 
   test(`un slug falso da 404 en ${locale}`, async ({ page }) => {
@@ -106,6 +132,7 @@ for (const locale of ['en', 'es'] as const) {
 
   for (const [slug, version] of [
     ['comprobante-cr', 'v1'],
+    ['purareserva-mobile', 'v1'],
     ['payments-service', 'v5'],
   ] as const) {
     test(`la portada de ${slug} es vertical solo en celular (${locale})`, async ({ page }) => {

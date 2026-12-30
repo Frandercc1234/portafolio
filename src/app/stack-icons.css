@@ -5,6 +5,9 @@
 .si-nextdotjs {
   --icon: url('/icons/stack/nextdotjs.svg');
 }
+.si-expo {
+  --icon: url('/icons/stack/expo.svg');
+}
 .si-typescript {
   --icon: url('/icons/stack/typescript.svg');
 }
@@ -52,6 +55,9 @@
 }
 .si-vitest {
   --icon: url('/icons/stack/vitest.svg');
+}
+.si-jest {
+  --icon: url('/icons/stack/jest.svg');
 }
 .si-githubactions {
   --icon: url('/icons/stack/githubactions.svg');
