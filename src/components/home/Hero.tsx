@@ -6,7 +6,7 @@ import { marqueeItems } from '@/data/stack';
 import { SOCIAL } from '@/lib/site';
 import { RoleRotator } from './RoleRotator';
 
-const ROLE_KEYS = ['0', '1', '2', '3'] as const;
+const ROLE_KEYS = ['0', '1', '2', '3', '4'] as const;
 
 /**
  * Hero de la maqueta oscura v4: monograma calado, nombre, rol que rota con sus herramientas,

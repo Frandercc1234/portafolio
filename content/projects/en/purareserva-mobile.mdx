@@ -1,0 +1,94 @@
+---
+slug: purareserva-mobile
+title: PuraReserva Mobile
+summary: Expo and React Native app to book tours in Guanacaste, on the same Supabase backend as PuraReserva.
+tagline: 'Guanacaste tours on your phone: bookings, deposit and operator agenda.'
+type: mobile
+role: Mobile developer, built with Claude Code
+context: personal
+year: 2026
+stack:
+  - React Native
+  - Expo
+  - TypeScript
+  - NativeWind
+  - TanStack Query
+  - Supabase
+  - Stripe
+  - Jest
+  - Maestro
+  - GitHub Actions
+cardStack:
+  - React Native
+  - Expo
+metrics:
+  - value: '7'
+    label: Maestro E2E flows
+  - value: '640'
+    label: Jest tests
+  - value: '5'
+    label: jobs, from git tag to signed APK
+links:
+  demo: https://purareserva-movil.vercel.app
+  repo: https://github.com/Frandercc1234/purareserva-mobile
+  video: https://youtu.be/B4Rn2YGP6J8
+  apk: https://github.com/Frandercc1234/purareserva-mobile/releases/latest
+cover: /projects/purareserva-mobile/portada-v1.webp
+coverAlt: "Three app screens, in Spanish: the tour list, a canopy tour page and the operator's agenda"
+coverMobile:
+  src: /projects/purareserva-mobile/portada-vertical-v1.webp
+  width: 732
+  height: 1549
+featured: true
+order: 2
+---
+
+## Problem
+
+PuraReserva is already in production as a website to book tours in Guanacaste. The app brings that to the phone: find a tour, see departures with free spots, book and pay the deposit. A tour operator signs in and sees their agenda, read-only.
+
+It is a personal portfolio project. Payments run in Stripe test mode only, and the tours and operators are sample data.
+
+## My role
+
+I built it with Claude Code. I defined the scope and the rules, approved the design and the texts, reviewed every PR and tested the app on my iPhone.
+
+## What I built
+
+An app for iPhone and Android, made with Expo and React Native. It is the second client of [PuraReserva](/en/projects/purareserva), on the same backend.
+
+- Browse tours, see departures with free spots, book and pay in Stripe Checkout.
+- Offline mode: cached tours and saved bookings are readable, and cancelling is disabled while offline.
+- Operator agenda, read-only.
+- Local notifications, deep links and an AI assistant that uses the web app's endpoint.
+- Accessibility: roles and labels, 44 px touch targets, dynamic text and reduced motion. I checked VoiceOver by hand on an iPhone.
+- Tests: Jest, RLS policies against a local Supabase, and Maestro on an Android emulator in GitHub Actions.
+
+## Key decisions
+
+### Read from Supabase, write through /api/movil
+
+RLS policies cover public reads. Creating and cancelling bookings needs the service role and Stripe, which live only on the server; it goes through three new routes in the web app, without changing its behavior. I ruled out writing from the app, because it would have put those keys on the phone.
+
+### Local notifications
+
+The phone schedules the reminder: it is free and works in Expo Go. I ruled out remote push, which Expo Go has not supported since SDK 53 and which needs a paid Apple membership on iPhone.
+
+### Sign the APK in a separate job
+
+The APK is built with no secrets. Another job, with no `npm ci` or Gradle, checks the SHA-256, signs and verifies, so third-party code never sees the keystore. I ruled out building and signing in the same job.
+
+## Results
+
+There is a web demo and a signed APK on GitHub Releases. Before publishing, the APK is tested on an emulator against production. `npm test` runs 640 tests in 53 suites, and Maestro covers 7 flows.
+
+### Limits
+
+- It is not on Google Play or the App Store.
+- Maestro runs on Android only.
+- TalkBack is untested.
+- Stripe runs in test mode.
+
+## What I'd do next
+
+Test TalkBack on an Android phone and run Maestro on iOS too.

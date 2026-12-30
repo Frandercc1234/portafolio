@@ -1,4 +1,5 @@
 import { useTranslations } from 'next-intl';
+import { TitleText } from '@/components/ui/TitleText';
 import { Link } from '@/i18n/routing';
 import type { ProjectMeta } from '@/lib/content';
 
@@ -11,7 +12,9 @@ export function NextProject({ next }: { next: ProjectMeta }) {
       <Link href={`/projects/${next.slug}`} data-sr="up" className="group inline-block">
         <p className="eyebrow">{t('next')}</p>
         <p className="mt-3 font-serif text-[40px] leading-[1.1] font-medium tracking-[-0.02em] md:text-7xl">
-          <span className="underline-draw">{next.title}</span>
+          <span className="underline-draw">
+            <TitleText text={next.title} />
+          </span>
         </p>
       </Link>
     </nav>

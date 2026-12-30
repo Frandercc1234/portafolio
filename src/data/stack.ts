@@ -1,6 +1,6 @@
 import type { Locale } from '@/lib/content';
 
-/** Tecnología con su icono: el slug de simple-icons, o `rest` para el SVG propio. */
+/** Tecnología con su icono: el slug de simple-icons, o `rest` y `maestro` para los SVG propios. */
 export type StackItem = { name: string; icon: string };
 
 export type StackGroup = {
@@ -17,6 +17,8 @@ export const stackGroups: StackGroup[] = [
     label: { en: 'Frontend', es: 'Frontend' },
     items: [
       { name: 'React', icon: 'react' },
+      { name: 'React Native', icon: 'react' },
+      { name: 'Expo', icon: 'expo' },
       { name: 'Next.js', icon: 'nextdotjs' },
       { name: 'TypeScript', icon: 'typescript' },
       { name: 'Tailwind', icon: 'tailwindcss' },
@@ -53,6 +55,8 @@ export const stackGroups: StackGroup[] = [
       { name: 'Playwright', icon: 'playwright' },
       { name: 'Cypress', icon: 'cypress' },
       { name: 'Vitest', icon: 'vitest' },
+      { name: 'Jest', icon: 'jest' },
+      { name: 'Maestro', icon: 'maestro' },
       { name: 'GitHub Actions', icon: 'githubactions' },
     ],
   },
@@ -73,6 +77,8 @@ export const stackGroups: StackGroup[] = [
 export const marqueeItems = [
   'Next.js',
   'React',
+  'React Native',
+  'Expo',
   'TypeScript',
   'NestJS',
   'Spring Boot',

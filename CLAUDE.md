@@ -29,13 +29,14 @@ Portafolio web de Frander Centeno, desarrollador fullstack en Costa Rica.
 |---|---|---|
 | `comprobante-cr` | Validador y firmador no oficial de comprobantes electrónicos 4.4 de Costa Rica: librería Java 21, CLI, API Spring Boot y web en Next.js. Contexto `personal`, 2026, `featured: true`, `order: 1` (el primero y en grande) | README, `docs/metricas.md`, `docs/adr/` y capturas de `web/tests/capturas/` del repo `Frandercc1234/comprobante-cr`. Demo: https://comprobante-cr.vercel.app |
 | `purareserva` | Reservas de tours en Guanacaste, Next.js + Supabase + asistente IA | README, `DESIGN.md` y `PRODUCT.md` del repo `Frandercc1234/purareserva`. Demo: https://purareserva.vercel.app |
-| `payments-service` | Backend de pagos con dos microservicios (pagos y notificaciones), Java 21 + Spring Boot 3 + PostgreSQL + RabbitMQ. Contexto `personal`, 2026, `featured: true`, `order: 3` | README, `docs/rendimiento.md` y `docs/guia-de-estudio.md` del repo `Frandercc1234/payments-service`. Sin demo |
+| `purareserva-mobile` | App móvil de reservas de tours (segundo cliente de PuraReserva), Expo + React Native + Supabase. Contexto `personal`, 2026, `featured: true`, `order: 2` | README, README.en, `design/accesibilidad.md` y `design/capturas/app/` del repo `Frandercc1234/purareserva-mobile`. Demo: https://purareserva-movil.vercel.app, video y APK |
+| `payments-service` | Backend de pagos con dos microservicios (pagos y notificaciones), Java 21 + Spring Boot 3 + PostgreSQL + RabbitMQ. Contexto `personal`, 2026, `featured: true`, `order: 4` | README, `docs/rendimiento.md` y `docs/guia-de-estudio.md` del repo `Frandercc1234/payments-service`. Sin demo |
 | `turismo-cr` | Dashboard de llegadas internacionales del ICT, Python + DuckDB + Streamlit. Sale de los destacados (`featured: false`) y va en "Other projects" / "Otros proyectos" | README del repo `Frandercc1234/turismo-cr`. Demo: https://turismo-cr-7juydxs6ebdqwumreibouf.streamlit.app/ |
 | `asada-gamalotal` | Sistema de inventario para una ASADA (práctica profesional), Next.js + Supabase | README del repo `Frandercc1234/asada-gamalotal-inventario` |
 | `pipeline-bccr` | Pipeline diario de indicadores económicos del BCCR con API pública y dashboard, Python + PostgreSQL + NestJS + Next.js. Sale de los destacados (`featured: false`) y va en "Other projects" / "Otros proyectos" | README y documentos del repo `Frandercc1234/pipeline-indicadores-cr`. Demo: https://pipeline-indicadores-cr.vercel.app |
 | `nicoya-zmt` | Sistema de la Zona Marítimo Terrestre, Municipalidad de Nicoya (proyecto universitario) | Texto de la sección 9.4. En producción: https://zmtmn-usuarios.municoya.go.cr |
 
-`pipeline-bccr` y `turismo-cr` tienen caso propio, no entran a los destacados y van en la lista "Other projects" / "Otros proyectos" (03) del inicio, junto con la fila de la suite de QA, que lleva a `/qa`. `risk-calculator` salió del portafolio.
+`nicoya-zmt`, `asada-gamalotal`, `pipeline-bccr` y `turismo-cr` tienen caso propio, no entran a los destacados (`featured: false`, `order` 5 a 8) y van en la lista "Other projects" / "Otros proyectos" (03) del inicio, junto con la fila de la suite de QA, que lleva a `/qa`. `risk-calculator` salió del portafolio.
 
 ### Fuera de alcance
 
@@ -149,7 +150,7 @@ export const projectSchema = z.object({
   title: z.string().max(60),
   summary: z.string().max(160),          // una oración, se usa en tarjetas y meta description
   tagline: z.string().max(90),           // la línea de la tarjeta del inicio
-  type: z.enum(['web', 'back-end', 'data', 'qa']), // primer dato de la etiqueta de la tarjeta
+  type: z.enum(['web', 'mobile', 'back-end', 'data', 'qa']), // primer dato de la etiqueta de la tarjeta
   cardStack: z.array(z.string()).length(2), // las 2 tecnologías de la etiqueta; salen de stack
   role: z.string().max(80),              // ej. "Full stack developer, solo project"
   context: z.enum(['personal', 'internship', 'university', 'client']),
@@ -162,6 +163,8 @@ export const projectSchema = z.object({
   links: z.object({
     demo: z.string().url().optional(),
     repo: z.string().url().optional(),
+    video: z.string().url().optional(),
+    apk: z.string().url().optional(),
   }),
   cover: z.string().startsWith('/projects/').optional(),  // imagen 16:10; sin captura real, portada tipográfica
   coverAlt: z.string().min(10).optional(),                // va junto con cover
@@ -192,8 +195,8 @@ Componentes permitidos dentro del MDX (`src/components/mdx/`): `<Figure src alt 
 
 ### 6.3 Datos fijos
 
-- `src/data/experience.ts`: ASADA Gamalotal (práctica, jul 2025 a dic 2025), proyecto Municipalidad de Nicoya (2024 a 2025), educación (Ingeniería en Sistemas, Universidad Nacional, 2025), certificaciones (DataCamp: AI Engineer for Developers, Data Engineer, Data Analyst, Python Developer, SQL Associate; Scrum Fundamentals Certified; PM4R Professional del BID), idiomas (español nativo, inglés B2).
-- `src/data/stack.ts`: Frontend (React, Next.js, TypeScript, Tailwind), Backend (NestJS, Java, Spring Boot, Supabase, PostgreSQL, RabbitMQ, REST), Datos (Python, pandas, DuckDB, Streamlit, Plotly), Calidad (Playwright, Cypress, Vitest, GitHub Actions), Infra y observabilidad (Docker, Kubernetes, Helm, Grafana, OpenTelemetry). Todo lo que aparece en el stack tiene respaldo en algún proyecto del sitio (lo comprueba `content.test.ts`).
+- `src/data/experience.ts`: ASADA Gamalotal (práctica, jul 2025 a dic 2025), proyecto Municipalidad de Nicoya (2024 a 2025), educación (Ingeniería en Sistemas, Universidad Nacional, 2026), certificaciones (DataCamp nivel Associate: Data Analyst, Data Engineer, Python Developer, SQL, AI Engineer for Developers; Scrum Fundamentals Certified; PM4R Practitioner del BID), idiomas (español nativo, inglés B2).
+- `src/data/stack.ts`: Frontend (React, React Native, Expo, Next.js, TypeScript, Tailwind), Backend (NestJS, Java, Spring Boot, Supabase, PostgreSQL, RabbitMQ, REST), Datos (Python, pandas, DuckDB, Streamlit, Plotly), Calidad (Playwright, Cypress, Vitest, Jest, Maestro, GitHub Actions; Maestro y REST usan un SVG propio), Infra y observabilidad (Docker, Kubernetes, Helm, Grafana, OpenTelemetry). Todo lo que aparece en el stack tiene respaldo en algún proyecto del sitio (lo comprueba `content.test.ts`).
 - `src/lib/site.ts`: `SITE_URL` desde env, GitHub `https://github.com/Frandercc1234`, LinkedIn `https://www.linkedin.com/in/frander-centeno-6a1982323/`, WhatsApp `https://wa.me/50683183074`, correo público `centenofrander@gmail.com`.
 
 ## 7. Seguridad
@@ -229,17 +232,17 @@ Todas las páginas son estáticas (`dynamic = 'error'` en páginas de contenido)
 
 ### 9.1 Header y footer (todas las páginas)
 
-- Intro "FC" (pantalla negra con FC y los roles que rotan, unos 3 s), una vez por sesión, sin bloquear la navegación y sin mostrarse con `prefers-reduced-motion`.
+- Intro "FC" (pantalla negra con FC y los roles que rotan (Full Stack, móvil, QA y datos), unos 3 s), una vez por sesión, sin bloquear la navegación y sin mostrarse con `prefers-reduced-motion`.
 - Header fijo: nombre como enlace al inicio, menú About me, Projects, Stack, Experience y Contact (anclas del inicio) con la sección activa subrayada (scroll-spy), selector EN/ES que conserva la ruta, botón "Download CV". Debajo de 1024: nombre, selector y un botón de menú que abre un panel con los enlaces.
 - Footer: correo, GitHub, LinkedIn, año y "Built with Next.js, deployed on Vercel".
 - Enlace "Skip to content" visible al recibir foco.
 
 ### 9.2 Inicio `/[locale]`
 
-1. **Hero:** nombre, rol que rota cada ~2.6 s (Full Stack Developer, QA Automation, Back-End Developer, Data Analyst, cada uno con sus herramientas en acento), una línea de valor (web apps y dashboards de datos para pymes e instituciones públicas) y tres botones con icono: WhatsApp (principal), LinkedIn y GitHub. Ubicación, estado y la cinta de tecnologías. Sin "Download CV" ni "Contact": el CV va en el header y al final de la página.
+1. **Hero:** nombre, rol que rota cada ~2.6 s (Full Stack Developer, QA Automation, Back-End Developer, Data Analyst, Mobile Developer, cada uno con sus herramientas en acento), una línea de valor ("Construyo apps web y móviles de punta a punta, y las pruebo antes de publicarlas.", igual en la meta descripción) y tres botones con icono: WhatsApp (principal), LinkedIn y GitHub. Ubicación, estado y la cinta de tecnologías. Sin "Download CV" ni "Contact": el CV va en el header y al final de la página.
 2. **Sobre mí (01)**, justo después del hero: 3 o 4 oraciones en primera persona (planifica, prueba en móvil, entrega probado, qué busca) y debajo, a todo el ancho, "Now" (graduación, en qué anda y ubicación UTC-6), "Looking for" y "Before". Las secciones llevan índice: About (01), Selected work (02), Other projects (03), Stack (04), Experience (05), Contact (06).
-3. **Casos destacados:** los proyectos con `featured: true` en orden, en filas con la misma estructura (portada, título, `tagline` y la etiqueta "TIPO · 2 tecnologías · contexto" en una línea; el rol solo va en el caso). Desde 1024: portada en las columnas 1 a 7 y texto en 8 a 12. Orden: `comprobante-cr` (en grande), `purareserva`, `payments-service`, `nicoya-zmt`, `asada-gamalotal`. Toda la fila enlaza al caso.
-4. **Other projects / Otros proyectos (03):** lista compacta sin imagen con `pipeline-bccr` y `turismo-cr` (caso y repo, y demo si existe) y la suite de QA (QA Lab y repo).
+3. **Casos destacados:** los proyectos con `featured: true` en orden, en filas con la misma estructura (portada, título, `tagline` y la etiqueta "TIPO · 2 tecnologías · contexto" en una línea; el rol solo va en el caso). Son cuatro. Los dos primeros van en grande; por debajo de 1024 apilados (portada arriba a todo el ancho) y desde 1024 lado a lado y alternados (`comprobante-cr`: portada en las columnas 1 a 7 y texto en 8 a 12; `purareserva-mobile`: texto en 1 a 5 y portada en 6 a 12, con el mismo orden en el DOM) y los otros dos en dos columnas. Desde 1024: 128 px entre filas y 48 px entre columnas; en celular, 72 px entre tarjetas y la portada siempre arriba. Orden: `comprobante-cr`, `purareserva-mobile`, `purareserva`, `payments-service`. Toda la fila enlaza al caso.
+4. **Other projects / Otros proyectos (03):** lista compacta sin imagen con `nicoya-zmt`, `asada-gamalotal`, `pipeline-bccr` y `turismo-cr` (caso; demo y repo solo si existen) y la suite de QA (QA Lab y repo).
 5. **Stack:** los 5 grupos de `stack.ts`, cada tecnología en un recuadro con su icono de `simple-icons` delante (un solo color, acento en hover; REST con un SVG propio).
 6. **Experiencia y educación:** línea de tiempo simple con `experience.ts`.
 7. **Contacto:** formulario (nombre, correo, mensaje, Turnstile) y al costado correo, LinkedIn y GitHub.
@@ -259,7 +262,7 @@ Estado de error: slug inexistente → 404 del idioma.
 
 ### 9.4 Contenido base del caso `nicoya-zmt`
 
-No hay repo público. El caso se escribe con esto: sistema de información para el departamento de Zona Marítimo Terrestre de la Municipalidad de Nicoya, proyecto universitario de la Universidad Nacional (2024 a 2025). Portal ciudadano para trámites y citas en línea, y dashboard administrativo con el estado de las solicitudes en 3 categorías (pendiente, aprobada, rechazada). En producción en https://zmtmn-usuarios.municoya.go.cr. Datos dados por Frander: stack React, TypeScript, Next.js en el frontend, NestJS en el backend y MariaDB, no Supabase; rol full stack en un equipo de 4 estudiantes; ya tiene avisos por correo al ciudadano, pruebas y diseño para celular; en producción con ciudadanos reales, reemplazó un proceso presencial y en papel; citas en franjas fijas de media hora que la jefa del departamento administra y bloquea desde el dashboard. Sin métricas. Sin capturas de datos personales: solo pantallas sin datos o con datos de ejemplo.
+No hay repo público. El caso se escribe con esto: sistema de información para el departamento de Zona Marítimo Terrestre de la Municipalidad de Nicoya, proyecto universitario de la Universidad Nacional (2024 a 2025). Portal ciudadano para trámites y citas en línea, y dashboard administrativo con el estado de las solicitudes en 3 categorías (pendiente, aprobada, rechazada). En producción en https://zmtmn-usuarios.municoya.go.cr. Datos dados por Frander: stack React con Vite (no Next.js) y TypeScript en el frontend, NestJS en el backend y MariaDB, no Supabase; al inicio el código estaba todo junto y las páginas cargaban lento, Frander propuso rehacerlo con arquitectura por capas, el equipo aceptó y el sistema respondió más rápido (sin cifra medida); rol full stack en un equipo de 4 estudiantes; ya tiene avisos por correo al ciudadano, pruebas y diseño para celular; en producción con ciudadanos reales, reemplazó un proceso presencial y en papel; citas en franjas fijas de media hora que la jefa del departamento administra y bloquea desde el dashboard. Sin métricas. Sin capturas de datos personales: solo pantallas sin datos o con datos de ejemplo.
 
 ### 9.5 404
 
@@ -379,7 +382,7 @@ Antes de cada paso de diseño, cargar la skill que se indica. Después de cada p
 ### Paso 7. Caso de estudio
 
 - `projects/[slug]/page.tsx`, componentes de `components/project/` y `components/mdx/`, `generateStaticParams`, metadatos por caso, "Next project".
-- **Verificación:** `npm run build` genera las 14 páginas de casos (7 casos × 2 idiomas). Capturas a 375 y 1440 de `purareserva` en los dos idiomas. Slug inexistente da 404.
+- **Verificación:** `npm run build` genera las 16 páginas de casos (8 casos × 2 idiomas). Capturas a 375 y 1440 de `purareserva` en los dos idiomas. Slug inexistente da 404.
 
 ### Paso 8. Formulario de contacto
 
@@ -390,7 +393,7 @@ Antes de cada paso de diseño, cargar la skill que se indica. Después de cada p
 
 - `generateMetadata` en inicio y casos (título, descripción, `alternates` con `hreflang`, `openGraph`, `twitter`). `sitemap.ts`, `robots.ts`, `opengraph-image.tsx` de inicio y de caso. JSON-LD `Person` en el inicio (nombre, cargo, URL, `sameAs` con GitHub y LinkedIn).
 - Las imágenes Open Graph usan instancias estáticas de Newsreader y Schibsted Grotesk en `src/assets/fonts/` (Satori no lee WOFF2 ni fuentes variables), con su licencia OFL.
-- **Verificación:** `npm run build`; `/sitemap.xml` lista 18 URLs (2 inicios, 2 de /qa y 14 casos); `/en/opengraph-image` y `/en/projects/purareserva/opengraph-image` devuelven PNG de 1200x630.
+- **Verificación:** `npm run build`; `/sitemap.xml` lista 20 URLs (2 inicios, 2 de /qa y 16 casos); `/en/opengraph-image` y `/en/projects/purareserva/opengraph-image` devuelven PNG de 1200x630.
 
 ### Paso 10. Movimiento y detalles (Emil)
 

@@ -30,6 +30,7 @@ test.describe('intro "FC"', () => {
     await page.goto('/es');
     await expect(page.locator('.intro-roles-track span')).toHaveText([
       'Desarrollador Full Stack',
+      'Desarrollador móvil',
       'Automatización QA',
       'Analista de datos',
     ]);
@@ -77,7 +78,7 @@ test('cada tecnología del stack lleva su icono servido desde el sitio', async (
   await skipIntro(page);
   await page.goto('/en');
   const tiles = page.locator('#stack li.tile');
-  await expect(tiles).toHaveCount(25);
+  await expect(tiles).toHaveCount(29);
   const icons = await tiles.evaluateAll((els) =>
     els.map((el) => {
       const icon = el.querySelector('.tile-icon, .tile-rest');
@@ -89,7 +90,7 @@ test('cada tecnología del stack lleva su icono servido desde el sitio', async (
     if (rest) continue;
     expect(mask, name ?? '').toMatch(/\/icons\/stack\/[a-z]+\.svg/);
   }
-  expect(icons.filter((i) => i.rest).map((i) => i.name)).toEqual(['REST']);
+  expect(icons.filter((i) => i.rest).map((i) => i.name)).toEqual(['REST', 'Maestro']);
   const res = await page.request.get('/icons/stack/playwright.svg');
   expect(res.status()).toBe(200);
 });

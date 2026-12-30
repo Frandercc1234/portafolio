@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Frander Centeno, Full stack developer",
-    "description": "Full stack developer in Costa Rica. Web apps and data dashboards for small businesses and public institutions."
+    "description": "Full stack and mobile developer in Costa Rica. I build web and mobile apps end to end, and I test them before they ship."
   },
   "Layout": {
     "skipToContent": "Skip to content",
@@ -26,29 +26,29 @@
     },
     "external": "(opens in a new tab)",
     "intro": {
-      "roles": "Full Stack Developer|QA Automation|Data Analyst"
+      "roles": "Full Stack Developer|Mobile Developer|QA Automation|Data Analyst"
     }
   },
   "Home": {
     "hero": {
       "role": "Full stack developer",
-      "value": "I build web apps and data dashboards for small businesses and public institutions.",
+      "value": "I build web and mobile apps end to end, and I test them before they ship.",
       "location": "Costa Rica, UTC-6",
       "facts": {
         "now": {
           "label": "Now",
-          "text": "Systems Engineering graduate (UNA, 2026). Lately: microservices with Spring Boot and automated QA with Cypress. Costa Rica, UTC-6."
+          "text": "Systems Engineering graduate (UNA, 2026). Lately: a mobile app with React Native and Expo, microservices with Spring Boot and automated QA with Cypress. Costa Rica, UTC-6."
         },
         "looking": {
           "label": "Looking for",
-          "text": "Full stack, back-end, QA or data analysis roles, and freelance projects."
+          "text": "Full stack, front-end, mobile, back-end, QA or data analysis roles, and freelance projects."
         },
         "before": {
           "label": "Before",
           "text": "Internship at ASADA Gamalotal (2025) and a university project for the Municipality of Nicoya (2024–2025)."
         }
       },
-      "status": "Open to full stack roles and freelance projects",
+      "status": "Open to full stack, front-end and mobile roles, and freelance projects",
       "marquee": "Technologies I work with",
       "roles": {
         "0": {
@@ -66,6 +66,10 @@
         "3": {
           "name": "Data Analyst",
           "tools": "Python · DuckDB · Streamlit"
+        },
+        "4": {
+          "name": "Mobile Developer",
+          "tools": "React Native · Expo · Maestro"
         }
       }
     },
@@ -80,6 +84,7 @@
       "more": "Other projects",
       "type": {
         "web": "Web",
+        "mobile": "Mobile",
         "back-end": "Back-end",
         "data": "Data",
         "qa": "QA"
@@ -104,7 +109,7 @@
     },
     "about": {
       "title": "About me",
-      "text": "I plan before I write code, and I test on a real phone before I call a feature done. I am looking for a full stack, back-end, QA or data analysis role where I can keep building and learning."
+      "text": "I plan before I write code, and I test on a real phone before I call a feature done. I am looking for a full stack, front-end, mobile, back-end, QA or data analysis role where I can keep building and learning."
     },
     "contact": {
       "title": "Contact",
@@ -134,7 +139,9 @@
     "demo": "View demo",
     "repo": "View repository",
     "next": "Next project",
-    "wakeUp": "The demo may take ~30 s to wake up."
+    "wakeUp": "The demo may take ~30 s to wake up.",
+    "video": "Watch video",
+    "apk": "Android APK"
   },
   "NotFound": {
     "title": "Page not found",

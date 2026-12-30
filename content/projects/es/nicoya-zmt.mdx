@@ -2,27 +2,27 @@
 slug: nicoya-zmt
 title: Sistema de la Zona Marítimo Terrestre, Nicoya
 summary: Sistema de información para el departamento de Zona Marítimo Terrestre de la Municipalidad de Nicoya, con portal ciudadano y panel administrativo.
-tagline: 'Portal ciudadano y panel administrativo para un departamento municipal.'
+tagline: 'Portal ciudadano y panel administrativo de una municipalidad, en producción.'
 type: web
 role: Desarrollador full stack, equipo de 4
 context: university
 year: 2025
 stack:
   - React
+  - Vite
   - TypeScript
-  - Next.js
   - NestJS
   - MariaDB
 cardStack:
-  - Next.js
-  - MariaDB
+  - React
+  - NestJS
 metrics: []
 links:
   demo: https://zmtmn-usuarios.municoya.go.cr
 cover: /projects/nicoya-zmt/portada-v4.webp
 coverAlt: Inicio del portal de Zona Marítimo Terrestre con una foto aérea de una bahía y un menú con citas y denuncias
-featured: true
-order: 4
+featured: false
+order: 5
 ---
 
 ## Problema
@@ -39,7 +39,7 @@ Lo construimos entre todo el equipo. Es un sistema de información con dos parte
 
 El sistema envía avisos por correo al ciudadano. Tiene pruebas y el diseño funciona en celular.
 
-React y Next.js construyen la interfaz, y el backend es NestJS. Los datos viven en MariaDB y el código es TypeScript.
+La interfaz está hecha con React y Vite, y el backend es NestJS. Los datos viven en MariaDB y el código es TypeScript.
 
 <Figure
   src="/projects/nicoya-zmt/inicio.webp"
@@ -48,7 +48,11 @@ React y Next.js construyen la interfaz, y el backend es NestJS. Los datos viven 
 
 ## Decisiones clave
 
-Estas decisiones las tomó el equipo.
+Las decisiones se tomaron en equipo.
+
+### Arquitectura por capas
+
+Al inicio el código estaba todo junto y las páginas cargaban lento. Yo propuse rehacerlo con una arquitectura por capas, el equipo aceptó y el sistema respondió más rápido. No hay una cifra medida. Descartamos seguir con el código como estaba.
 
 ### Portal ciudadano y panel administrativo separados
 

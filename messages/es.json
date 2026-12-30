@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Frander Centeno, Desarrollador full stack",
-    "description": "Desarrollador full stack en Costa Rica. Aplicaciones web y dashboards de datos para pymes e instituciones públicas."
+    "description": "Desarrollador full stack y móvil en Costa Rica. Construyo apps web y móviles de punta a punta, y las pruebo antes de publicarlas."
   },
   "Layout": {
     "skipToContent": "Saltar al contenido",
@@ -26,29 +26,29 @@
     },
     "external": "(se abre en una pestaña nueva)",
     "intro": {
-      "roles": "Desarrollador Full Stack|Automatización QA|Analista de datos"
+      "roles": "Desarrollador Full Stack|Desarrollador móvil|Automatización QA|Analista de datos"
     }
   },
   "Home": {
     "hero": {
       "role": "Desarrollador full stack",
-      "value": "Construyo aplicaciones web y dashboards de datos para pymes e instituciones públicas.",
+      "value": "Construyo apps web y móviles de punta a punta, y las pruebo antes de publicarlas.",
       "location": "Costa Rica, UTC-6",
       "facts": {
         "now": {
           "label": "Ahora",
-          "text": "Graduado en Ingeniería en Sistemas (UNA, 2026). Últimamente: microservicios con Spring Boot y QA automatizado con Cypress. Costa Rica, UTC-6."
+          "text": "Graduado en Ingeniería en Sistemas (UNA, 2026). Últimamente: una app móvil con React Native y Expo, microservicios con Spring Boot y QA automatizado con Cypress. Costa Rica, UTC-6."
         },
         "looking": {
           "label": "Busco",
-          "text": "Puestos full stack, back-end, QA o análisis de datos, y proyectos freelance."
+          "text": "Puestos full stack, front-end, móvil, back-end, QA o análisis de datos, y proyectos freelance."
         },
         "before": {
           "label": "Antes",
           "text": "Práctica en la ASADA Gamalotal (2025) y un proyecto universitario para la Municipalidad de Nicoya (2024–2025)."
         }
       },
-      "status": "Disponible para puestos full stack y proyectos freelance",
+      "status": "Disponible para puestos full stack, front-end y móvil, y proyectos freelance",
       "marquee": "Tecnologías con las que trabajo",
       "roles": {
         "0": {
@@ -66,6 +66,10 @@
         "3": {
           "name": "Analista de datos",
           "tools": "Python · DuckDB · Streamlit"
+        },
+        "4": {
+          "name": "Desarrollador móvil",
+          "tools": "React Native · Expo · Maestro"
         }
       }
     },
@@ -80,6 +84,7 @@
       "more": "Otros proyectos",
       "type": {
         "web": "Web",
+        "mobile": "Móvil",
         "back-end": "Back-end",
         "data": "Datos",
         "qa": "QA"
@@ -104,7 +109,7 @@
     },
     "about": {
       "title": "Sobre mí",
-      "text": "Planifico antes de escribir código y pruebo en un celular real antes de dar una función por terminada. Busco un puesto full stack, back-end, QA o análisis de datos donde pueda seguir construyendo y aprendiendo."
+      "text": "Planifico antes de escribir código y pruebo en un celular real antes de dar una función por terminada. Busco un puesto full stack, front-end, móvil, back-end, QA o análisis de datos donde pueda seguir construyendo y aprendiendo."
     },
     "contact": {
       "title": "Contacto",
@@ -134,7 +139,9 @@
     "demo": "Ver demo",
     "repo": "Ver repositorio",
     "next": "Siguiente proyecto",
-    "wakeUp": "El demo puede tardar ~30 s en despertar."
+    "wakeUp": "El demo puede tardar ~30 s en despertar.",
+    "video": "Ver video",
+    "apk": "APK para Android"
   },
   "NotFound": {
     "title": "Página no encontrada",

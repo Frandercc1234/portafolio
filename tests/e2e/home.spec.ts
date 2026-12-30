@@ -3,10 +3,9 @@ import { expect, test } from '@playwright/test';
 // Orden de los destacados (campo `order`, solo los `featured: true`).
 const SLUGS = [
   'comprobante-cr',
+  'purareserva-mobile',
   'purareserva',
   'payments-service',
-  'nicoya-zmt',
-  'asada-gamalotal',
 ];
 
 const TEXT = {
@@ -18,10 +17,9 @@ const TEXT = {
     facts: ['Now', 'Looking for', 'Before'],
     titles: [
       'comprobante-cr: Costa Rica e-invoice validator',
+      'PuraReserva Mobile',
       'PuraReserva',
       'Payments service: idempotency, outbox and Kubernetes',
-      'Maritime Zone system, Nicoya',
-      'ASADA inventory system',
     ],
   },
   es: {
@@ -32,10 +30,9 @@ const TEXT = {
     facts: ['Ahora', 'Busco', 'Antes'],
     titles: [
       'comprobante-cr: validador de comprobantes electrónicos',
+      'PuraReserva Mobile',
       'PuraReserva',
       'Servicio de pagos: idempotencia, outbox y Kubernetes',
-      'Sistema de la Zona Marítimo Terrestre, Nicoya',
-      'Sistema de inventario de la ASADA',
     ],
   },
 } as const;
@@ -95,10 +92,10 @@ for (const locale of ['en', 'es'] as const) {
       );
     });
 
-    test('el rol del hero rota entre los cuatro', async ({ page }) => {
+    test('el rol del hero rota entre los cinco', async ({ page }) => {
       await page.goto(`/${locale}`);
       const items = page.locator('.role-item');
-      await expect(items).toHaveCount(4);
+      await expect(items).toHaveCount(5);
       const track = page.locator('.role-track');
       await expect
         .poll(() => track.evaluate((el) => getComputedStyle(el).transform), { timeout: 8000 })
@@ -128,7 +125,7 @@ for (const locale of ['en', 'es'] as const) {
           1,
         );
       }
-      // Las filas con portada son esos cinco y van en ese orden.
+      // Las tarjetas con portada son esas cuatro y van en ese orden.
       const rows = page
         .getByRole('region', { name: TEXT[locale].work })
         .getByRole('heading', { level: 3 })
@@ -187,38 +184,123 @@ for (const locale of ['en', 'es'] as const) {
       expect(outlines).toEqual(['none', 'solid']);
     });
 
-    test('"Other projects" lista el pipeline, turismo-cr y la suite de QA, sin imagen', async ({
-      page,
-    }) => {
+    test('"Other projects" lista cuatro casos y la suite de QA, sin imagen', async ({ page }) => {
       await page.goto(`/${locale}`);
       await expect(page.getByRole('heading', { level: 2, name: TEXT[locale].more })).toBeVisible();
       const items = page.getByRole('list', { name: TEXT[locale].more }).locator(':scope > li');
-      await expect(items).toHaveCount(3);
+      await expect(items).toHaveCount(5);
       await expect(items.getByRole('img')).toHaveCount(0);
+      // Demo y repositorio solo si existen: Nicoya no tiene repositorio.
       for (const [i, slug, repo] of [
-        [0, 'pipeline-bccr', 'pipeline-indicadores-cr'],
-        [1, 'turismo-cr', 'turismo-cr'],
+        [0, 'nicoya-zmt', null],
+        [1, 'asada-gamalotal', 'asada-gamalotal-inventario'],
+        [2, 'pipeline-bccr', 'pipeline-indicadores-cr'],
+        [3, 'turismo-cr', 'turismo-cr'],
       ] as const) {
-        await expect(
-          items.nth(i).getByRole('link', { name: TEXT[locale].caseLink }),
-        ).toHaveAttribute('href', `/${locale}/projects/${slug}`);
-        await expect(items.nth(i).getByRole('link', { name: TEXT[locale].repo })).toHaveAttribute(
+        const row = items.nth(i);
+        await expect(row.getByRole('link', { name: TEXT[locale].caseLink })).toHaveAttribute(
           'href',
-          `https://github.com/Frandercc1234/${repo}`,
+          `/${locale}/projects/${slug}`,
         );
+        await expect(row.getByRole('link', { name: /^Demo/ })).toHaveCount(1);
+        const repoLink = row.getByRole('link', { name: TEXT[locale].repo });
+        if (repo) {
+          await expect(repoLink).toHaveAttribute('href', `https://github.com/Frandercc1234/${repo}`);
+        } else {
+          await expect(repoLink).toHaveCount(0);
+        }
       }
-      await expect(items.nth(0).getByRole('link', { name: /^Demo/ })).toHaveCount(1);
-      await expect(items.nth(1).getByRole('link', { name: /^Demo/ })).toHaveCount(1);
       // La suite de QA no tiene caso: su fila lleva a QA Lab.
-      await expect(items.nth(2).getByRole('link', { name: 'QA Lab' })).toHaveAttribute(
+      const qa = items.nth(4);
+      await expect(qa.getByRole('link', { name: 'QA Lab' })).toHaveAttribute(
         'href',
         `/${locale}/qa`,
       );
-      await expect(items.nth(2).getByRole('link', { name: TEXT[locale].repo })).toHaveAttribute(
+      await expect(qa.getByRole('link', { name: TEXT[locale].repo })).toHaveAttribute(
         'href',
         'https://github.com/Frandercc1234/portafolio-qa-cypress',
       );
-      await expect(items.nth(2).getByRole('link', { name: /^Demo/ })).toHaveCount(0);
+      await expect(qa.getByRole('link', { name: /^Demo/ })).toHaveCount(0);
+    });
+
+    test('las dos tarjetas grandes van alternadas y con el aire acordado', async ({
+      page,
+    }, testInfo) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto(`/${locale}`);
+      await page.evaluate(() => document.fonts.ready);
+      const boxes = await page.locator('#projects li').evaluateAll((items) =>
+        items.map((li) => {
+          const rect = (el: Element) => el.getBoundingClientRect();
+          const card = li.querySelector('[data-card]')!;
+          const [cover, text] = [...card.children].map(rect);
+          return { item: rect(li).toJSON(), cover: cover.toJSON(), text: text.toJSON() };
+        }),
+      );
+      const [first, second, third, fourth] = boxes;
+      if (testInfo.project.name === 'mobile') {
+        for (const b of boxes) expect(b.cover.bottom).toBeLessThanOrEqual(b.text.top);
+        expect(Math.round(second.item.top - first.item.bottom)).toBe(72);
+        expect(Math.round(fourth.item.top - third.item.bottom)).toBe(72);
+      } else {
+        expect(first.cover.right).toBeLessThan(first.text.left);
+        expect(second.text.right).toBeLessThan(second.cover.left);
+        expect(Math.round(second.item.top - first.item.bottom)).toBe(128);
+        expect(Math.round(fourth.item.left - third.item.right)).toBe(48);
+        expect(Math.round(second.cover.left - second.text.right)).toBe(48);
+      }
+    });
+
+    for (const width of [768, 1023]) {
+      test(`a ${width} px las tarjetas grandes van apiladas, a todo el ancho`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.goto(`/${locale}`);
+        const cards = await page.locator('#projects .card-big').evaluateAll((els) =>
+          els.map((el) => {
+            const [cover, text] = [...el.children].map((c) => c.getBoundingClientRect());
+            return {
+              stacked: cover.bottom <= text.top,
+              full: Math.abs(cover.width - el.getBoundingClientRect().width) < 1,
+            };
+          }),
+        );
+        expect(cards).toEqual([
+          { stacked: true, full: true },
+          { stacked: true, full: true },
+        ]);
+      });
+    }
+
+    test('"comprobante-cr" no se parte en el guion', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      // Inicio, su caso, el caso anterior ("Next project" lo nombra) y QA Lab.
+      for (const path of ['', '/projects/comprobante-cr', '/projects/turismo-cr', '/qa']) {
+        await page.goto(`/${locale}${path}`);
+        for (const width of [320, 375, 768, 1024, 1440]) {
+          await page.setViewportSize({ width, height: 900 });
+          await page.evaluate(() => document.fonts.ready);
+          const broken = await page.evaluate(() => {
+            const found: string[] = [];
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+            for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+              const at = node.textContent!.indexOf('comprobante-cr');
+              if (at < 0 || node.parentElement!.closest('script, style, title')) continue;
+              const range = document.createRange();
+              range.setStart(node, at);
+              range.setEnd(node, at + 'comprobante-cr'.length);
+              const tops = [...range.getClientRects()].map((r) => Math.round(r.top));
+              if (new Set(tops).size > 1) found.push(node.parentElement!.outerHTML.slice(0, 120));
+            }
+            return found;
+          });
+          expect(broken, `${path || '/'} a ${width}`).toEqual([]);
+          const overflow = await page.evaluate(
+            () => document.documentElement.scrollWidth - window.innerWidth,
+          );
+          expect(overflow, `scroll horizontal en ${path || '/'} a ${width}`).toBeLessThanOrEqual(0);
+        }
+      }
     });
 
     test('risk-calculator ya no aparece', async ({ page }) => {
@@ -244,7 +326,7 @@ for (const locale of ['en', 'es'] as const) {
             lines: Math.round(el.clientHeight / parseFloat(getComputedStyle(el).lineHeight)),
           })),
         );
-        expect(labels).toHaveLength(5);
+        expect(labels).toHaveLength(4);
         expect(labels.filter((l) => l.lines !== 1)).toEqual([]);
       });
     }
