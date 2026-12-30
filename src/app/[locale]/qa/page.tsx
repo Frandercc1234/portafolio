@@ -121,7 +121,7 @@ function QaLab({ locale }: { locale: Locale }) {
           </ul>
           <figure data-sr="up" className="mt-6">
             <Image
-              src="/qa/actions.webp"
+              src="/qa/actions-v2.webp"
               alt={t('actions.alt')}
               width={1256}
               height={552}
