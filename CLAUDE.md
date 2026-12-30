@@ -427,7 +427,7 @@ Antes de cada paso de diseño, cargar la skill que se indica. Después de cada p
 - `content.test.ts`: todos los MDX validan contra `projectSchema`; cada slug existe en `en` y `es`; `order` no se repite.
 - `contact-schema.test.ts`: caso válido, cada campo inválido, honeypot con texto y envío en menos de 3 s.
 
-- `qa-lab.test.ts`: 29 casos con ID único CP-01 a CP-29, el desglose 8 + 55 + 58 suma 121 y hay 5 bugs; los conteos por tipo suman 29 y las imágenes de cada bug existen en `public/`.
+- `qa-lab.test.ts`: 29 casos con ID único CP-01 a CP-29, el desglose 8 + 57 + 60 suma 125 y hay 5 bugs; los conteos por tipo suman 29 y las imágenes de cada bug existen en `public/`.
 
 **Playwright (`tests/e2e/`, proyectos `mobile` y `desktop`)**
 - `home.spec.ts`: `/` redirige a `/en` también con el navegador en español; el hero muestra nombre y botón de CV; los casos destacados enlazan a su página; sin scroll horizontal (`scrollWidth <= innerWidth`).
