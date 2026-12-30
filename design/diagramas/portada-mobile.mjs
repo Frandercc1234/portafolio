@@ -48,11 +48,11 @@ async function portada(name, width, height, shot, places) {
 }
 
 // Las capturas miden 750x1624: cada pantalla conserva esa proporción.
-// 16:10: las tres en fila.
-await portada('portada-v1.webp', 1440, 900, { width: 388, height: 840 }, [
-  [98, 30],
-  [526, 30],
-  [954, 30],
+// 16:10: las tres en fila, con un 7 % de margen arriba y abajo.
+await portada('portada-v1.webp', 1440, 900, { width: 358, height: 774 }, [
+  [135, 63],
+  [541, 63],
+  [947, 63],
 ]);
 // Vertical: Explorar y el tour arriba, la agenda abajo.
 await portada('portada-vertical-v1.webp', 732, 1549, { width: 340, height: 736 }, [

@@ -185,7 +185,7 @@ Todas pasan AA para texto normal (4.5:1). `line` (1.24:1) es solo decorativo. `c
 ### 10.5 Inicio
 
 1. **Hero:** a la izquierda nombre (Display), rol (Título, ink-soft), línea de valor y dos botones. A la derecha, desde 1024, tres datos apilados con filete ink arriba: Now, Looking for y Before (en español: Ahora, Busco y Antes). La ubicación va en "Now". Debajo de 1024 los datos van bajo los botones.
-2. **Selected work:** cinco filas con la misma estructura, en este orden: `comprobante-cr`, `purareserva`, `payments-service`, `nicoya-zmt` y `asada-gamalotal`. Cada una: portada, título, una línea (`tagline`) y la etiqueta "TIPO · 2 tecnologías · contexto", en una sola línea a 375, 768, 1024 y 1440 (con el espaciado de letras en 0.02em a 375 y 0.04em desde 768). El tipo es Web, Back-end o Data. El rol queda solo en la página del caso. No hay grupos. A 768 la fila va apilada: al lado, la etiqueta no cabía en una línea.
+2. **Selected work:** (hoy son cuatro, ver 11.11) en este orden: `comprobante-cr`, `purareserva-mobile`, `purareserva` y `payments-service`. Cada una: portada, título, una línea (`tagline`) y la etiqueta "TIPO · 2 tecnologías · contexto", en una sola línea a 375, 768, 1024 y 1440 (con el espaciado de letras en 0.02em a 375 y 0.04em desde 768). El tipo es Web, Back-end o Data. El rol queda solo en la página del caso. No hay grupos. A 768 la fila va apilada: al lado, la etiqueta no cabía en una línea.
 3. **More projects / Más proyectos:** lista compacta sin imagen con `pipeline-bccr`, `turismo-cr` y la suite de QA (enlaza a `/qa`, no tiene caso): nombre, una línea, etiqueta y enlaces. Reemplaza a "Other projects". `risk-calculator` sale del portafolio.
 4. "Next project" sigue el mismo orden: las cinco filas, después `pipeline-bccr`, `turismo-cr` y de vuelta a `comprobante-cr`.
 5. Stack, experiencia, sobre mí y contacto usan el reparto de columnas de 10.1.
@@ -325,7 +325,8 @@ Página de ingeniería sobre la suite de Cypress. No agrega colores, tipos, comp
 
 ### 11.11 Caso purareserva-mobile, dos destacados en grande y hero en pantallas bajas
 
-- **Destacados:** son seis. Los dos primeros (`comprobante-cr` y `purareserva-mobile`) van en grande y los otros cuatro en dos columnas, para que no quede una tarjeta sola.
+- **Destacados:** son cuatro. Los dos primeros (`comprobante-cr` y `purareserva-mobile`) van en grande y alternados: el segundo lleva la portada en las columnas 6 a 12 y el texto en 1 a 5, sin cambiar el orden del DOM, y su entrada llega desde la derecha. Los otros dos van en dos columnas. Desde 1024: 128 px entre filas y 48 px entre columnas; en celular, 72 px entre tarjetas y la portada siempre arriba.
+- **Otros proyectos:** cinco filas, en este orden: `nicoya-zmt`, `asada-gamalotal`, `pipeline-bccr`, `turismo-cr` y la suite de QA.
 - **Portadas de la app:** tres capturas reales sobre `#121214`, sin recortes (`design/diagramas/portada-mobile.mjs`): 16:10 en fila; vertical con Explorar y el tour arriba y la agenda abajo.
 - **Botones del caso:** demo principal; repo, video y APK secundarios, y pasan a otra línea si no caben. El video es un enlace, no va incrustado.
 - **Hero:** desde 1024 de ancho y hasta 850 de alto, el "FC" se mide contra el alto de la pantalla y se ajustan los márgenes, para que la línea de valor y los botones se vean sin bajar.

@@ -816,6 +816,19 @@ html[data-intro] [data-sr='up'] {
 html[data-intro] [data-sr='left'] {
   transform: translateX(-48px);
 }
+/* La portada a la derecha entra desde la derecha; en una columna sube como las demás. */
+html[data-intro] [data-sr='right'] {
+  transform: translateY(36px);
+}
+@media (min-width: 768px) {
+  html[data-intro] [data-sr='right'] {
+    transform: translateX(48px);
+  }
+}
+/* Sin esto, la portada que espera a la derecha abriría scroll horizontal. */
+#projects {
+  overflow-x: clip;
+}
 html[data-intro] [data-sr='pop'] {
   transform: translateY(14px) scale(0.94);
 }

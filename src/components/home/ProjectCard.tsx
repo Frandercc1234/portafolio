@@ -5,23 +5,29 @@ import type { ProjectMeta } from '@/lib/content';
 import { ProjectCover } from '@/components/project/ProjectCover';
 import { ProjectLabel } from './ProjectLabel';
 
-type Props = { meta: ProjectMeta; big?: boolean; priority?: boolean };
+type Props = { meta: ProjectMeta; big?: boolean; flip?: boolean; priority?: boolean };
 
 /**
  * Tarjeta de proyecto de la maqueta oscura: portada enmarcada (esquinas, brillo que sigue al
  * cursor y flecha en hover) y debajo, o al lado si es la grande, tipo y contexto, título, una
  * línea y dos tecnologías en acento. El enlace es el título; su ::after cubre toda la tarjeta.
+ * `flip` pone la portada de la grande a la derecha desde 768; en el DOM sigue yendo primero.
  */
-export function ProjectCard({ meta, big = false, priority = false }: Props) {
+export function ProjectCard({ meta, big = false, flip = false, priority = false }: Props) {
   const p = useTranslations('Project');
   const titleId = `project-${meta.slug}-title`;
 
   return (
     <div
       data-card
-      className={`card group relative ${big ? 'card-big grid gap-4 md:grid-cols-12 md:gap-6' : ''}`}
+      className={`card group relative ${big ? 'card-big grid gap-4 md:grid-cols-12 md:gap-6 lg:gap-12' : ''}`}
     >
-      <div data-sr={big ? 'left' : 'up'} className={big ? 'md:col-span-7' : 'mb-5'}>
+      <div
+        data-sr={big ? (flip ? 'right' : 'left') : 'up'}
+        className={
+          big ? (flip ? 'md:col-start-6 md:col-end-13 md:row-start-1' : 'md:col-span-7') : 'mb-5'
+        }
+      >
         <ProjectCover
           meta={meta}
           priority={priority}
@@ -38,7 +44,13 @@ export function ProjectCard({ meta, big = false, priority = false }: Props) {
       </div>
       <div
         data-sr="up"
-        className={big ? 'self-center md:col-start-8 md:col-end-13 md:pl-6' : undefined}
+        className={
+          big
+            ? flip
+              ? 'self-center md:col-start-1 md:col-end-6 md:row-start-1 md:max-lg:pr-6'
+              : 'self-center md:col-start-8 md:col-end-13 md:max-lg:pl-6'
+            : undefined
+        }
       >
         <ProjectLabel meta={meta} className="mb-2" />
         <h3 id={titleId} className="card-title">

@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Frander Centeno, Desarrollador full stack",
-    "description": "Desarrollador full stack en Costa Rica. Aplicaciones web y móviles, y dashboards de datos para pymes e instituciones públicas."
+    "description": "Desarrollador full stack y móvil en Costa Rica. Construyo apps web y móviles de punta a punta, y las pruebo antes de publicarlas."
   },
   "Layout": {
     "skipToContent": "Saltar al contenido",
@@ -32,7 +32,7 @@
   "Home": {
     "hero": {
       "role": "Desarrollador full stack",
-      "value": "Construyo aplicaciones web y dashboards de datos para pymes e instituciones públicas.",
+      "value": "Construyo apps web y móviles de punta a punta, y las pruebo antes de publicarlas.",
       "location": "Costa Rica, UTC-6",
       "facts": {
         "now": {

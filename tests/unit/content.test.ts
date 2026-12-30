@@ -144,10 +144,8 @@ describe('inicio', () => {
       'purareserva-mobile',
       'purareserva',
       'payments-service',
-      'nicoya-zmt',
-      'asada-gamalotal',
     ]);
-    expect(slugs(false)).toEqual(['pipeline-bccr', 'turismo-cr']);
+    expect(slugs(false)).toEqual(['nicoya-zmt', 'asada-gamalotal', 'pipeline-bccr', 'turismo-cr']);
   });
 
   it('cada tecnología del stack tiene respaldo en el stack de algún proyecto', () => {
