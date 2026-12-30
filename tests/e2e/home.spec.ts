@@ -251,6 +251,58 @@ for (const locale of ['en', 'es'] as const) {
       }
     });
 
+    for (const width of [768, 1023]) {
+      test(`a ${width} px las tarjetas grandes van apiladas, a todo el ancho`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.goto(`/${locale}`);
+        const cards = await page.locator('#projects .card-big').evaluateAll((els) =>
+          els.map((el) => {
+            const [cover, text] = [...el.children].map((c) => c.getBoundingClientRect());
+            return {
+              stacked: cover.bottom <= text.top,
+              full: Math.abs(cover.width - el.getBoundingClientRect().width) < 1,
+            };
+          }),
+        );
+        expect(cards).toEqual([
+          { stacked: true, full: true },
+          { stacked: true, full: true },
+        ]);
+      });
+    }
+
+    test('"comprobante-cr" no se parte en el guion', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      // Inicio, su caso, el caso anterior ("Next project" lo nombra) y QA Lab.
+      for (const path of ['', '/projects/comprobante-cr', '/projects/turismo-cr', '/qa']) {
+        await page.goto(`/${locale}${path}`);
+        for (const width of [320, 375, 768, 1024, 1440]) {
+          await page.setViewportSize({ width, height: 900 });
+          await page.evaluate(() => document.fonts.ready);
+          const broken = await page.evaluate(() => {
+            const found: string[] = [];
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+            for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+              const at = node.textContent!.indexOf('comprobante-cr');
+              if (at < 0 || node.parentElement!.closest('script, style, title')) continue;
+              const range = document.createRange();
+              range.setStart(node, at);
+              range.setEnd(node, at + 'comprobante-cr'.length);
+              const tops = [...range.getClientRects()].map((r) => Math.round(r.top));
+              if (new Set(tops).size > 1) found.push(node.parentElement!.outerHTML.slice(0, 120));
+            }
+            return found;
+          });
+          expect(broken, `${path || '/'} a ${width}`).toEqual([]);
+          const overflow = await page.evaluate(
+            () => document.documentElement.scrollWidth - window.innerWidth,
+          );
+          expect(overflow, `scroll horizontal en ${path || '/'} a ${width}`).toBeLessThanOrEqual(0);
+        }
+      }
+    });
+
     test('risk-calculator ya no aparece', async ({ page }) => {
       await page.goto(`/${locale}`);
       await expect(page.getByText(/risk.calculator|calculadora de riesgos/i)).toHaveCount(0);

@@ -5,7 +5,7 @@ import { SectionHeading } from './Section';
 
 /**
  * Selected work (02): los dos primeros destacados en grande y alternados (portada a la izquierda y
- * después a la derecha) y los demás en tarjetas, de a dos desde 768. Siguen el orden de `order`.
+ * después a la derecha, desde 1024) y los demás en tarjetas, de a dos desde 768. Siguen el orden de `order`.
  */
 export function FeaturedProjects({ projects }: { projects: ProjectMeta[] }) {
   const t = useTranslations('Home.featured');

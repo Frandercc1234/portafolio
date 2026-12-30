@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { ButtonLink } from '@/components/ui/Button';
 import { ArrowIcon } from '@/components/ui/Icons';
+import { TitleText } from '@/components/ui/TitleText';
 import { TagLine } from '@/components/ui/TagLine';
 import type { ProjectMeta } from '@/lib/content';
 
@@ -25,8 +26,8 @@ export function CaseHeader({ meta }: { meta: ProjectMeta }) {
 
   return (
     <header className="pt-6">
-      <h1 className="reveal text-[44px] leading-[1.05] tracking-[-0.025em] md:text-7xl">
-        {meta.title}
+      <h1 className="reveal text-[clamp(2rem,11.6vw,2.75rem)] leading-[1.05] tracking-[-0.025em] md:text-7xl">
+        <TitleText text={meta.title} />
       </h1>
       <p className="reveal reveal-1 mt-5 max-w-[36ch] text-xl leading-[1.4] md:text-2xl">
         {meta.summary}

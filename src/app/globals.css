@@ -820,7 +820,7 @@ html[data-intro] [data-sr='left'] {
 html[data-intro] [data-sr='right'] {
   transform: translateY(36px);
 }
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   html[data-intro] [data-sr='right'] {
     transform: translateX(48px);
   }

@@ -325,7 +325,7 @@ Página de ingeniería sobre la suite de Cypress. No agrega colores, tipos, comp
 
 ### 11.11 Caso purareserva-mobile, dos destacados en grande y hero en pantallas bajas
 
-- **Destacados:** son cuatro. Los dos primeros (`comprobante-cr` y `purareserva-mobile`) van en grande y alternados: el segundo lleva la portada en las columnas 6 a 12 y el texto en 1 a 5, sin cambiar el orden del DOM, y su entrada llega desde la derecha. Los otros dos van en dos columnas. Desde 1024: 128 px entre filas y 48 px entre columnas; en celular, 72 px entre tarjetas y la portada siempre arriba.
+- **Destacados:** son cuatro. Los dos primeros (`comprobante-cr` y `purareserva-mobile`) van en grande. Por debajo de 1024 van apilados (portada arriba a todo el ancho y texto abajo); desde 1024, lado a lado y alternados: el segundo lleva la portada en las columnas 6 a 12 y el texto en 1 a 5, sin cambiar el orden del DOM, y su entrada llega desde la derecha (también solo desde 1024). El nombre `comprobante-cr` no se parte en el guion (`TitleText`). Los otros dos van en dos columnas. Desde 1024: 128 px entre filas y 48 px entre columnas; en celular, 72 px entre tarjetas y la portada siempre arriba.
 - **Otros proyectos:** cinco filas, en este orden: `nicoya-zmt`, `asada-gamalotal`, `pipeline-bccr`, `turismo-cr` y la suite de QA.
 - **Portadas de la app:** tres capturas reales sobre `#121214`, sin recortes (`design/diagramas/portada-mobile.mjs`): 16:10 en fila; vertical con Explorar y el tour arriba y la agenda abajo.
 - **Botones del caso:** demo principal; repo, video y APK secundarios, y pasan a otra línea si no caben. El video es un enlace, no va incrustado.
